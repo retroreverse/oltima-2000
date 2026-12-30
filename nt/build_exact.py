@@ -57,13 +57,15 @@ def check_sources(files):
     print('ZERO_ASM, TYPED: no assembly token and no byte dump in', len(files), 'files')
 
 
-def main(clock=True):
-    assert hashlib.sha256(TARGET.read_bytes()).hexdigest() == TARGET_SHA256
+def main(clock=True, patched=False):
+    if not patched:
+        assert hashlib.sha256(TARGET.read_bytes()).hexdigest() == TARGET_SHA256
     check_sources(sorted(SRC.iterdir()))
     borland.bcc32(SRC, [u + '.C' for u in UNITS], HERE / 'OBJ', CFLAGS,
                   ['.', SDK_INCLUDE, BC / 'INCLUDE', BC_SYS], 'UNITS.LOG')
     galgsbl_library()
-    (HERE / 'DIAOLT.DEF').write_text(export_definitions())
+    if not patched:
+        (HERE / 'DIAOLT.DEF').write_text(export_definitions())
     objects = [LINK_BC / 'LIB/c0d32.obj'] + [HERE / 'OBJ' / (u + '.obj') for u in UNITS]
     stem = Path(OUTPUT).stem
     (HERE / 'EXACT.RSP').write_text(
@@ -73,6 +75,9 @@ def main(clock=True):
         '+'.join(map(borland.win, LIBRARIES)) + ',' +
         borland.win(HERE / 'DIAOLT.DEF') + '\n')
     borland.tlink32(HERE / 'EXACT.RSP', HERE / OUTPUT, 'EXACT.LOG', clock)
+    if patched:
+        print('PATCHED_BUILD_OK:', HERE / OUTPUT)
+        return 0
     result = verify_exact.main()
     if result == 0:
         import audit_polish
@@ -81,4 +86,4 @@ def main(clock=True):
 
 
 if __name__ == '__main__':
-    raise SystemExit(main('--no-clock' not in sys.argv))
+    raise SystemExit(main('--no-clock' not in sys.argv, '--patched' in sys.argv))
