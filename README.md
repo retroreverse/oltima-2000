@@ -51,3 +51,8 @@ Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `
 
 - **`v1.0-ttiolt`:** Oltima 2000 (TTIOLT.DLL DOS + NT byte-exact)
 - **`v1.11-diaolt`:** Oltima 2000 v1.11 (DIAOLT.DLL unified DOS + NT byte-exact)
+
+## Release Notes (Patched / Dual-Platform)
+
+See [`RELEASE_NOTES.md`](./RELEASE_NOTES.md) for the full sysop changelog, bug fixes, and DOS/NT design choices.
+- **NT Jail Record Stride Mismatch (`OLT-PORT-01`):** Added `#pragma pack(push, 1)` around `struct jailent` (15 B) and `struct jail` (350 B) in `nt/SRC/OLTIMA.H`, fixing the NT bug where 16-byte alignment opened `JL.DAT` at 370 B vs the shipped `ELWOLTJL.BCR` 350 B schema (which misread jail cells 1–19).
