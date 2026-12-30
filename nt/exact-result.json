@@ -1,0 +1,50 @@
+{
+  "target": "/home/retroreverse/agent/wgmod/wg312-recovery/registration-reconciliation/elwynor/elwolt/ELWOLT.DLL",
+  "candidate": "/home/retroreverse/agent/dedos/reconstructions/oltima-nt-decomp/build/whole-dll/elwolt.DLL",
+  "target_sha256": "49e7524943049a5c84710d37c5e21ab5bbf32e09344fe5ce03fa0afaaf966e4a",
+  "candidate_sha256": "49e7524943049a5c84710d37c5e21ab5bbf32e09344fe5ce03fa0afaaf966e4a",
+  "target_bytes": 163840,
+  "candidate_bytes": 163840,
+  "whole_file_byte_differences": 0,
+  "identical": true,
+  "target_timestamp": "0x53843451",
+  "candidate_timestamp": "0x53843451",
+  "regions": [
+    {
+      "name": "PE header",
+      "target_bytes": 1536,
+      "candidate_bytes": 1536,
+      "byte_differences": 0
+    },
+    {
+      "name": "CODE",
+      "target_bytes": 107008,
+      "candidate_bytes": 107008,
+      "byte_differences": 0
+    },
+    {
+      "name": "DATA",
+      "target_bytes": 38400,
+      "candidate_bytes": 38400,
+      "byte_differences": 0
+    },
+    {
+      "name": ".idata",
+      "target_bytes": 2560,
+      "candidate_bytes": 2560,
+      "byte_differences": 0
+    },
+    {
+      "name": ".edata",
+      "target_bytes": 3584,
+      "candidate_bytes": 3584,
+      "byte_differences": 0
+    },
+    {
+      "name": ".reloc",
+      "target_bytes": 8192,
+      "candidate_bytes": 8192,
+      "byte_differences": 0
+    }
+  ]
+}
