@@ -2,6 +2,7 @@
 
 ## What's Fixed / New in This Release
 
+- **Uppercase `SHORT`/`LONG` String-Literal Corruptions:** Fixed 24 occurrences in `src/OLTMAGIC.C` and `src/OLTMAIN.C` (`"SHORT Sword"` → `"Short Sword"`, `"LONG Sword"` → `"Long Sword"`, `"for a SHORT/LONG time."`, `"Provides LONG lasting light."`).
 - **NT Jail Record Stride Mismatch (`OLT-PORT-01`):** Added `#pragma pack(push, 1)` around `struct jailent` (15 B) and `struct jail` (350 B) in `nt/SRC/OLTIMA.H`, fixing the NT bug where 16-byte alignment opened `JL.DAT` at 370 B vs the shipped `ELWOLTJL.BCR` 350 B schema (which misread jail cells 1–19).
 
 ## DOS vs NT Behavioral & Compatibility Choices
