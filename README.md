@@ -46,3 +46,8 @@ Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `
   - *NE comparison:*
     - The built DLL was not run in a BBS.
 - **256-Line NT Testing (`node-cap-retest`):** Requires `CYCLE` (`240`) status-queue deferral in host harness to avoid 65,536-event watchdog loop on `ELWOLT.DLL`.
+
+## Version History (Git Tags)
+
+- **`v1.0-ttiolt`:** Oltima 2000 (TTIOLT.DLL DOS + NT byte-exact)
+- **`v1.11-diaolt`:** Oltima 2000 v1.11 (DIAOLT.DLL unified DOS + NT byte-exact)

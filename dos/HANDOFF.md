@@ -1,79 +1,102 @@
-# Oltima 2000 1.01 (DOS): whole-DLL build
+# Oltima 2000 2.00 (DialSoft, DOS): whole-DLL build
 
-Status: **TTIOLT.DLL byte-identical. DIAOLT.DLL not attempted (see below).**
+Status: **DIAOLT.DLL byte-identical.**
 
-    python3 build/whole-dll/build.py       # stage, compile, link, compare (about 15 s)
-    python3 build/whole-dll/compare.py     # compare only; optional argument: another reference DLL
+    python3 build.py       # deletes work/, compiles and links from SRC/ (about 10 s)
+    python3 compare.py     # compares with the released DLL; optional argument: another reference
 
 | | bytes | SHA-256 |
 |---|---|---|
-| Built `build/whole-dll/TTIOLT.DLL` | 581,792 | `0094f53d7d9a395ec87024d14c2484b6aa393ccd64e1bcd10f61dd17ceead641` |
-| Reference `BUILT/TTIOLT.DLL` | 581,792 | same |
-| Distribution copy `research/nextgen-bbs/linux-live/byo-all/oltima/TTIOLT.DLL` | 581,792 | same |
+| Built `DIAOLT.DLL` | 584,174 | `86687c63f81514af20efb28ea37839334555d3d3ce6f110e4bd917005795f96d` |
+| Released `DIAOLT.DLL` | 584,174 | same |
 
-`cmp -s` returns 0 against both. `BUILT/` holds an earlier rebuild, according to README.md, so the
-distribution copy is the independent check.
+The reference is in `Oltima 2000 - DIAOLT 1.0 DOS.zip`, inside its `DIAOLT.ZIP`. The archive is
+labelled 1.0; the DLL calls itself 2.00. `cmp -s` returns 0.
 
 ## NE comparison
 
-Header and tables: 0 of 3,072 bytes differ. Names (160), entries (158) and modules are equal.
-All 20 segments have 0 differing bytes, and all 8,541 relocation records are equal and in order.
+Header and tables: 0 of 3,072 bytes differ. Names (160), entries (158) and modules are equal. All 14
+segments have 0 differing bytes; all 8,583 relocation records are equal and in order.
 
 | Segments | Contents | Bytes | Relocations |
 |---|---|---|---|
-| 1 | Phar Lap start-up and MATHH code | 3,156 | 155 |
-| 2 | OLTMAIN code | 64,068 | 4,756 |
-| 3 | OLTMAGIC code | 37,502 | 3,164 |
-| 4 | OLTMON1-3, OLTMAP1-3 code | 6,090 | 210 |
-| 5 | OLTMAIN data | 22,468 | 129 |
-| 6 | OLTMAGIC data | 15,636 | 121 |
+| 1 | Phar Lap start-up and MATHH code | 3,199 | 156 |
+| 2 | OLTMAIN code | 64,270 | 4,564 |
+| 3 | OLTMAGIC code | 42,220 | 3,397 |
+| 4 | OLTMON1-3, OLTMAP1-3 code | 6,525 | 210 |
+| 5 | OLTMAIN data | 21,969 | 129 |
+| 6 | OLTMAGIC data | 15,626 | 121 |
 | 7-9 | monster caches | 56,000 each | 0 |
 | 10-12 | map caches | 61,306 each | 0 |
-| 13-18 | library data | 282 total | 6 |
-| 19 | data group | 160 | 0 |
-| 20 | stack | 0 in file | 0 |
+| 13 | library data | 444 | 6 |
+| 14 | stack | 0 in file | 0 |
 
-## How it works
+## Toolchain
 
-- `prepare.py` copies `SRC/` unchanged into `work/` and writes `RUN.BAT` and `BUILD.LNK`. It does not
-  read the reference DLL. The link file has the objects, libraries and switches of `SRC/BUILD.LNK`
-  with this pipeline's drive paths.
-- `dos.py` runs the batch in headless DOSBox Staging.
-- `build.py` runs both, stops on a tool error, copies out the DLL and MAP, then runs `compare.py`.
-- `ne.py` is the NE reader used by `compare.py`.
+All under `research/wg200-patches/`, mounted read-only in headless DOSBox Staging. The TTIOLT 1.01
+build uses a different one (BCC 3.1, TLINK 5.1).
 
-Toolchain, under `research/mbbs-62-td/toolchain/`: BCC 3.1 (`87c6dfba...`), TLINK 5.1
-(`ab8b8b96...`), IMPLIB 1.0 (`ef489c6a...`), MATHH.LIB (`fae02b7e...`) and the RUN286 BC3
-`C0PHDLL`, `FPDMY` and `PHAPI`. SDK headers: `research/wg200-patches/work/base200/src`.
-The templates' BC++ 3.0 is the wrong compiler here: RECOVERY.md reports that it changes segments 2 and 3.
+| Part | File | SHA-256 |
+|---|---|---|
+| Borland C++ 4.52 compiler | `toolchain/BC45/BIN/BCC.EXE` | `d9ac724e30c1...` |
+| TLINK 7.00 | `toolchain/BC45/BIN/TLINK.EXE` | `9e6a56c81c8f...` |
+| BC 4.5 maths library | `toolchain/BC45/LIB/MATHH.LIB` | `f7479f7b6d01...` |
+| Phar Lap 286 SDK 3.12 | `toolchain/PHAR312/BC4/LIB/C0PHDLL.OBJ` | `dcfbc031cab0...` |
+| | `.../FPDMY.OBJ` | `a06d4598b309...` |
+| | `.../PHAPI.LIB` | `9a3858381611...` |
+| Worldgroup 2.0 import libraries | `toolchain/WG20DLIB/GALIMP.LIB` | `ca6ef38bf659...` |
+| | `.../GSBLIMP.LIB` | `dfaffac657aa...` |
+| Worldgroup SDK headers and options | `work/base200/src` | |
 
-The compiler gives 11 warnings, all in OLTMAIN.C and all listed in RECOVERY.md. TLINK gives none.
+- Compiler options are the SDK's `MAKDLL.CFG`; `build.py` replaces only its include paths and its
+  warning limit.
+- OLTMON1-3 also need `-O` (jump optimisation). OLTMAIN and OLTMAGIC do not match with
+  it, and it makes no difference to OLTMAP1-3. Why the author's build differed there is unknown.
+- OLTMAIN gives 6 "Conversion may lose significant digits" warnings. The other units and TLINK give none.
+- The DLL is exactly what TLINK wrote. There is no assembler in `SRC/` and no step after the link.
+  The start-up object and libraries are the vendors' own binaries.
 
-## Data
+## What changed from TTIOLT 1.01
 
-No separate data files were generated. `SRC` already holds the data as readable typed C, and each
-object's strings and variables must be compiled with its code to keep the original layout.
+`SRC/` started as a copy of the repository's `SRC/`.
 
-- `SRC/OLTIMA.H` (from line 930): typed game tables (names, spells, items, drinks), the module
-  block, string literals and named function pointers. OLTMAIN and OLTMAGIC each compile a copy.
-- `SRC/OLTMAIN.C`: its own variables.
-- `SRC/OLTMON*.C`, `SRC/OLTMAP*.C`: typed cache arrays.
-- Zero-filled variables are plain uninitialised definitions, not `= {0}`. BC++ 3.1 places
-  initialised data elsewhere, so adding `= {0}` would risk moving them.
+**Names.** The message, data and module files are `DIAOLT*`. `DIAOLT.H` is
+byte-identical to the header shipped in the release.
 
-The module has no assembler and nothing edits the DLL after TLINK. The start-up object, FPDMY, PHAPI
-and MATHH are the vendors' own binaries.
+**Behaviour**
+
+- *Registration.* DialSoft's shared check replaces the old one: `check_code`, `trial_days_left` and a
+  short `reggam`. The product has a 15-day trial, recorded in `BBSGEN.DAT`, and start-up posts
+  whether it is registered, on trial or expired. This code is reproduced as it is in the release.
+- *Terminal modes.* New `text_input_on` and `key_input_on` (end of OLTMAIN) replace the direct
+  `btuech`, `btuxnf` and `btupbc` calls.
+- *Keys.* `oltchkkey` drops a leading ESC and hands RETURN to the normal line parser.
+
+**Layout**
+
+- Seven functions moved from OLTMAIN to the end of OLTMAGIC: `oltprnhih`, `oltupdhih`, `oltarnhih`,
+  `oltprngiv`, `oltgetexp`, `oltnotcha`, `oltclrhlp`. The high-score file and buffer are now shared.
+- Tables used by one object are defined there: `race` in OLTMAIN; `bar_world`, `ingredient`,
+  `dark_place` and `outdoor_world` in OLTMAGIC. The 18-entry drink table is now `drink[5]`,
+  `food[6]` and `healing[7]`.
+- `monster_slot` is `char [2000][2]`, indexed with `SLOT_WORLD` and `SLOT_INDEX`.
+- Btrieve calls use the Worldgroup macros (`gcrbtv`, `geqbtv`, `acqbtv`).
+
+**Source shape.** Many functions have different local variables, declaration order, `return`s or
+`if`/`break` structure so that BC++ 4.52 gives the released code; `olt_input`, `oltstatus`,
+`oltsubstt` and `cast_resurrect` changed most visibly. These shapes are inferred from the binary.
+They were not checked one by one for differences in behaviour.
+
+## Comments
+
+Each `Original address:` line gives the function's address in this DLL, not in TTIOLT.
+Names of functions, variables and fields that the DLL does not export are descriptive, as in the
+base source. `(sic)` marks an oddity of the original that is kept.
 
 ## Open points
 
-- **DIAOLT.DLL** is a different DOS build (newer linker), not another name for this file:
-  584,174 bytes, SHA-256 `86687c63f81514af20efb28ea37839334555d3d3ce6f110e4bd917005795f96d`, linker
-  version 6.1 (TTIOLT: 5.10), 14 segments (20) and 116,214 code bytes (110,816). It exports the same
-  names. The copy is in `research/wg2-dos-harness/modules/DIAOLT/`. This tree has no source for it, so
-  matching it needs its own function-by-function reconstruction with a different toolchain.
-- `SHA256.TXT` does not match 10 files in `SRC` (the 8 `.C` files, `OLTIMA.H`, `TTIOLT.H`). They were
-  already like this before this work; HEAD's commit message says the C sources were reformatted.
-  The current files are the ones that build the exact DLL. `SHA256.TXT` was not changed.
 - The built DLL was not run in a BBS.
-
-`SRC/`, `BUILT/` and the toolchain were not modified. Nothing was committed.
+- The repository's `SRC/`, `BUILT/`, the files of `build/whole-dll/` and the archives were not edited.
+  Reading the base's `ne.py` left a Python cache in `build/whole-dll/__pycache__/` (git-ignored; safe
+  to delete).
+- Nothing was committed.

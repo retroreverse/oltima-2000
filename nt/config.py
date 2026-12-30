@@ -1,13 +1,19 @@
-"""Paths shared by the whole-DLL build and its verifier."""
+"""Paths shared by the build and its verifier."""
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path.home().joinpath('agent/dedos')
-BC = Path.home().joinpath('agent/dedos/research/nt-gsbl/toolchain/BC5')
-# Startup object, runtime libraries and linker of the link step.
-LINK_BC = Path.home().joinpath('agent/dedos/research/nt-gsbl/toolchain/BC5')
+SRC = HERE / 'SRC'
+# Borland C++ 5.0, first release: compiler, startup object, runtime libraries and linker.
+BC = Path.home().joinpath('agent/dedos/research/nt-gsbl/toolchain/BC50')
+LINK_BC = BC
+# The copy of that release lacks INCLUDE/sys; its files come from the BC5 tree.
+BC_SYS = BC.parent / 'BC5/INCLUDE'
+# Worldgroup 3 NT developer headers, and the import libraries IMPLIB made from its DEF files.
+SDK_INCLUDE = Path.home().joinpath('agent/wgmod/wg312-recovery/older-cd/unpacked/source/SRC__INCWNT.Z/inc')
 SDK = Path.home().joinpath('agent/dedos/research/elwynor-rebuilds/ezeglobs/build/nt-sdk')
-TARGET = Path.home().joinpath('agent/wgmod/wg312-recovery/registration-reconciliation/elwynor/elwolt/ELWOLT.DLL')
-TARGET_SHA256 = '49e7524943049a5c84710d37c5e21ab5bbf32e09344fe5ce03fa0afaaf966e4a'
+TARGET = HERE / 'ref/DIAOLT.DLL'
+TARGET_SHA256 = '13aa4e569af3bf7312cbdb02d733a7fda4fe5e18b09e245358802b4f6e18b50e'
 FAKETIME_LIB = Path.home().joinpath('agent/dedos/research/elwynor-rebuilds/ezedmpst/classic/EZEDMPST/libfaketime.so.1')
-OUTPUT = 'elwolt.DLL'
+OUTPUT = 'diaolt.DLL'
+UNITS = ['OLTMAIN', 'OLTMAGIC', 'OLTMAP1', 'OLTMAP2', 'OLTMAP3', 'OLTMON1', 'OLTMON2', 'OLTMON3']
+CFLAGS = ['-c', '-3', '-k-', '-a4', '-K', '-d', '-w-', '-DGCWINNT']

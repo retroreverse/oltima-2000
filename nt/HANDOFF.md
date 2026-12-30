@@ -1,93 +1,166 @@
-# Oltima (ELWOLT.DLL) whole-DLL link — handoff
+# DialSoft Oltima 2000 2.00 NT (DIAOLT.DLL) whole-DLL build — handoff
 
 Status: **complete, byte-identical** (checked 2026-12-22).
 
 ## Build
 
 ```
-cd reconstructions/oltima-nt-decomp/build/whole-dll
-python3 -B build_exact.py               # full build with the faketime clock; exit 0 = identical
-python3 -B build_exact.py --no-clock    # fast iteration, timestamps differ
-python3 -B check_functions.py           # per-function placement/bytes from the MAP
-python3 -B diff_function.py oltprncha   # disassembly diff of one function
+cd reconstructions/oltima-nt-decomp/build/whole-dll-diaolt-nt
+python3 -B extract_ref.py     # unpacks DIAOLT.DLL/.H/.MSG from the distribution zip into ref/
+python3 -B build_exact.py     # compile, link, compare; exit 0 = identical
+cmp -s diaolt.DLL ref/DIAOLT.DLL
 ```
+
+`build_exact.py --no-clock` links without the faked clock (the PE time then differs).
 
 ## Result
 
-- Reference: `/home/retroreverse/agent/wgmod/wg312-recovery/registration-reconciliation/elwynor/elwolt/ELWOLT.DLL`
-- Built: `elwolt.DLL`, 163,840 bytes
-- SHA-256 (both): `49e7524943049a5c84710d37c5e21ab5bbf32e09344fe5ce03fa0afaaf966e4a`
-- `cmp -s`: identical. PE header, CODE, DATA, .idata, .edata, .reloc: 0 differences each.
-  271 functions, 0 moved, 0 different. PE timestamp 0x53843451 from the faketime clock.
-- No inline asm, no post-link patching. TLINK32 1.6.72: 0 errors, 0 warnings.
-  `EXACT.LOG` also holds a Wine "division by zero" line from the faked-clock session; the mutants
-  build has the same line and the link exits 0.
+- Reference: `DIAOLT.DLL` inside `DIAOLT.Z` of `Oltima 2000 - DIAOLT 2.00 NT.zip`
+- Built: `diaolt.DLL`, 163,840 bytes
+- SHA-256 (both): `13aa4e569af3bf7312cbdb02d733a7fda4fe5e18b09e245358802b4f6e18b50e`
+- `cmp -s`: exit 0. PE header, CODE, DATA, .idata, .edata, .reloc: 0 differences each
+  (`exact-result.json`).
+- The last full check started with `ref/`, `OBJ/`, the Wine prefix and all outputs deleted.
+- PE time 0x5A462758 (packed DOS time, 1999-10-24 11:18:12) comes from the linker under libfaketime.
+- No inline assembly, no post-link patching, no run of three or more hex bytes in `SRC/`
+  (`build_exact.py` checks the sources before it compiles).
 
-## How it is put together
+## Toolchain
 
-- Compile: BC5 BCC32, `-c -3 -Od -k- -a4 -K -d -w-` (function-verifier flags plus `-d`).
-- Link: **BC5** TLINK32 with its `C0D32.OBJ`, `CW32MTI.LIB`, `IMPORT32.LIB`, plus SDK `wgserver.lib`.
-  `GALGSBL.LIB` is made here by Borland IMPLIB from the SDK's `galgsbl.def` with `LIBRARY galgsbl.dll`:
-  the SDK library spells the module name `GALGSBL.dll`, the archived import table is lower case.
-- `ELWOLT.DEF` is generated from the target's export table (157 names with ordinals).
-- `make_sources.py` generates 8 units, one per original source (`OLTMAIN`, `OLTMAGIC`, `OLTMAP1-3`,
-  `OLTMON1-3`), linked in that order. Each has typed tables, typed BSS, then the function sources.
-  `port.h` is included with the unit's own object names renamed, because BCC32 places BSS in order
-  of first declaration.
-- Tables are regenerated from the reference image on each build, so the build needs that DLL. The
-  generator stops if a declared type does not describe the bytes, or an object range has a gap.
-- String literals stay inline; `-d` recreates both literal pools, including suffix sharing.
-  Address-named pool text (`nt_main_literals+0x..`, `nt_demo_*`) is turned back into literals.
-  The base-pointer trick planned earlier was unnecessary: BCC32 makes the pool base register itself.
-- `host.h` and `port.h` here are generated from `src/` with the replacements in `HEADER_TYPES`
-  (next section). The units find these copies before the ones in `src/`.
+| Step | Tool | Notes |
+|---|---|---|
+| Compile | BCC32 5.0, `toolchain/BC50` | `-c -3 -k- -a4 -K -d -w- -DGCWINNT`; optimiser on (elwolt used `-Od`) |
+| Headers | Worldgroup NT SDK (3.12 CD, `SRC__INCWNT.Z`), BC50 `INCLUDE` | BC50's copy has no `INCLUDE/sys`; those files come from the BC5 tree |
+| Link | TLINK32 1.6.71, BC50 `c0d32.obj`, `cw32mti.lib`, `import32.lib`, SDK `wgserver.lib` | `-V3.10 -Tpd -ap -m -s` |
+| galgsbl | BC50 IMPLIB from the SDK `galgsbl.def` | module name in lower case, as in the archived import table |
 
-## Type cleanup (2026-12-22)
+**elwolt's BC5 tree does not work here.** It holds a later release (TLINK32 1.6.72) whose `C0D32.OBJ`
+is 60 bytes longer. BC50 is the earlier one.
 
-Audit of the 8 units, both headers they read, and the generators. The clean rebuild after it is identical.
+The build reads three things from the reference: the export names and ordinals (for `DIAOLT.DEF`), the
+link time, and the bytes it compares with. No code or data is copied from it.
 
-| Item | Before | After |
-|---|---:|---:|
-| Runs of 3+ hex bytes or byte escapes | 0 | 0 |
-| `unsigned char` arrays, `unk_*`/`bss_*` objects | 0 | 0 |
-| Untyped `char` objects (table or BSS) | 2 | 0 |
-| Opaque padding structs or members that code or layout can type | 3 | 0 |
-| Casts that only work around a wrong type | 26 | 0 |
-| Record tails no function touches, left as `char unk_0x..[n]` | 8 | 8 |
+`EXACT.LOG` has a Wine "division by zero" line; elwolt's log has the same one. The link exits 0 with
+no errors or warnings.
 
-- `nt_license_recipe`: `char[35]` is now `struct license_recipe`, one member struct per letter of the
-  code, named from how `nt_activation_prepare` uses each value.
-- `oltmain_v3902`: `char[24]` is now `struct unreferenced_cells` (inferred, see below).
-- `struct nt_usracc { char reserved[213]; char sex; }` and the `char unused[49]` in `struct usracc`
-  are gone: `struct usracc` is the Worldgroup SDK layout, which puts `sex` at offset 213.
-- `vda.unk_0x5AA`: `char[4]` is now `int`; it is 2 bytes in the 16-bit DLL and 4 here, among ints.
-- `struct drink` has the 24-byte NT layout, so `struct nt_food_record` and its casts are gone.
-- The 8 tails (`unk_0xA8`, `0x0C`, `0x0A`, `0x11D`, `0x12E`, `0x33`, `0x179`, `0x192`) are spare bytes of
-  fixed-length records. The code gives their size only, so no type was made up for them.
-- The other `char` BSS is text (`activation_code`, `screen_buf`, `text_buf`, `nt_registration_code`),
-  single characters, or one-byte counters (`world_wait`).
-- `build_exact.py` now stops on a byte dump of 3+, an `unsigned char` array, a new opaque `char`
-  array, or any use of one of the 8 tails.
+## How DialSoft's NT module differs from the DOS module
 
-## Generated units differ from `src/` in these places (`ADJUSTED`, `VIEWS`)
+- **Name and types:** TTIOLT becomes DIAOLT; `int` becomes `SHORT`; many `%d` become `%hd`.
+- **Database:** the Btrieve calls are the SDK's `dfa` calls.
+- **Registration:** `reggam()` calls `check_activation()`, which knows products 12 and 13. This module
+  passes 13. It returns 256 when registered, otherwise the days left of the trial.
+- **Trial:** `trial_days_left()` keeps a 15-day trial record in `wgsgen2.dat`. Its key is made with
+  `sprintf("%h")` (sic).
+- **Start-up:** a banner says registered, expired, or days left.
+- **Input modes:** `line_input_on()` and `key_input_on()` replace the scattered `btuech()` calls.
+- **Logging:** the 16 `log_line_to_file()` calls in OLTMAIN are gone. The function and its one call in
+  OLTMAGIC remain.
+- **Tables:** races are only in OLTMAIN. Bar worlds, drinks, ingredients, dark places and outdoor worlds
+  are only in OLTMAGIC.
+- **Bugs kept:** OLTMAP2 swaps two `setmem` arguments in four places, so nothing is cleared. One spell
+  menu state in `oltsubstt` stores the choice but never casts the spell.
 
-`src/` used second names for one object (`player_fields_0`, `wall_vdaptr`, `oltmapN_port_*_view`).
-A linked unit has one symbol, so these five functions get the same register choice another way:
+## oltcycle: why one private name matters
 
-- `oltprncha`: one more `(void)i;` in its existing never-evaluated hint block.
-- `port_at_world_*` (3): an `if (0)` hint block naming `row` and `col` twice each.
-- `cast_break_wall`: `} else {` becomes `} {`; the first branch returns, so behaviour is unchanged.
+`oltcycle` has a `char one[2]`. For an array under four bytes, this BCC32 aligns the local with a byte
+of the type record that it never initialises. That byte is whatever the recycled heap block held. Here
+it held a field name, and the third letter of the name decided the frame size:
 
-These are compiler-steering devices, not evidence of the original spelling.
+| Field name | Third letter | `one` at |
+|---|---|---|
+| `typed_ahead` (name in the DOS source) | `p` 0x70 | ebp-0x72 |
+| `onHoldText` (used here) | `H` 0x48 | ebp-0x4A, as in the reference |
 
-## Inferred, not proven
+So the original's recycled text very likely had `H` or `I` in that place. DialSoft's real field name is
+unknown; **`onHoldText` was chosen because it gives the right byte.**
 
-- `oltmain_v3902`: nothing references it, so its type cannot be proven. It takes 20 bytes in the
-  16-bit DLL and 24 here. Of int and long/pointer cells, only two ints and four longs give both sizes;
-  their order is unknown, and it may be six separate variables. `char[20]` (`port.h`) does not fit the gap.
-- `nt_license_recipe`: the functions use the first 33 of 35 values; the last two are the `unread` member.
-  Member names are ours.
+The length of the source path shifts the same heap. `borland.bcc32()` therefore runs in `SRC/` and passes
+bare file names. With that, the frame was right in three directories of different length, alone and with
+all eight units in one run. Renaming `onHoldText`, `trial` or `key`, or adding initialised arrays to
+OLTMAIN, can move it again.
 
-## Remaining
+## What is inferred
 
-- Nothing required. `src/`, the reference DLL and sibling trees were not modified. No git commit was made.
+- Exported names are the original's. Private names, comments and the split into statements are not.
+- Register and stack choices are steered by a few constructs with no effect at run time:
+  `if (0) { (void)x; }` in OLTMAGIC, OLTMAIN and OLTMAP1-3, a bare `(void)world;`, and `volatile` on
+  `slot`, `exp` and `seen`.
+- 13 record members keep an `unk_` name because no code reads them. `oltmain_v3902[20]` is storage no
+  code uses.
+- Function blocks now cite NT VAs, and field annotations now give compiler-measured NT offsets.
+  Historical segmented addresses and byte counts in old prose refer to the DOS module.
+- The module was not run on a Worldgroup server. The evidence is the byte comparison.
+
+`SRC/OLTMAIN.C` contains DialSoft's activation-code calculation, because the DLL does. Consider that
+before publishing the folder.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `SRC/` | the eight C units, `OLTIMA.H`, and `DIAOLT.H` (DialSoft's own message header, from the archive) |
+| `build_exact.py`, `borland.py`, `config.py`, `verify_exact.py` | build and comparison |
+| `extract_ref.py` | unpacks the reference |
+| `cc.py`, `match.py`, `disasm.py`, `pools.py`, `cmpdll.py`, `omf.py` | diagnostics |
+
+`match.py` reports 268 of 281 rows the same. Five of the others differ only in alignment padding between
+objects and eight are Borland runtime code that has no C unit here.
+
+Nothing outside this folder was changed and nothing was committed.
+
+## Tier-3 Paladine polish (2026-12-22)
+
+The pass changes comments and build/audit tooling. A token-preservation manifest,
+`polish-baseline.json`, proves that every C statement and declaration across the eight units,
+and every header declaration/initializer, is unchanged. In particular, `onHoldText`, its
+150-byte array and its original declaration/comment block, `trial`, `key`, and all initialized
+arrays remain intact. An adjacent `(sic)` comment documents the heap dependence. This pass
+never displays the protected activation calculation.
+
+There were and remain zero executable `goto`s and zero accidental placeholder identifiers.
+The 13 intentionally unread `unk_0xNN` members retain their historical DOS-offset names and
+now carry `(sic) unread in DIAOLT.DLL` explanations. One appears in a write-only assignment
+in OLTMAIN; it is not read. Code-generation hints (`if (0)`, `volatile`) and the historical
+format quirk are marked `(sic)`. The four swapped `setmem` calls in OLTMAP2 each have an
+adjacent `(sic)` note explaining that the original clears zero bytes.
+
+All 274 source functions have ending address annotations. The 273 emitted functions have
+numeric `Original address: 0xXXXXXXXX.` annotations. 266 are named directly in `diaolt.MAP`;
+seven private statics have exact VAs established by their OMF function positions inside the
+map's OLTMAIN code contribution, checked against every surrounding public symbol. These are
+recorded in `function-addresses-nt.json`, and the audit re-derives them from fresh objects and
+the fresh map. One exception is explicit: `empty_unused_routine` is an unused static omitted
+by BCC32, so its annotation says `Original address: none (unused static; omitted by BCC32 in NT).`
+It has no NT VA; assigning its historical DOS address an NT interpretation would be false.
+Thus numeric VA coverage is 273/273 emitted functions (273/274 source definitions).
+
+`layout-nt.json` records all 23 record sizes and 232 field offsets, measured by compiling an
+independent `sizeof`/`offsetof` probe with the production BCC32 flags and SDK includes. All
+232 fields now have checked NT offsets. The historical comment on `onHoldText` is untouched;
+a separate annotation supplies its NT offset `+0x5B0` (DOS `+0x5AC`). Every record also has
+an explicit measured NT size annotation. No ABI declarations were changed.
+
+The previous verification gap was that binary identity did not enforce documentation coverage,
+correct NT offsets or preservation of the compiler-sensitive source tokens. `audit_polish.py`
+now checks these classes, numeric VAs against map/object evidence, absence of raw byte runs,
+inline assembly and unexplained jumps, and complete DLL identity. `build_exact.py` invokes it
+after a successful exact comparison. `--self-test` exercises six in-memory rejection classes;
+`--compiler` repeats the independent measurement of every record and field. `polish_csplit.py`
+and `polish_support.py` provide the bounded parser and address helpers. Diagnostics contain
+aggregate results, never protected source bodies.
+
+Final verification starts with `OBJ/`, the DLL/map and generated link inputs/results deleted;
+it retains the reference and private `faketime-prefix/`. Wine remains scoped to that prefix
+with `WINEDLLOVERRIDES=winemenubuilder.exe=d;winedbg.exe=d`.
+
+| Check | Result |
+|---|---|
+| `python3 -B build_exact.py` | exit 0, integrated source/identity audit PASS |
+| `cmp -s diaolt.DLL ref/DIAOLT.DLL` | exit 0 |
+| `python3 -B audit_polish.py --self-test --compiler` | PASS, six rejection classes, 23 sizes and 232 offsets |
+| Size | 163,840 bytes |
+| SHA-256 | `13aa4e569af3bf7312cbdb02d733a7fda4fe5e18b09e245358802b4f6e18b50e` |
+
+Logs: `polish-clean-build.log`, `polish-verification.log`. No files or directories from the
+active NT build were pruned; one-time polish helpers and probe inputs were removed. Only this
+whole-DLL directory was edited for this module. No commits or pushes were made.

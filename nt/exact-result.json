@@ -1,14 +1,14 @@
 {
-  "target": "/home/retroreverse/agent/wgmod/wg312-recovery/registration-reconciliation/elwynor/elwolt/ELWOLT.DLL",
-  "candidate": "/home/retroreverse/agent/dedos/reconstructions/oltima-nt-decomp/build/whole-dll/elwolt.DLL",
-  "target_sha256": "49e7524943049a5c84710d37c5e21ab5bbf32e09344fe5ce03fa0afaaf966e4a",
-  "candidate_sha256": "49e7524943049a5c84710d37c5e21ab5bbf32e09344fe5ce03fa0afaaf966e4a",
+  "target": "/home/retroreverse/agent/dedos/reconstructions/oltima-nt-decomp/build/whole-dll-diaolt-nt/ref/DIAOLT.DLL",
+  "candidate": "/home/retroreverse/agent/dedos/reconstructions/oltima-nt-decomp/build/whole-dll-diaolt-nt/diaolt.DLL",
+  "target_sha256": "13aa4e569af3bf7312cbdb02d733a7fda4fe5e18b09e245358802b4f6e18b50e",
+  "candidate_sha256": "13aa4e569af3bf7312cbdb02d733a7fda4fe5e18b09e245358802b4f6e18b50e",
   "target_bytes": 163840,
   "candidate_bytes": 163840,
   "whole_file_byte_differences": 0,
   "identical": true,
-  "target_timestamp": "0x53843451",
-  "candidate_timestamp": "0x53843451",
+  "target_timestamp": "0x5a462758",
+  "candidate_timestamp": "0x5a462758",
   "regions": [
     {
       "name": "PE header",
@@ -18,14 +18,14 @@
     },
     {
       "name": "CODE",
-      "target_bytes": 107008,
-      "candidate_bytes": 107008,
+      "target_bytes": 114176,
+      "candidate_bytes": 114176,
       "byte_differences": 0
     },
     {
       "name": "DATA",
-      "target_bytes": 38400,
-      "candidate_bytes": 38400,
+      "target_bytes": 31744,
+      "candidate_bytes": 31744,
       "byte_differences": 0
     },
     {

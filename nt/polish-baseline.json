@@ -1,0 +1,47 @@
+{
+  "OLTMAGIC.C": {
+    "tokens_sha256": "623ce951102e4bf4c6d7489cb31c614572771c0a7a219edf6e169c39f995755e",
+    "gotos": 0,
+    "placeholders": []
+  },
+  "OLTMAIN.C": {
+    "tokens_sha256": "a5a33fcce23cbdaecefaad09e7871f98816c97b29687eacdcfd80c954dcc9fdf",
+    "gotos": 0,
+    "placeholders": [
+      "unk_0x7F"
+    ]
+  },
+  "OLTMAP1.C": {
+    "tokens_sha256": "d43e1870a18a97fc5e5a0d46d58139d43abb952ac59ab11ccc2d6e284276f91c",
+    "gotos": 0,
+    "placeholders": []
+  },
+  "OLTMAP2.C": {
+    "tokens_sha256": "7849c118b9ba32cd45577824f60358b9d50941d758e991d192266e9af73e5304",
+    "gotos": 0,
+    "placeholders": []
+  },
+  "OLTMAP3.C": {
+    "tokens_sha256": "c289e60106bddbb9c3d539adf7fefa969087bac2f8b1e5acee865096b354e7e5",
+    "gotos": 0,
+    "placeholders": []
+  },
+  "OLTMON1.C": {
+    "tokens_sha256": "75750799194ee75316d6c1fc547a526dfeeb15891e7adb7128f1479769356369",
+    "gotos": 0,
+    "placeholders": []
+  },
+  "OLTMON2.C": {
+    "tokens_sha256": "c4eee31d94185cba6a54076a107526a28b93387cc08c302ef0a78a3adba25aae",
+    "gotos": 0,
+    "placeholders": []
+  },
+  "OLTMON3.C": {
+    "tokens_sha256": "ca44ba3bbab210b48dc7af7867eba2ed434cf18183cef96991056cb837108c19",
+    "gotos": 0,
+    "placeholders": []
+  },
+  "OLTIMA.H": {
+    "tokens_sha256": "c49cb7d2f3b6b24deb3af46081253eeb24cf0181e3511c77937d8a2bbc684d65"
+  }
+}
