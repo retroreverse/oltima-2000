@@ -162,7 +162,8 @@ cells of the record) and twenty to a world of the map caches (field cells of
 the world).  Five words are
 copied (4:0A13-0A7C); the last five bytes are never read.
 */
-/* NT record size: 0x10 bytes. */
+/* Packed to 15 bytes (matching DOS & shipped ELWOLTJL.BCR 350-byte record; fixes OLT-PORT-01). */
+#pragma pack(push, 1)
 struct jailent {    /* jailent, 15 */
   SHORT door_row;     /* +0x00  map row of the cell door (nonzero
                             when the cell exists) */
@@ -174,6 +175,7 @@ struct jailent {    /* jailent, 15 */
   /* (sic) unread in DIAOLT.DLL */
   char unk_0x0A[5]; /* +0x0A  (no code reads these bytes) */
 };
+#pragma pack(pop)
 
 /*
 One world of the map caches OLTMAP1-3, 0x2120 bytes (imul 0x2120 at 4:0AE7);
@@ -297,13 +299,15 @@ The record of DIAOLTJL.DAT, 350 bytes (opnbtv size 0x15E at 2:0070, key an
 int at +0, the world); the buffer is jail_rec.  Twenty cells (field cells) and
 48 bytes nobody reads.
 */
-/* NT record size: 0x172 bytes. */
+/* Packed to 350 bytes (matching DOS & shipped ELWOLTJL.BCR; fixes OLT-PORT-01). */
+#pragma pack(push, 1)
 struct jail {               /* jail, 350 */
   SHORT world_num;            /* +0x00  the world, key 0 */
   struct jailent cells[20]; /* +0x02  the twenty jail cells */
   /* (sic) unread in DIAOLT.DLL */
   char unk_0x12E[48];       /* +0x142  (no code reads these bytes) */
 };
+#pragma pack(pop)
 
 /*
 One line of the high-score table: 75 bytes, five to a record of
