@@ -2,7 +2,7 @@
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SRC = HERE / 'SRC'
+SRC = HERE.parent / 'src'
 # Borland C++ 5.0, first release: compiler, startup object, runtime libraries and linker.
 BC = Path.home().joinpath('agent/dedos/research/nt-gsbl/toolchain/BC50')
 LINK_BC = BC

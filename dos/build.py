@@ -10,7 +10,7 @@ import os, shutil, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SRC, WORK = HERE / 'SRC', HERE / 'work'
+SRC, WORK = HERE.parent / 'src', HERE / 'work'
 KIT = Path.home().joinpath('agent/dedos/research/wg200-patches')
 MOUNTS = {
     'b': KIT / 'toolchain/BC45',        # Borland C++ 4.52: BCC, TLINK 7.00, MATHH.LIB

@@ -1,4 +1,8 @@
+#ifdef GCWINNT
 //  Message-number definitions derived from "DIAOLT.msg"  
+#else
+/*  Message-number definitions derived from "DIAOLT.MSG"  */
+#endif
 
 #define LEVEL0      0
 #define FILE01      1
