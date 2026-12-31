@@ -5707,15 +5707,15 @@ void EXPORT oltprnchh(           /* draw one map character for a player  */
       (VDAOF(unum)->plr.map_row != row || VDAOF(unum)->plr.map_col != col ||
        VDAOF(unum)->plr.map_world != world)) {
     /* the picture message follows the kind of character */
-    if (ch >= 65 && ch <= 91) {
+    if (ch >= 'A' && ch <= '[') {
       prfmsg(PRNCHA1, x, y, ch);
-    } else if (ch == 58 || ch == 46 || ch == 30) {
+    } else if (ch == ':' || ch == '.' || ch == 30) {
       prfmsg(PRNCHA2, x, y, ch);
     } else if (ch == 233 || ch == 127 || ch == 232 || ch == castle_symbol ||
-               ch == 21 || ch == 61 || ch == 124 || ch == 33 || ch == 254 ||
-               ch == 43 || ch == 39 || ch == 36 || ch == 234 || ch == 156 ||
-               ch == timewarp_symbol || ch == 18 || ch == 59 || ch == 64 ||
-               ch == 42) {
+               ch == 21 || ch == '=' || ch == '|' || ch == '!' || ch == 254 ||
+               ch == '+' || ch == '\'' || ch == '$' || ch == 234 || ch == 156 ||
+               ch == timewarp_symbol || ch == 18 || ch == ';' || ch == '@' ||
+               ch == '*') {
       prfmsg(PRNCHA3, x, y, ch);
     } else if (ch == 247) {
       prfmsg(PRNCHA4, x, y, ch);

@@ -4125,8 +4125,8 @@ int cast_eagle_eyes(          /* the spell EAGLEEYES                  */
         c -= 158;
       }
       ch = map_char_wrapped(r, c, world);
-      if (ch == 0 || ch == 13 || ch == 10) {
-        ch = 32;
+      if (ch == '\0' || ch == '\r' || ch == '\n') {
+        ch = ' ';
       }
       if (ch == 155) {
         ch = castle_symbol;
@@ -4223,7 +4223,7 @@ int cast_eagle_eyes(          /* the spell EAGLEEYES                  */
           prf("\x1b[36m");
         }
         color = 6;
-      } else if (ch > 64 && ch < 91) {
+      } else if (ch > '@' && ch < '[') {
         if (color != 1) {
           prf("\x1b[31m");
         }
