@@ -1,6 +1,6 @@
 {
-  "target": "/home/retroreverse/agent/dedos/reconstructions/unified-mbbs-repos/oltima-2000/nt/ref/DIAOLT.DLL",
-  "candidate": "/home/retroreverse/agent/dedos/reconstructions/unified-mbbs-repos/oltima-2000/nt/diaolt.DLL",
+  "target": "<repo-path>",
+  "candidate": "<repo-path>",
   "target_sha256": "13aa4e569af3bf7312cbdb02d733a7fda4fe5e18b09e245358802b4f6e18b50e",
   "candidate_sha256": "13aa4e569af3bf7312cbdb02d733a7fda4fe5e18b09e245358802b4f6e18b50e",
   "target_bytes": 163840,

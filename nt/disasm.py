@@ -1,8 +1,9 @@
 """Diagnostic: annotated disassembly of a range of a DLL (default: the reference)."""
+import os
 import re
 import subprocess
 import sys
-sys.path.insert(0, '/home/retroreverse/agent/dedos/reconstructions/lord-nt-decomp/vendor')
+sys.path.insert(0, os.path.join(os.environ.get('RETRO_WORKSPACE', '.'), 'reconstructions/lord-nt-decomp/vendor'))
 import pefile
 
 IMAGE = 0x400000
