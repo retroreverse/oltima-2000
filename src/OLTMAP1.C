@@ -30,7 +30,6 @@ the file has no record for the world.  The jail cells (DIAOLTJL.DAT) are
 copied the same way and the jail flag (world.jail_read) is set to 1; with no
 record the cells are cleared and the flag is 0.  Called once from the start-up
 routine.
-Original address: 0x0041A678.
 */
 #else
 /*
@@ -43,7 +42,6 @@ the file has no record for the world.  The jail cells (DIAOLTJL.DAT) are
 copied the same way and the jail flag (world.jail_read) is set to 1; with no
 record the cells are cleared and the flag is 0.  Called once from the start-up
 routine.
-Original address: 4:076B.
 */
 #endif
 void load_maps_world_0_6(void) /* fill the map cache of worlds 0-6 */
@@ -152,13 +150,11 @@ void load_maps_world_0_6(void) /* fill the map cache of worlds 0-6 */
 /*
 Reads one square of a map.  Returns the map character at the row (0 to 47)
 and column (0 to 157) of the world, or a blank when the square is off the map.
-Original address: 0x0041AB7C.
 */
 #else
 /*
 Reads one square of a map.  Returns the map character at the row (0 to 47)
 and column (0 to 157) of the world, or a blank when the square is off the map.
-Original address: 4:0BA1.
 */
 #endif
 char map_char_world_0_6(           /* the map character on a square        */
@@ -183,7 +179,6 @@ char map_char_world_0_6(           /* the map character on a square        */
 Finds the port on a map square.  Returns the number (0 to 19) of the port of
 the world that stands at the row (holeent.row) and column (holeent.col) given
 and is in state 1 or 2 (holeent.state), or -1 when there is none.
-Original address: 0x0041ABC5.
 */
 SHORT port_at_world_0_6(           
                       SHORT row,   
@@ -194,7 +189,6 @@ SHORT port_at_world_0_6(
 Finds the port on a map square.  Returns the number (0 to 19) of the port of
 the world that stands at the row (holeent.row) and column (holeent.col) given
 and is in state 1 or 2 (holeent.state), or -1 when there is none.
-Original address: 4:0BE3.
 */
 int port_at_world_0_6(           /* which port is on this square?        */
                       int row,   /*   map row                            */
@@ -231,12 +225,10 @@ int port_at_world_0_6(           /* which port is on this square?        */
 #ifdef GCWINNT
 /*
 Stores a character on a square of a map (the square is not range checked).
-Original address: 0x0041AC57.
 */
 #else
 /*
 Stores a character on a square of a map (the square is not range checked).
-Original address: 4:0C38.
 */
 #endif
 void set_map_char_world_0_6(         /* put a character on the map           */
@@ -259,7 +251,6 @@ void set_map_char_world_0_6(         /* put a character on the map           */
 Finds an occupied jail cell.  Returns the number (0 to 19) of the first cell
 of the world that exists (jailent.door_row not zero) and holds a prisoner
 (jailent.occupied is 1), or -1 when no cell is occupied.
-Original address: 0x0041AC84.
 */
 SHORT jail_cell_taken_0_6(           /* which jail cell holds a prisoner?    */
                         SHORT world) /*   world, 0 to 6                      */
@@ -268,7 +259,6 @@ SHORT jail_cell_taken_0_6(           /* which jail cell holds a prisoner?    */
 Finds an occupied jail cell.  Returns the number (0 to 19) of the first cell
 of the world that exists (jailent.door_row not zero) and holds a prisoner
 (jailent.occupied is 1), or -1 when no cell is occupied.
-Original address: 4:0C62.
 */
 int jail_cell_taken_0_6(           /* which jail cell holds a prisoner?    */
                         int world) /*   world, 0 to 6                      */
@@ -293,13 +283,11 @@ int jail_cell_taken_0_6(           /* which jail cell holds a prisoner?    */
 /*
 Sets the occupied mark (jailent.occupied) of every jail cell of the world
 whose row (jailent.door_row) and column (jailent.door_col) are the ones given.
-Original address: 0x0041ACDB.
 */
 #else
 /*
 Sets the occupied mark (jailent.occupied) of every jail cell of the world
 whose row (jailent.door_row) and column (jailent.door_col) are the ones given.
-Original address: 4:0CA4.
 */
 #endif
 void set_jail_cell_0_6(           /* mark a jail cell occupied or free    */
@@ -333,13 +321,11 @@ void set_jail_cell_0_6(           /* mark a jail cell occupied or free    */
 /*
 Copies the twenty ports of a world out of the cache into the working table
 of the ports of the world in play.
-Original address: 0x0041AD4F.
 */
 #else
 /*
 Copies the twenty ports of a world out of the cache into the working table
 of the ports of the world in play.
-Original address: 4:0CE9.
 */
 #endif
 void ports_from_world_0_6(           /* load the working ports from the cache */
@@ -356,12 +342,10 @@ void ports_from_world_0_6(           /* load the working ports from the cache */
 #ifdef GCWINNT
 /*
 Copies the working table of the ports back into the cache entry of a world.
-Original address: 0x0041AD8B.
 */
 #else
 /*
 Copies the working table of the ports back into the cache entry of a world.
-Original address: 4:0D29.
 */
 #endif
 void ports_to_world_0_6(           /* store the working ports in the cache */

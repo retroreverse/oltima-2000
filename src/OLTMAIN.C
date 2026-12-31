@@ -170,7 +170,6 @@ the random number generator from the clock and starts the monster routine
 through rtkick.  The activation-code file DIAOLTAC.DAT is never opened
 (sic): its pointer is only read later, by the registration check.  The
 record sizes are those of the files' records.
-Original address: 0x00401120.
 */
 void EXPORT init__diaolt(void) /* start-up routine of the module       */
 #else
@@ -186,7 +185,6 @@ Before it loads the maps it asks the registration check (reggam) and posts
 the result with shocst: registered, the days left of the trial, or expired.
 No activation file is opened, but its pointer is closed at shut-down (sic).
 The record sizes are those of the files' records.
-Original address: 2:0000.
 */
 void EXPORT init__oltini(void) /* start-up routine of the module       */
 #endif
@@ -254,7 +252,6 @@ the system (capitals or small letters), else what is left of the trial.
 */
 /*
 Run check activation.
-Original address: 0x004012FA.
 */
 SHORT check_activation(          /* 256, or days left of the trial       */
                        CHAR* entered, /*   the code of the options file  */
@@ -268,7 +265,6 @@ and compares them with the code the sysop entered.  Product 12 is this game;
 the branch for product 13 is in the DLL but nothing here asks for it.  A
 wrong code gives the days left of the trial.  A product number other than
 these two leaves the text unset (sic).
-Original address: 2:018D.
 */
 STATIC int check_code(        /* REGISTERED, or trial days left       */
                       char* code, /*   the code the sysop entered     */
@@ -352,7 +348,6 @@ days from then.
 */
 /*
 Run trial days left.
-Original address: 0x004013EF.
 */
 SHORT trial_days_left(              /* days left of the trial, 0 = over  */
                       SHORT product) /*   DialSoft product number        */
@@ -361,7 +356,6 @@ SHORT trial_days_left(              /* days left of the trial, 0 = over  */
 The trial period.  The first start leaves a record for the product in the
 BBS's general-purpose file (BBSGEN.DAT) with today's date; later starts count
 the days since then.
-Original address: 2:02D7.
 */
 STATIC int trial_days_left(            /* 15 on the first day, 0 when over */
                            int product) /*   DialSoft product number        */
@@ -424,14 +418,12 @@ STATIC int trial_days_left(            /* 15 on the first day, 0 when over */
 /*
 The user-logon supplemental routine of the module block (lonrou): the
 module has nothing to do when a user logs on and answers 0.
-Original address: 0x004014AD.
 */
 SHORT olt_logon(void) /* logon supplemental routine: no-op    */
 #else
 /*
 The user-logon supplemental routine of the module block (lonrou): the
 module has nothing to do when a user logs on and answers 0.
-Original address: 2:03A4.
 */
 int olt_logon(void) /* logon supplemental routine: no-op    */
 #endif
@@ -478,7 +470,6 @@ and withdraw), buying and selling, talking, casting and looking up a spell.
 Any state that is not listed is answered with BEEP.  The routine ends by
 sending the output and clearing the output buffer and returns 1, which
 keeps the player in the module.
-Original address: 0x004014B0.
 */
 SHORT olt_input(void) /* input state machine of the module    */
 #else
@@ -518,7 +509,6 @@ keeps the player in the module.
 In the inner switch of GAME a branch that breaks out goes on to clear the
 status line and show the game prompt; a branch that leaves its own question
 on the screen sends the output and returns itself.
-Original address: 2:03AB.
 */
 int olt_input(void) /* input state machine of the module    */
 #endif
@@ -1362,7 +1352,6 @@ The shapes below are the original's, as the rebuild shows: each branch ends
 in its own "prfmsg(BEEP); break;" or "prfmsg(GAME);" and the compiler merges
 the identical tails; the ending of YOUSUR and of the four commands that
 return 0 is likewise written out each time.
-Original address: 0x00402F12.
 */
 SHORT EXPORT oltstatus(void) /* handle one key typed in the game     */
 #else
@@ -1397,7 +1386,6 @@ The shapes below are the original's, as the rebuild shows: each branch ends
 in its own "prfmsg(BEEP); break;" or "prfmsg(GAME);" and the compiler merges
 the identical tails; the ending of YOUSUR and of the four commands that
 return 0 is likewise written out each time.
-Original address: 2:197A.
 */
 int EXPORT oltstatus(void) /* handle one key typed in the game     */
 #endif
@@ -2244,7 +2232,6 @@ for a user who is in the module when his status changes.  A cycle status
 (240) goes straight to the cycle routine; status 251 first clears the
 channel's input (btucli) and then also goes to the cycle routine; every
 other status gets the system's default handling.
-Original address: 0x004047AD.
 */
 #else
 /*
@@ -2253,7 +2240,6 @@ for a user who is in the module when his status changes.  A cycle status
 (240) goes straight to the cycle routine; status 251 first clears the
 channel's input (btucli) and then also goes to the cycle routine; every
 other status gets the system's default handling.
-Original address: 2:3106.
 */
 #endif
 void olt_status_input(void) /* status-input routine of the module   */
@@ -2274,7 +2260,6 @@ The hang-up (lost carrier) routine of the module block.  It makes the
 module's message file current, forgets the user who was on the status
 screen if it was this user, and, when the caller was in the game, saves his
 character and removes his marker from the other players' screens.
-Original address: 0x004047E8.
 */
 #else
 /*
@@ -2282,7 +2267,6 @@ The hang-up (lost carrier) routine of the module block.  It makes the
 module's message file current, forgets the user who was on the status
 screen if it was this user, and, when the caller was in the game, saves his
 character and removes his marker from the other players' screens.
-Original address: 2:314A.
 */
 #endif
 void olt_hangup(void) /* a caller has dropped carrier         */
@@ -2308,14 +2292,12 @@ void olt_hangup(void) /* a caller has dropped carrier         */
 The delete-account routine of the module block.  It is given a user-id and
 removes every record of the player file that belongs to it: each record
 found by the user-id key is read and deleted until none is left.
-Original address: 0x00404851.
 */
 #else
 /*
 The delete-account routine of the module block.  It is given a user-id and
 removes every record of the player file that belongs to it: each record
 found by the user-id key is read and deleted until none is left.
-Original address: 2:31BE.
 */
 #endif
 void olt_delete_account(char* userid) /* delete a user's characters           */
@@ -2335,14 +2317,12 @@ void olt_delete_account(char* userid) /* delete a user's characters           */
 /*
 The shut-down routine of the module block (the finish routine).  It closes
 the message file and the data files.
-Original address: 0x00404894.
 */
 #else
 /*
 The shut-down routine of the module block (the finish routine).  It closes
 the message file and the Btrieve files.  The activation file is closed here
 although it was never opened (sic): its pointer is still empty.
-Original address: 2:3212.
 */
 #endif
 void olt_shutdown(void) /* close the files at shut-down         */
@@ -2362,12 +2342,10 @@ void olt_shutdown(void) /* close the files at shut-down         */
 #ifdef GCWINNT
 /*
 The midnight clean-up routine of the module block.  It does nothing.
-Original address: 0x004048E9.
 */
 #else
 /*
 The midnight clean-up routine of the module block.  It does nothing.
-Original address: 2:329E.
 */
 #endif
 void olt_midnight_cleanup(void) /* nothing to do at midnight            */
@@ -2377,13 +2355,11 @@ void olt_midnight_cleanup(void) /* nothing to do at midnight            */
 /*
 Loads the maps of the three groups of worlds (0 to 6, 7 to 13 and 14 to
 20) into the map caches.
-Original address: 0x004048EA.
 */
 #else
 /*
 Loads the maps of the three groups of worlds (0 to 6, 7 to 13 and 14 to
 20) into the map caches.
-Original address: 2:32A3.
 */
 #endif
 void EXPORT oltloamap(void) /* load all the maps                    */
@@ -2396,12 +2372,10 @@ void EXPORT oltloamap(void) /* load all the maps                    */
 #ifdef GCWINNT
 /*
 Asks the system for the volatile record kept for each user (struct vda).
-Original address: 0x004048FA.
 */
 #else
 /*
 Asks the system for the volatile record kept for each user (struct vda).
-Original address: 2:32BE.
 */
 #endif
 void EXPORT oltmemory(void) /* claim the per-user record            */
@@ -2418,7 +2392,6 @@ SPLLGT to SPLMCN and SELPCT, kept in the fifteen words of option_words),
 the four special characters, the activation code (ACTCOD, copied into its
 15-byte buffer) and the highest baud rate that may play (WHTBAD, 2400 to
 57600).
-Original address: 0x00404906.
 */
 #else
 /*
@@ -2429,7 +2402,6 @@ SPLLGT to SPLMCN and SELPCT, kept in the fifteen words of option_words),
 the four special characters, the activation code (ACTCOD, copied into its
 15-byte buffer) and the highest baud rate that may play (WHTBAD, 2400 to
 57600).
-Original address: 2:32D3.
 */
 #endif
 void EXPORT oltinivar(void) /* read the options                     */
@@ -2482,7 +2454,6 @@ and the vda.music_on word of his record are cleared, his typed-ahead text
 (vda.onHoldText) is wiped, he is given 100 minutes of free time (btumil), the
 details around him are set up, the two introduction screens are sent and the
 game is entered in state PUSBEG.  Nothing happens when he has no character.
-Original address: 0x00404AD5.
 */
 #else
 /*
@@ -2491,7 +2462,6 @@ and the vda.music_on word of his record are cleared, his typed-ahead text
 (vda.typed_ahead) is wiped, he is given 100 minutes of free time (btumil), the
 details around him are set up, the two introduction screens are sent and the
 game is entered in state PUSBEG.  Nothing happens when he has no character.
-Original address: 2:346A.
 */
 #endif
 void EXPORT oltbegin(void) /* start the game for this player       */
@@ -2528,7 +2498,6 @@ Otherwise the channel's input is read, and a line that still fits (the text
 stays under 30 characters) is appended.  When the user is in the game and the
 screen is up (vda.screen_up equal to 1) a cycle status is injected so that the
 routine runs again; a status result of 0 sends the pending output.
-Original address: 0x00404B93.
 */
 #else
 /*
@@ -2541,7 +2510,6 @@ Otherwise the channel's input is read, and a line that still fits (the text
 stays under 30 characters) is appended.  When the user is in the game and the
 screen is up (vda.screen_up equal to 1) a cycle status is injected so that the
 routine runs again; a status result of 0 sends the pending output.
-Original address: 2:3547.
 */
 #endif
 void EXPORT oltcycle(void) /* collect typed text for the game      */
@@ -2598,14 +2566,12 @@ void EXPORT oltcycle(void) /* collect typed text for the game      */
 /*
 Tells whether a character name is on file: the player file is searched by
 the name key (key 1).  Gives 1 when it is, else 0.
-Original address: 0x00404D34.
 */
 SHORT EXPORT oltqeqchn(char* name) /* does this character name exist?      */
 #else
 /*
 Tells whether a character name is on file: the player file is searched by
 the name key (key 1).  Gives 1 when it is, else 0.
-Original address: 2:3723.
 */
 int EXPORT oltqeqchn(char* name) /* does this character name exist?      */
 #endif
@@ -2622,14 +2588,12 @@ int EXPORT oltqeqchn(char* name) /* does this character name exist?      */
 /*
 Tells whether a user has a character: the player file is searched by the
 user-id key (key 0).  Gives 1 when found, else 0.
-Original address: 0x00404D61.
 */
 SHORT EXPORT oltqeqpla(struct usracc* usa) /* does this user have a character? */
 #else
 /*
 Tells whether a user has a character: the player file is searched by the
 user-id key (key 0).  Gives 1 when found, else 0.
-Original address: 2:3760.
 */
 int EXPORT oltqeqpla(struct usracc* usa) /* does this user have a character? */
 #endif
@@ -2645,12 +2609,10 @@ int EXPORT oltqeqpla(struct usracc* usa) /* does this user have a character? */
 #ifdef GCWINNT
 /*
 The user has asked to leave the game: the state becomes EXIT.
-Original address: 0x00404D8E.
 */
 #else
 /*
 The user has asked to leave the game: the state becomes EXIT.
-Original address: 2:379D.
 */
 #endif
 void EXPORT oltextusr(void) /* leave the game                       */
@@ -2668,7 +2630,6 @@ first character, kept in key_char, and margc is 1; an escape sequence "[A" to
 "[D" (the cursor keys) is turned into its letter plus 32 (the lower-case a to
 d) and the position key_pos is 2 (the typed text is read from the third
 character on), else 1.  With no input margc is 0.
-Original address: 0x00404DA5.
 */
 SHORT oltchkkey(void)
 #else
@@ -2681,7 +2642,6 @@ first character, kept in key_char, and margc is 1; an escape sequence "[A" to
 "[D" (the cursor keys) is turned into its letter plus 32 (the lower-case a to
 d) and the position key_pos is 2 (the typed text is read from the third
 character on), else 1.  With no input margc is 0.
-Original address: 2:37C1.
 */
 int EXPORT oltchkkey(void) /* was a game key typed?                */
 #endif
@@ -2753,13 +2713,11 @@ int EXPORT oltchkkey(void) /* was a game key typed?                */
 #ifdef GCWINNT
 /*
 Tells whether the key just typed is the up arrow: "8" or "a".
-Original address: 0x00404F4E.
 */
 SHORT EXPORT oltuparr(void) /* is it the up arrow?                  */
 #else
 /*
 Tells whether the key just typed is the up arrow: "8" or "a".
-Original address: 2:39B9.
 */
 int EXPORT oltuparr(void) /* is it the up arrow?                  */
 #endif
@@ -2774,13 +2732,11 @@ int EXPORT oltuparr(void) /* is it the up arrow?                  */
 #ifdef GCWINNT
 /*
 Tells whether the key just typed is the down arrow: "2" or "b".
-Original address: 0x00404F68.
 */
 SHORT EXPORT oltdnarr(void) /* is it the down arrow?                */
 #else
 /*
 Tells whether the key just typed is the down arrow: "2" or "b".
-Original address: 2:39DA.
 */
 int EXPORT oltdnarr(void) /* is it the down arrow?                */
 #endif
@@ -2795,13 +2751,11 @@ int EXPORT oltdnarr(void) /* is it the down arrow?                */
 #ifdef GCWINNT
 /*
 Tells whether the key just typed is the left arrow: "4" or "d".
-Original address: 0x00404F82.
 */
 SHORT EXPORT oltlfarr(void) /* is it the left arrow?                */
 #else
 /*
 Tells whether the key just typed is the left arrow: "4" or "d".
-Original address: 2:39FB.
 */
 int EXPORT oltlfarr(void) /* is it the left arrow?                */
 #endif
@@ -2816,13 +2770,11 @@ int EXPORT oltlfarr(void) /* is it the left arrow?                */
 #ifdef GCWINNT
 /*
 Tells whether the key just typed is the right arrow: "6" or "c".
-Original address: 0x00404F9C.
 */
 SHORT EXPORT oltriarr(void) /* is it the right arrow?               */
 #else
 /*
 Tells whether the key just typed is the right arrow: "6" or "c".
-Original address: 2:3A1C.
 */
 int EXPORT oltriarr(void) /* is it the right arrow?               */
 #endif
@@ -2842,7 +2794,6 @@ player.charisma) to the lowest values the class allows (the class table's
 first group of six, pclass.stat_min), then shows three messages: OLTPOI and
 OLTMIN, each with the six lowest values, and OLTMAX with the six highest
 values (the second group, pclass.stat_max).
-Original address: 0x00404FB6.
 */
 #else
 /*
@@ -2852,7 +2803,6 @@ player.charisma) to the lowest values the class allows (the class table's
 first group of six, pclass.stat_min), then shows three messages: OLTPOI and
 OLTMIN, each with the six lowest values, and OLTMAX with the six highest
 values (the second group, pclass.stat_max).
-Original address: 2:3A3D.
 */
 #endif
 void EXPORT oltminmax(void) /* set the abilities to their minimum   */
@@ -2892,7 +2842,6 @@ chosen by the menu word (vda.choice): 0 is player.strength, 1 is
 player.wisdom, 2 is player.intelligence, 3 is player.dexterity, 4 is
 player.constitution and 5 is player.charisma.  The state becomes ENTVAL and
 the message gets the menu word plus 17 and the ability's value.
-Original address: 0x004051FF.
 */
 #else
 /*
@@ -2901,7 +2850,6 @@ chosen by the menu word (vda.choice): 0 is player.strength, 1 is
 player.wisdom, 2 is player.intelligence, 3 is player.dexterity, 4 is
 player.constitution and 5 is player.charisma.  The state becomes ENTVAL and
 the message gets the menu word plus 17 and the ability's value.
-Original address: 2:3CC8.
 */
 #endif
 void EXPORT oltprnval(void) /* show one ability for editing         */
@@ -2938,13 +2886,11 @@ void EXPORT oltprnval(void) /* show one ability for editing         */
 #ifdef GCWINNT
 /*
 Tells whether a character is the key just typed (key_char).
-Original address: 0x004052B4.
 */
 SHORT EXPORT samcar(char ch) /* same as the last key?                */
 #else
 /*
 Tells whether a character is the key just typed (key_char).
-Original address: 2:3D87.
 */
 int EXPORT samcar(char ch) /* same as the last key?                */
 #endif
@@ -2967,7 +2913,6 @@ point.  The ability is chosen by the menu word in the volatile record
 value (the class table's second group of six, in the same order); if it would,
 the beep message is sent and nothing changes.  Otherwise the number of points
 still to spend (vda.points_left) goes down by one and the new count is shown.
-Original address: 0x004052CC.
 */
 #else
 /*
@@ -2980,7 +2925,6 @@ point.  The ability is chosen by the menu word in the volatile record
 value (the class table's second group of six, in the same order); if it would,
 the beep message is sent and nothing changes.  Otherwise the number of points
 still to spend (vda.points_left) goes down by one and the new count is shown.
-Original address: 2:3DA7.
 */
 #endif
 void EXPORT oltaddval(void) /* add one point to an ability          */
@@ -3048,7 +2992,6 @@ lowest value (the class table's first group of six, pclass.stat_min, in the
 same order as the highest values); if it would, the beep message is sent and
 nothing changes.  Otherwise the number of points to spend (vda.points_left)
 goes up by one and the new count is shown.
-Original address: 0x004054B2.
 */
 #else
 /*
@@ -3058,7 +3001,6 @@ lowest value (the class table's first group of six, pclass.stat_min, in the
 same order as the highest values); if it would, the beep message is sent and
 nothing changes.  Otherwise the number of points to spend (vda.points_left)
 goes up by one and the new count is shown.
-Original address: 2:3F61.
 */
 #endif
 void EXPORT oltsubval(void) /* take one point from an ability       */
@@ -3134,7 +3076,6 @@ and player.spell_level_adj.  The race's six ability bonuses and then the
 class's six are added to the abilities (player.strength, player.wisdom,
 player.intelligence, player.dexterity, player.constitution, player.charisma).
 The character is saved, its summary printed and the game menu entered.
-Original address: 0x00405698.
 */
 #else
 /*
@@ -3152,7 +3093,6 @@ and player.spell_level_adj.  The race's six ability bonuses and then the
 class's six are added to the abilities (player.strength, player.wisdom,
 player.intelligence, player.dexterity, player.constitution, player.charisma).
 The character is saved, its summary printed and the game menu entered.
-Original address: 2:411B.
 */
 #endif
 void EXPORT oltfinishc(void) /* finish creating a character          */
@@ -3228,14 +3168,12 @@ void EXPORT oltfinishc(void) /* finish creating a character          */
 The welcome screen: the user's transfer-file state and the page-break
 setting are cleared (btuxnf, btupbc), the entry message is sent, and the
 user goes to the character menu.
-Original address: 0x00405975.
 */
 #else
 /*
 The welcome screen: the user's channel is put in single-key input
 (key_input_on), the entry message is sent, and the user goes to the character
 menu.
-Original address: 2:44F2.
 */
 #endif
 void EXPORT oltwelcom(void) /* welcome the player                   */
@@ -3252,7 +3190,6 @@ Starts a brand-new character: the create message is sent, the volatile
 record (the part of the vda the size of a player record, 452 bytes) is
 cleared, and the character summary is printed and the character screen
 entered.
-Original address: 0x00405995.
 */
 #else
 /*
@@ -3260,7 +3197,6 @@ Starts a brand-new character: the create message is sent, the volatile
 record (the part of the vda the size of a player record, 452 bytes) is
 cleared, and the character summary is printed and the character screen
 entered.
-Original address: 2:4520.
 */
 #endif
 void EXPORT oltmakcha(void) /* make a new character                 */
@@ -3276,13 +3212,11 @@ void EXPORT oltmakcha(void) /* make a new character                 */
 /*
 Shows the high-score screen: the user's state becomes 32, the two
 high-score messages are printed and the menu word (vda.choice) is set to 1.
-Original address: 0x004059CC.
 */
 #else
 /*
 Shows the high-score screen: the user's state becomes 32, the two
 high-score messages are printed and the menu word (vda.choice) is set to 1.
-Original address: 2:456A.
 */
 #endif
 void EXPORT olthighsc(void) /* start the high-score display         */
@@ -3300,7 +3234,6 @@ the level, the hit points and the six abilities; the lines of the
 empty slots up to six get message 64 (REMCHA) filled with dashes.
 The account's first character is read by key (oltqeqpla), the following ones
 with qnpbtv while they still belong to the user.
-Original address: 0x004059FB.
 */
 void oltprncha(void)
 #else
@@ -3311,7 +3244,6 @@ the level, the hit points and the six abilities; the lines of the
 empty slots up to six get message 64 (REMCHA) filled with dashes.
 The account's first character is read by key (oltqeqpla), the following ones
 with qnpbtv while they still belong to the user.
-Original address: 2:45A7.
 */
 void EXPORT oltprncha(void) /* list the account's characters        */
 #endif
@@ -3420,7 +3352,6 @@ Goes to the main menu: the main-menu message is sent, the menu word
 the user's state becomes the main menu (58) with its message (the menu word
 plus 16), echo is switched off and the input-injection code 240 is queued
 (btuinj).
-Original address: 0x00405C1F.
 */
 #else
 /*
@@ -3429,7 +3360,6 @@ Goes to the main menu: the main-menu message is sent, the menu word
 the user's state becomes the main menu (58) with its message (the menu word
 plus 16), echo is switched off and the input-injection code 240 is queued
 (btuinj).
-Original address: 2:4713.
 */
 #endif
 void EXPORT oltgomenu(void) /* go to the main menu                  */
@@ -3447,7 +3377,6 @@ void EXPORT oltgomenu(void) /* go to the main menu                  */
 Counts the characters of an account: the player file is searched for the
 account's first record (key 0) and the following records are counted while
 they belong to the same account.  Returns the count, 0 if there is none.
-Original address: 0x00405C8F.
 */
 SHORT oltmancha(
                      struct usracc* usa)
@@ -3456,7 +3385,6 @@ SHORT oltmancha(
 Counts the characters of an account: the player file is searched for the
 account's first record (key 0) and the following records are counted while
 they belong to the same account.  Returns the count, 0 if there is none.
-Original address: 2:4790.
 */
 int EXPORT oltmancha(/* number of characters of an account   */
                      struct usracc* usa) /*   the account */
@@ -3514,7 +3442,6 @@ Saves the character of the user (the volatile record starts with the player
 record).  The player file is searched by the character name (key 1); if the
 character exists it is updated, otherwise inserted.  Then the high-score
 table is brought up to date (oltupdhih).
-Original address: 0x00405D2C.
 */
 #else
 /*
@@ -3522,7 +3449,6 @@ Saves the character of the user (the volatile record starts with the player
 record).  The player file is searched by the character name (key 1); if the
 character exists it is updated, otherwise inserted.  Then the high-score
 table is brought up to date (oltupdhih).
-Original address: 2:483A.
 */
 #endif
 void EXPORT oltsavcha(void) /* save the character                   */
@@ -3548,7 +3474,6 @@ cleared, the menu word (vda.choice) is cleared, the character-menu message is
 sent, the user's state becomes the character menu (70) with its message (the
 menu word plus 17), the screen-state word (vda.screen_up) is set to 1 and the
 input-injection code 240 is queued.
-Original address: 0x00405D8B.
 */
 #else
 /*
@@ -3557,7 +3482,6 @@ cleared, the menu word (vda.choice) is cleared, the character-menu message is
 sent, the user's state becomes the character menu (70) with its message (the
 menu word plus 17), the screen-state word (vda.screen_up) is set to 1 and the
 input-injection code 240 is queued.
-Original address: 2:48C1.
 */
 #endif
 void EXPORT oltgochar(void) /* go to the character menu             */
@@ -3579,7 +3503,6 @@ that no more can be made (message 45, with the menu number in vda.choice plus
 the creation are printed, the user's state becomes the name prompt, echo is
 switched on (btuech), the screen-state word (vda.screen_up) is cleared and the
 time allowed is set to 14 minutes (btumil).
-Original address: 0x00405E0B.
 */
 #else
 /*
@@ -3591,7 +3514,6 @@ introduce the creation are printed, the user's state becomes the name prompt,
 line input is switched on (text_input_on), the screen-state word
 (vda.screen_up) is cleared and the time allowed is set to 14 minutes
 (btumil).
-Original address: 2:494F.
 */
 #endif
 void EXPORT oltcrecha(void) /* start creating a character           */
@@ -3619,13 +3541,11 @@ void EXPORT oltcrecha(void) /* start creating a character           */
 /*
 The player has chosen to delete a character: the user's state becomes the
 delete prompt and its message is printed.
-Original address: 0x00405E9B.
 */
 #else
 /*
 The player has chosen to delete a character: the user's state becomes the
 delete prompt and its message is printed.
-Original address: 2:49F4.
 */
 #endif
 void EXPORT oltdelcha(void) /* ask which character to delete        */
@@ -3639,7 +3559,6 @@ Clears the lines from first to last of the character's screen: each is
 sent as message 74 (CLRLIN) with the line number, except line 18 of a user
 who is in the game state, which is sent as message 75 (CLRLIN2).  The text
 is then sent to the user and the output buffer cleared.
-Original address: 0x00405EB2.
 */
 void oltclrlin(           
                       SHORT unum,  
@@ -3651,7 +3570,6 @@ Clears the lines from first to last of the character's screen: each is
 sent as message 74 (CLRLIN) with the line number, except line 18 of a user
 who is in the game state, which is sent as message 75 (CLRLIN2).  The text
 is then sent to the user and the output buffer cleared.
-Original address: 2:4A18.
 */
 void EXPORT oltclrlin(           /* clear a range of screen lines        */
                       int unum,  /*   the user number                    */
@@ -3689,7 +3607,6 @@ records of the user's account are read in order (qrybtv on the user id,
 then qnpbtv for the next); the record that is the which-th one (counting
 from 1) is deleted.  The search ends at the first record that no longer
 belongs to the account.
-Original address: 0x00405F12.
 */
 void oltremcha(           
                       SHORT which)
@@ -3700,7 +3617,6 @@ records of the user's account are read in order (qrybtv on the user id,
 then qnpbtv for the next); the record that is the which-th one (counting
 from 1) is deleted.  The search ends at the first record that no longer
 belongs to the account.
-Original address: 2:4A81.
 */
 void EXPORT oltremcha(           /* delete one of the user's characters  */
                       int which) /*   the number of the character, 1 up  */
@@ -3786,7 +3702,6 @@ shield (player.shield_num), which are sent in their turn.  Last the map row,
 column and world of the character (player.map_row, player.map_col,
 player.map_world) are saved in the volatile record (vda.saved_row,
 vda.saved_col, vda.saved_world).
-Original address: 0x00405FD3.
 */
 #else
 /*
@@ -3803,7 +3718,6 @@ shield (player.shield_num), which are sent in their turn.  Last the map row,
 column and world of the character (player.map_row, player.map_col,
 player.map_world) are saved in the volatile record (vda.saved_row,
 vda.saved_col, vda.saved_world).
-Original address: 2:4B50.
 */
 #endif
 void EXPORT oltprninf(          /* show the character's information     */
@@ -3846,7 +3760,6 @@ Loads the character of the user into the volatile record.  The user's
 character records are read in order (qrybtv on the user id, then qnpbtv
 for each following one) straight into the volatile record (vdaptr), until
 the which-th one (counting from 1) has been read.
-Original address: 0x0040620A.
 */
 #else
 /*
@@ -3854,7 +3767,6 @@ Loads the character of the user into the volatile record.  The user's
 character records are read in order (qrybtv on the user id, then qnpbtv
 for each following one) straight into the volatile record (vdaptr), until
 the which-th one (counting from 1) has been read.
-Original address: 2:4DF9.
 */
 #endif
 void EXPORT oltloacha(           /* load one of the user's characters    */
@@ -3906,7 +3818,6 @@ the character is from the far corner of the map (150 minus the column
 player.map_col, 160 minus the row player.map_row, 20 minus the world
 player.map_world); page 6 prints it with the long at player.bank_gold.  The
 text is then sent to the user.
-Original address: 0x0040628E.
 */
 #else
 /*
@@ -3918,7 +3829,6 @@ the character is from the far corner of the map (150 minus the column
 player.map_col, 160 minus the row player.map_row, 20 minus the world
 player.map_world); page 6 prints it with the long at player.bank_gold.  The
 text is then sent to the user.
-Original address: 2:4EA7.
 */
 #endif
 void EXPORT oltinfgam(          /* show a page of the game information  */
@@ -3967,7 +3877,6 @@ user number, but not the -9999 of nobody) is made to take its turn (oltmoncha
 chooses the direction, oltmonupd moves it; the monster's number as a negative
 user number stands for the monster).  Then "Printing Map" is written to the
 log and the map is printed (oltprnmap).
-Original address: 0x00406426.
 */
 #else
 /*
@@ -3979,7 +3888,6 @@ user number, but not the -9999 of nobody) is made to take its turn (oltmoncha
 chooses the direction, oltmonupd moves it; the monster's number as a negative
 user number stands for the monster).  Then "Printing Map" is written to the
 log and the map is printed (oltprnmap).
-Original address: 2:5001.
 */
 #endif
 void EXPORT oltdismap(void) /* print the map to the user            */
@@ -4032,7 +3940,6 @@ detail list; a monster is given the letter A + its position in the list.  The
 window is then sent line by line (message PRNMAP) with the ANSI colour chosen
 by the character shown, followed by the end of the line colour and the output
 to the user.
-Original address: 0x004064BC.
 */
 void oltprnmap(           
                       SHORT world)
@@ -4050,7 +3957,6 @@ detail list; a monster is given the letter A + its position in the list.  The
 window is then sent line by line (message PRNMAP) with the ANSI colour chosen
 by the character shown, followed by the end of the line colour and the output
 to the user.
-Original address: 2:50C9.
 */
 void EXPORT oltprnmap(           /* show the map around the player       */
                       int world) /*   the world to show                  */
@@ -4312,7 +4218,6 @@ Stepping on some squares has a side effect for a player: the force field
 takes the hiking boots, the castle toll of 200000 gold is charged, a jail
 key or a boat gate key is used up, the frigate is boarded or left, and each
 step counts down the burning and poison and eats the food.
-Original address: 0x00406C98.
 */
 SHORT oltchkdir(          
                      SHORT unum, 
@@ -4332,7 +4237,6 @@ Stepping on some squares has a side effect for a player: the force field
 takes the hiking boots, the castle toll of 200000 gold is charged, a jail
 key or a boat gate key is used up, the frigate is boarded or left, and each
 step counts down the burning and poison and eats the food.
-Original address: 2:58B7.
 */
 int EXPORT oltchkdir(          /* may the mover step in a direction?   */
                      int unum, /*   user number, or -(slot+1)          */
@@ -4815,7 +4719,6 @@ stands (zeroed first, so an empty line).  Reason 10 first copies the
 "end of the world" text but, having no break, falls straight into the
 code of reason 11, which copies the "walls" text over it (sic: the
 "end of the world" text is never shown).
-Original address: 0x004078A0.
 */
 #else
 /*
@@ -4827,7 +4730,6 @@ stands (zeroed first, so an empty line).  Reason 10 first copies the
 "end of the world" text but, having no break, falls straight into the
 code of reason 11, which copies the "walls" text over it (sic: the
 "end of the world" text is never shown).
-Original address: 2:655A.
 */
 #endif
 void EXPORT oltnomove(            /* tell the player why a move failed    */
@@ -4911,7 +4813,6 @@ Clears the detail list of the current player.  The 24 detail lines are
 each emptied and filled with fourteen dashes (the "free" look), their
 numbers are set to 1000 (free), the five 100-byte message lines are
 cleared and four counters of the record are reset to zero.
-Original address: 0x00407A93.
 */
 #else
 /*
@@ -4919,7 +4820,6 @@ Clears the detail list of the current player.  The 24 detail lines are
 each emptied and filled with fourteen dashes (the "free" look), their
 numbers are set to 1000 (free), the five 100-byte message lines are
 cleared and four counters of the record are reset to zero.
-Original address: 2:6641.
 */
 #endif
 void EXPORT oltsetdet(void) /* empty the detail list of the player  */
@@ -4951,7 +4851,6 @@ who is in the game, whose place the current player can see (oltinarea() with
 the other player's row player.map_row, column player.map_col and world
 player.map_world) and whose flag player.invis_time is zero is added to the
 current player's list with his name and user number.
-Original address: 0x00407B5A.
 */
 #else
 /*
@@ -4960,7 +4859,6 @@ who is in the game, whose place the current player can see (oltinarea() with
 the other player's row player.map_row, column player.map_col and world
 player.map_world) and whose flag player.invis_time is zero is added to the
 current player's list with his name and user number.
-Original address: 2:6742.
 */
 #endif
 void EXPORT oltfirstt(void) /* add the current player to the lists  */
@@ -4989,7 +4887,6 @@ Inside the window the place is seen when the option option_words[0] is on,
 when the viewer is a monster, or when the viewer's own screen buffer
 (vda.screen, 21 columns wide, the viewer at row 4 and column 9) holds an
 asterisk at that place.  Returns 1 when seen, 0 when not.
-Original address: 0x00407C21.
 */
 SHORT oltinarea(           
                      SHORT unum,  
@@ -5010,7 +4907,6 @@ Inside the window the place is seen when the option option_words[0] is on,
 when the viewer is a monster, or when the viewer's own screen buffer
 (vda.screen, 21 columns wide, the viewer at row 4 and column 9) holds an
 asterisk at that place.  Returns 1 when seen, 0 when not.
-Original address: 2:6859.
 */
 int EXPORT oltinarea(           /* is a place inside a viewer's window  */
                      int unum,  /*   the viewer; negative: a monster    */
@@ -5193,7 +5089,6 @@ the option character horse_symbol when the player is on a horse
 detail number below zero; otherwise the line holds just the name.  The line's
 number is set to detail, the line is shown with oltprndet() and the search
 ends.
-Original address: 0x00407EF7.
 */
 #else
 /*
@@ -5206,7 +5101,6 @@ the option character horse_symbol when the player is on a horse
 detail number below zero; otherwise the line holds just the name.  The line's
 number is set to detail, the line is shown with oltprndet() and the search
 ends.
-Original address: 2:6AD9.
 */
 #endif
 void EXPORT oltadddet(            /* add a name to a player's detail list */
@@ -5256,7 +5150,6 @@ the record's vda.detail_page is zero, the second page otherwise.  Line n is
 drawn in column 2 + n % 3 (2, 3 or 4) and its width is 6, 25, 45 or 64
 characters in turn for each group of three.  The text is the line itself (18
 bytes, detail_text[n]).  The output is then sent and the buffer cleared.
-Original address: 0x0040803D.
 */
 #else
 /*
@@ -5266,7 +5159,6 @@ the record's vda.detail_page is zero, the second page otherwise.  Line n is
 drawn in column 2 + n % 3 (2, 3 or 4) and its width is 6, 25, 45 or 64
 characters in turn for each group of three.  The text is the line itself (18
 bytes, detail_text[n]).  The output is then sent and the buffer cleared.
-Original address: 2:6BF7.
 */
 #endif
 void EXPORT oltprndet(            /* show one detail line to a player     */
@@ -5376,7 +5268,6 @@ void EXPORT oltprndet(            /* show one detail line to a player     */
 /*
 Finds a number in a player's detail list.  Returns the line (0 to 23)
 that holds it, or 25 when it is not there.
-Original address: 0x0040847E.
 */
 SHORT EXPORT oltdetpos(            /* line of the list holding a number    */
                      SHORT unum,   /*   the player whose list it is        */
@@ -5385,7 +5276,6 @@ SHORT EXPORT oltdetpos(            /* line of the list holding a number    */
 /*
 Finds a number in a player's detail list.  Returns the line (0 to 23)
 that holds it, or 25 when it is not there.
-Original address: 2:6E3D.
 */
 int EXPORT oltdetpos(            /* line of the list holding a number    */
                      int unum,   /*   the player whose list it is        */
@@ -5420,7 +5310,6 @@ window (or the current player's flag player.invis_time is set) but he is in the
 list, he is taken out of it and the old place is redrawn.  The screen
 position of a place is its distance from the other player plus 11 rows
 and plus 38 columns.
-Original address: 0x004084B7.
 */
 #else
 /*
@@ -5436,7 +5325,6 @@ window (or the current player's flag player.invis_time is set) but he is in the
 list, he is taken out of it and the old place is redrawn.  The screen
 position of a place is its distance from the other player plus 11 rows
 and plus 38 columns.
-Original address: 2:6E82.
 */
 #endif
 void EXPORT oltupdoth(           /* show a player's move to the others   */
@@ -5523,7 +5411,6 @@ void EXPORT oltupdoth(           /* show a player's move to the others   */
 /*
 Tells whether a number is in a player's detail list: 1 when it is,
 0 when it is not.
-Original address: 0x00408751.
 */
 SHORT EXPORT oltindet(            /* is a number in the detail list       */
                     SHORT unum,   /*   the player whose list it is        */
@@ -5532,7 +5419,6 @@ SHORT EXPORT oltindet(            /* is a number in the detail list       */
 /*
 Tells whether a number is in a player's detail list: 1 when it is,
 0 when it is not.
-Original address: 2:70C2.
 */
 int EXPORT oltindet(            /* is a number in the detail list       */
                     int unum,   /*   the player whose list it is        */
@@ -5558,14 +5444,12 @@ int EXPORT oltindet(            /* is a number in the detail list       */
 Takes a number out of a player's detail list: the line holding it is
 made free again (number 1000, the line cleared and filled with fourteen
 dashes) and redrawn with oltprndet().  Does nothing if it is not there.
-Original address: 0x0040878A.
 */
 #else
 /*
 Takes a number out of a player's detail list: the line holding it is
 made free again (number 1000, the line cleared and filled with fourteen
 dashes) and redrawn with oltprndet().  Does nothing if it is not there.
-Original address: 2:7106.
 */
 #endif
 void EXPORT oltdeldet(            /* remove a number from the detail list */
@@ -5601,7 +5485,6 @@ character is fetched with map_char_wrapped(); the two special
 characters 155 and 228 are replaced by the options castle_symbol and
 timewarp_symbol, and the result goes to oltprnchh() with the screen
 position given.
-Original address: 0x00408833.
 */
 #else
 /*
@@ -5610,7 +5493,6 @@ character is fetched with map_char_wrapped(); the two special
 characters 155 and 228 are replaced by the options castle_symbol and
 timewarp_symbol, and the result goes to oltprnchh() with the screen
 position given.
-Original address: 2:71B4.
 */
 #endif
 void EXPORT oltprnmpp(           /* draw the map character at a place    */
@@ -5654,7 +5536,6 @@ equal the given ones).  Otherwise the picture message is chosen by the kind of
 character (a letter, a punctuation mark, one of the symbols of the walls,
 doors, water and so on, a special one, or any other) and printed with the
 screen column, the screen row and the character.
-Original address: 0x0040887F.
 */
 #else
 /*
@@ -5668,7 +5549,6 @@ equal the given ones).  Otherwise the picture message is chosen by the kind of
 character (a letter, a punctuation mark, one of the symbols of the walls,
 doors, water and so on, a special one, or any other) and printed with the
 screen column, the screen row and the character.
-Original address: 2:7204.
 */
 #endif
 void EXPORT oltprnchh(           /* draw one map character for a player  */
@@ -5735,7 +5615,6 @@ void EXPORT oltprnchh(           /* draw one map character for a player  */
 Is the given user in the game itself?  True (1) when the user is in this
 module (the module number saved at registration) and in state 123 (GAME),
 otherwise 0.
-Original address: 0x00408A6F.
 */
 SHORT oltingame(          
                      SHORT unum)
@@ -5744,7 +5623,6 @@ SHORT oltingame(
 Is the given user in the game itself?  True (1) when the user is in this
 module (the module number saved at registration) and in state 123 (GAME),
 otherwise 0.
-Original address: 2:73C5.
 */
 int EXPORT oltingame(          /* is the user playing the game?        */
                      int unum) /*   user number                        */
@@ -5768,7 +5646,6 @@ caller and is not dead or otherwise out of play (player.dead is 0) and who
 stands on that row (player.map_row), column (player.map_col) and world
 (player.map_world) makes the answer 1.  If no player does, the monsters are
 asked (oltchekonm).
-Original address: 0x00408AA7.
 */
 SHORT EXPORT oltchekon(           /* is someone on this place?            */
                      SHORT unum,  /*   the asker's user number (skipped)  */
@@ -5785,7 +5662,6 @@ caller and is not dead or otherwise out of play (player.dead is 0) and who
 stands on that row (player.map_row), column (player.map_col) and world
 (player.map_world) makes the answer 1.  If no player does, the monsters are
 asked (oltchekonm).
-Original address: 2:7410.
 */
 int EXPORT oltchekon(           /* is someone on this place?            */
                      int unum,  /*   the asker's user number (skipped)  */
@@ -5832,7 +5708,6 @@ rows 18 to 24) is cleared.  When the user's flag vda.panel_up is 0 the help
 menu message (OHELP) and the game's own screen (GAME) are printed; otherwise
 the message buffer (the five lines kept at vda.msg_line) is shown again.  Then
 the flag is stepped down by one and made positive.
-Original address: 0x00408B72.
 */
 #else
 /*
@@ -5841,7 +5716,6 @@ rows 18 to 24) is cleared.  When the user's flag vda.panel_up is 0 the help
 menu message (OHELP) and the game's own screen (GAME) are printed; otherwise
 the message buffer (the five lines kept at vda.msg_line) is shown again.  Then
 the flag is stepped down by one and made positive.
-Original address: 2:74EB.
 */
 #endif
 void EXPORT olthlpmen(void) /* show the help menu or the buffer     */
@@ -5862,14 +5736,12 @@ void EXPORT olthlpmen(void) /* show the help menu or the buffer     */
 The five message lines of a user (five lines of 100 bytes at vda.msg_line of
 the volatile record) are printed in screen rows 19 to 23.  The cursor is saved
 before and restored after them.
-Original address: 0x00408BF5.
 */
 #else
 /*
 The five message lines of a user (five lines of 100 bytes at vda.msg_line of
 the volatile record) are printed in screen rows 19 to 23.  The cursor is saved
 before and restored after them.
-Original address: 2:7578.
 */
 #endif
 void EXPORT oltprnbuf(          /* show the five message lines          */
@@ -5900,7 +5772,6 @@ A line of text is added to the five message lines of a user.  The lines at
 vda.msg_line are moved up by one (the first is lost), the last line
 (vda.msg_line[4]) is cleared and filled with the text.  When the user's flag
 vda.panel_up is 0 the lines are shown at once.
-Original address: 0x00408C5B.
 */
 void oltprnmsg(            
                       SHORT unum,   
@@ -5911,7 +5782,6 @@ A line of text is added to the five message lines of a user.  The lines at
 vda.msg_line are moved up by one (the first is lost), the last line
 (vda.msg_line[4]) is cleared and filled with the text.  When the user's flag
 vda.panel_up is 0 the lines are shown at once.
-Original address: 2:75E5.
 */
 void EXPORT oltprnmsg(            /* add a line to the message lines      */
                       int unum,   /*   user number                        */
@@ -5947,7 +5817,6 @@ the talk mode: the channel is put in the state it is in while text is
 typed (btuech 1), the vda.screen_up field is cleared, the time allowed is 60
 minutes (btumil) and the talk message is shown.  The message number is
 also kept at vda.last_msg.
-Original address: 0x00408D20.
 */
 #else
 /*
@@ -5956,7 +5825,6 @@ talk mode: the channel is put in the state it is in while text is typed
 (text_input_on), the vda.screen_up field is cleared, the time allowed is 60
 minutes (btumil) and the talk message is shown.  The message number is also
 kept at vda.last_msg.
-Original address: 2:76B1.
 */
 #endif
 void EXPORT olttalkin(void) /* start talking (command)              */
@@ -5981,7 +5849,6 @@ the input.  Every other user who is in the game and in the sender's area
 world player.map_world) gets the line (oltprnmsg), and they are counted.  The
 sender is told that nobody is around, or that the message was sent, and goes
 on in state GAME.
-Original address: 0x00408D64.
 */
 #else
 /*
@@ -5993,7 +5860,6 @@ the input.  Every other user who is in the game and in the sender's area
 world player.map_world) gets the line (oltprnmsg), and they are counted.  The
 sender is told that nobody is around, or that the message was sent, and goes
 on in state GAME.
-Original address: 2:7700.
 */
 #endif
 void EXPORT oltsentlk(          /* send a message to the area           */
@@ -6044,7 +5910,6 @@ its number (from 20), its name, class and race names, level, hit points and
 the six abilities (player.strength, player.intelligence, player.constitution,
 player.wisdom, player.dexterity, player.charisma).  At the end the game screen
 is shown again.  The flag vda.panel_up is set to 1.
-Original address: 0x00408E6D.
 */
 #else
 /*
@@ -6057,7 +5922,6 @@ its number (from 20), its name, class and race names, level, hit points and
 the six abilities (player.strength, player.intelligence, player.constitution,
 player.wisdom, player.dexterity, player.charisma).  At the end the game screen
 is shown again.  The flag vda.panel_up is set to 1.
-Original address: 2:7806.
 */
 #endif
 void EXPORT oltswitch(void) /* choose another character (command)   */
@@ -6119,7 +5983,6 @@ X leaves (back to the game screen), a wrong key rings the bell (BEEP).
 Most branches end by showing the game prompt (GAME) and clearing the
 message number.  The jumps the compiler made to share the endings are the
 original's, so the endings are written out each time.
-Original address: 0x00408FB6.
 */
 void oltsubstt(void)
 #else
@@ -6151,7 +6014,6 @@ X leaves (back to the game screen), a wrong key rings the bell (BEEP).
 Most branches end by showing the game prompt (GAME) and clearing the
 message number.  The jumps the compiler made to share the endings are the
 original's, so the endings are written out each time.
-Original address: 2:79AE.
 */
 void EXPORT oltsubstt(void) /* handle one answer on the game screen */
 #endif
@@ -7520,7 +7382,6 @@ panel is drawn in two halves: each call counts the user's flag word
 when it reaches zero, M to X in the second half otherwise.  After the letters
 the routine asks the detail routine of 2:673F to print the twelve lines of
 that half (lines 0 to 11 and 12 to 23).
-Original address: 0x0040AE0F.
 */
 #else
 /*
@@ -7532,7 +7393,6 @@ panel is drawn in two halves: each call counts the user's flag word
 when it reaches zero, M to X in the second half otherwise.  After the letters
 the routine asks the detail routine of 2:6BF7 to print the twelve lines of
 that half (lines 0 to 11 and 12 to 23).
-Original address: 2:924F.
 */
 #endif
 void EXPORT oltswidet(void) /* show the look-screen letters         */
@@ -7604,7 +7464,6 @@ armour, shield and the list it carries.  A thing is an item (number below
 1000), a weapon (2000 up to 3000) or ammunition (4000 up to 5000, shown
 with its count).  The list is cut into lines of about 60 characters.  The
 caller's vda.panel_up is set to 1 for the length of the routine and put back.
-Original address: 0x0040B035.
 */
 void oltlookin(          
                       SHORT line)
@@ -7622,7 +7481,6 @@ armour, shield and the list it carries.  A thing is an item (number below
 1000), a weapon (2000 up to 3000) or ammunition (4000 up to 5000, shown
 with its count).  The list is cut into lines of about 60 characters.  The
 caller's vda.panel_up is set to 1 for the length of the routine and put back.
-Original address: 2:94A1.
 */
 void EXPORT oltlookin(          /* look at a character or monster       */
                       int line) /*   the detail line chosen             */
@@ -7939,7 +7797,6 @@ degrees and moved by 90; a negative result gets 360, and a square above
 the viewer's row 9 gets another 180.  With flag zero the squares straight
 ahead (x = 4) or level (y = 9) are put at the exact angles 90, 270, 0 and
 180.
-Original address: 0x0040B7B8.
 */
 STATIC SHORT vector_to_angle(     /* angle of a unit vector               */
                              float fx,    /*   its column part                    */
@@ -7957,7 +7814,6 @@ the viewer's row 9 gets another 180.  With flag zero the squares straight
 ahead (x = 4) or level (y = 9) are put at the exact angles 90, 270, 0 and
 180.  The floating-point arguments are declared old-style so that the
 callers pass them as doubles.
-Original address: 2:9C3A.
 */
 STATIC int vector_to_angle(fx, fy, x, y, flag) /* angle of a unit vector */
 float fx; /*   the unit vector's column part      */
@@ -8022,7 +7878,6 @@ is divided by its distance to give a unit vector, and the angle routine of
 angle, and the result never exceeds the bearing.  The sibling at 2:99AF
 turns every corner the other way and keeps the angle at or above the
 bearing.
-Original address: 0x0040B880.
 */
 SHORT EXPORT oltupbond(             /* angle of the upper bond of a square  */
                      SHORT mode,    /*   0 to 7, how the bearing is read    */
@@ -8043,7 +7898,6 @@ is divided by its distance to give a unit vector, and the angle routine of
 angle, and the result never exceeds the bearing.  The sibling at 2:A085
 turns every corner the other way and keeps the angle at or above the
 bearing.
-Original address: 2:9D16.
 */
 int EXPORT oltupbond(             /* angle of the upper bond of a square  */
                      int mode,    /*   0 to 7, how the bearing is read    */
@@ -8173,7 +8027,6 @@ starts its first sector at 314 here and at 315 in the sibling, so the
 sibling leaves the bearing 314 in no sector, sic).  A
 bearing of 180 puts 180 degrees back on the angle, and the result is never
 below the bearing.
-Original address: 0x0040BB9C.
 */
 SHORT EXPORT oltdnbond(             /* angle of the lower bond of a square  */
                      SHORT mode,    /*   0 to 7, how the bearing is read    */
@@ -8189,7 +8042,6 @@ starts its first sector at 314 here and at 315 in the sibling, so the
 sibling leaves the bearing 314 in no sector, sic).  A
 bearing of 180 puts 180 degrees back on the angle, and the result is never
 below the bearing.
-Original address: 2:A085.
 */
 int EXPORT oltdnbond(             /* angle of the lower bond of a square  */
                      int mode,    /*   0 to 7, how the bearing is read    */
@@ -8331,7 +8183,6 @@ on) until the corner at row 0, column 0 has been done.  For each square:
     corner or tee becomes a solid block;
   - a square whose bearing is shaded is blanked in the buffer, any other is
     marked with a star in the player's own screen (vda.screen).
-Original address: 0x0040BEB8.
 */
 #else
 /*
@@ -8354,7 +8205,6 @@ on) until the corner at row 0, column 0 has been done.  For each square:
     corner or tee becomes a solid block;
   - a square whose bearing is shaded is blanked in the buffer, any other is
     marked with a star in the player's own screen (vda.screen).
-Original address: 2:A3F5.
 */
 #endif
 void EXPORT oltfixmap(void) /* tidy the map window's wall letters   */
@@ -8688,7 +8538,6 @@ a tee seen from below, a cross-piece on the near side), 3 for the bearings
 quarter that matches it (4 lower right, 5 lower left, 6 upper right, 7
 upper left, by the bearing's quarter), 1 for the other corners and tees,
 and 0 for any other letter.
-Original address: 0x0040C434.
 */
 SHORT oltgetcor(             
                      SHORT row,     
@@ -8706,7 +8555,6 @@ a tee seen from below, a cross-piece on the near side), 3 for the bearings
 quarter that matches it (4 lower right, 5 lower left, 6 upper right, 7
 upper left, by the bearing's quarter), 1 for the other corners and tees,
 and 0 for any other letter.
-Original address: 2:A9DD.
 */
 int EXPORT oltgetcor(             /* kind of wall at a square             */
                      int row,     /*   the square's row                   */
@@ -8895,7 +8743,6 @@ Load the monsters: the highest monster record number is found (qrybtv
 option 63 on the monster file, the record read by its absolute position)
 and one more than it is kept as the next free number (5:38FC); then the
 three monster caches (worlds 0 to 6, 7 to 13 and 14 to 20) are loaded.
-Original address: 0x0040C7B4.
 */
 #else
 /*
@@ -8903,7 +8750,6 @@ Load the monsters: the highest monster record number is found (qrybtv
 option 63 on the monster file, the record read by its absolute position)
 and one more than it is kept as the next free number (5:2F5C); then the
 three monster caches (worlds 0 to 6, 7 to 13 and 14 to 20) are loaded.
-Original address: 2:ABBA.
 */
 #endif
 void EXPORT oltloamon(void) /* load the monsters of every world     */
@@ -8931,7 +8777,6 @@ world_cursor, -1 for none), moves that world's monsters and adds 10 to the
 world's entry of the byte table at 5:37A8, runs oltrenter, regains the
 players' magic (oltregmag), repairs the ports (oltfixpor) and asks rtkick to
 run it again after one second.
-Original address: 0x0040C810.
 */
 #else
 /*
@@ -8941,7 +8786,6 @@ world_cursor, -1 for none), moves that world's monsters and adds 10 to the
 world's entry of the byte table at 5:309E, runs oltrenter, regains the
 players' magic (oltregmag), repairs the ports (oltfixpor) and asks rtkick to
 run it again after one second.
-Original address: 2:AC1D.
 */
 #endif
 STATIC void monster_kick_routine(void) /* the once-a-second monster routine */
@@ -8984,7 +8828,6 @@ been blessed with the holy item, the player is told it has been noticed.  A
 target that has moved out of the monster's area is dropped, and the monster is
 then moved (oltmoncha chooses a direction for one without a target,
 monster.direction otherwise) and every screen is told of it.
-Original address: 0x0040C85D.
 */
 #else
 /*
@@ -9000,7 +8843,6 @@ been blessed with the holy item, the player is told it has been noticed.  A
 target that has moved out of the monster's area is dropped, and the monster is
 then moved (oltmoncha chooses a direction for one without a target,
 monster.direction otherwise) and every screen is told of it.
-Original address: 2:ACB9.
 */
 #endif
 void EXPORT oltmovmon(void) /* one turn of the monsters             */
@@ -9118,7 +8960,6 @@ entered in the detail list if it is not already there, its old square is
 redrawn and the monster's letter is drawn on its new square.  Outside the
 window a monster that was in the detail list is taken out and its old square
 is redrawn.
-Original address: 0x0040CAB9.
 */
 #else
 /*
@@ -9133,7 +8974,6 @@ entered in the detail list if it is not already there, its old square is
 redrawn and the monster's letter is drawn on its new square.  Outside the
 window a monster that was in the detail list is taken out and its old square
 is redrawn.
-Original address: 2:AF75.
 */
 #endif
 void EXPORT oltupdmon(            /* a monster moved: update the screens  */
@@ -9217,7 +9057,6 @@ The character of the map at a place.  The row is wrapped round the map's 48
 rows and the column round its 158 columns, then the map routine of the
 world's group is asked: worlds 0 to 6, 7 to 13 and 14 to 20 each have
 their own map; any other world gives a dollar sign.
-Original address: 0x0040CCF5.
 */
 #else
 /*
@@ -9225,7 +9064,6 @@ The character of the map at a place.  The row is wrapped round the map's 48
 rows and the column round its 158 columns, then the map routine of the
 world's group is asked: worlds 0 to 6, 7 to 13 and 14 to 20 each have
 their own map; any other world gives a dollar sign.
-Original address: 2:B160.
 */
 #endif
 char map_char_wrapped(           /* the map character at a place         */
@@ -9280,7 +9118,6 @@ made a unit vector, and the angle of that vector chooses the direction.  When
 the monster is not already next to the target (distance 1.5 or more) the
 direction is kept only if oltchkdir allows the step, else the neighbouring
 directions are tried in turn.
-Original address: 0x0040CD78.
 */
 SHORT EXPORT oltmoncha(void) /* direction a monster steps to a target*/
 #else
@@ -9299,7 +9136,6 @@ made a unit vector, and the angle of that vector chooses the direction.  When
 the monster is not already next to the target (distance 1.5 or more) the
 direction is kept only if oltchkdir allows the step, else the neighbouring
 directions are tried in turn.
-Original address: 2:B1DA.
 */
 int EXPORT oltmoncha(void) /* direction a monster steps to a target*/
 #endif
@@ -9460,7 +9296,6 @@ has monster.hostile zero, is not hidden (monster.invis_time zero) and stands
 in the area of the place is the answer.  The result is the user number of the
 player, -(slot+1) of the monster, or -9999 for nobody.  The current monster
 record is put back before returning.
-Original address: 0x0040D11C.
 */
 SHORT oltwhocha(           
                      SHORT row,   
@@ -9479,7 +9314,6 @@ has monster.hostile zero, is not hidden (monster.invis_time zero) and stands
 in the area of the place is the answer.  The result is the user number of the
 player, -(slot+1) of the monster, or -9999 for nobody.  The current monster
 record is put back before returning.
-Original address: 2:B5E0.
 */
 int EXPORT oltwhocha(           /* who a monster fights at a place      */
                      int row,   /*   the map row                        */
@@ -9575,7 +9409,6 @@ Whether a map character fits a kind of domain (2 to 6).  The two characters
 neither of them, kind 5 anything but 0xEF and kind 6 anything but 0xF7; any
 other kind takes every character.  The result is 1 when the character fits,
 else 0.
-Original address: 0x0040D2CD.
 */
 SHORT EXPORT oltchkdom(         /* is the character allowed in a domain */
                      SHORT dom, /*   the kind of place, 2 to 6          */
@@ -9586,7 +9419,6 @@ Whether a map character fits a kind of domain (2 to 6).  The two characters
 neither of them, kind 5 anything but 0xEF and kind 6 anything but 0xF7; any
 other kind takes every character.  The result is 1 when the character fits,
 else 0.
-Original address: 2:B79B.
 */
 int EXPORT oltchkdom(         /* is the character allowed in a domain */
                      int dom, /*   the kind of place, 2 to 6          */
@@ -9628,7 +9460,6 @@ int EXPORT oltchkdom(         /* is the character allowed in a domain */
 Whether a map character is part of a wall: the box-drawing characters of
 the PC character set (single and double lines, corners and tees).  The
 result is 1 for a wall, else 0.
-Original address: 0x0040D34F.
 */
 SHORT iswall(         
                   char ch)
@@ -9637,7 +9468,6 @@ SHORT iswall(
 Whether a map character is part of a wall: the box-drawing characters of
 the PC character set (single and double lines, corners and tees).  The
 result is 1 for a wall, else 0.
-Original address: 2:B7EC.
 */
 int EXPORT iswall(         /* is the map character a wall          */
                   char ch) /*   the map character                  */
@@ -9677,7 +9507,6 @@ player is moved there (or a monster is put there), the cell is marked occupied
 and the player's horse is killed.  A monster that fights nobody takes one step
 in the direction dir, wrapping round the 48 by 158 map, if oltchkdir allows
 it, else it chooses another direction at random.
-Original address: 0x0040D3AB.
 */
 #else
 /*
@@ -9694,7 +9523,6 @@ player is moved there (or a monster is put there), the cell is marked occupied
 and the player's horse is killed.  A monster that fights nobody takes one step
 in the direction dir, wrapping round the 48 by 158 map, if oltchkdir allows
 it, else it chooses another direction at random.
-Original address: 2:B833.
 */
 #endif
 void EXPORT oltmonupd(          /* one turn of a monster                */
@@ -9880,7 +9708,6 @@ off; else the player is moved to the port's destination (row, column and
 world, holeent.dest_row, holeent.dest_col, holeent.dest_world of the port),
 the other players are told, the player's detail lines are deleted and the new
 map is shown.  Debug lines are sent through log_line_to_file.
-Original address: 0x0040D7C1.
 */
 #else
 /*
@@ -9890,7 +9717,6 @@ off; else the player is moved to the port's destination (row, column and
 world, holeent.dest_row, holeent.dest_col, holeent.dest_world of the port),
 the other players are told, the player's detail lines are deleted and the new
 map is shown.  Debug lines are sent through log_line_to_file.
-Original address: 2:BC98.
 */
 #endif
 void EXPORT oltenter(void) /* the player enters a port             */
@@ -9974,14 +9800,12 @@ void EXPORT oltenter(void) /* the player enters a port             */
 The monster record of a world and number: the world decides which of the
 three monster caches (OLTMON1, 2 and 3, worlds 0-6, 7-13 and 14-20) holds
 it; a world outside them gives the spare record monster_rec.
-Original address: 0x0040D974.
 */
 #else
 /*
 The monster record of a world and number: the world decides which of the
 three monster caches (OLTMON1, 2 and 3, worlds 0-6, 7-13 and 14-20) holds
 it; a world outside them gives the spare record monster_rec.
-Original address: 2:BEB6.
 */
 #endif
 struct monster*
@@ -10010,13 +9834,11 @@ monster_record_by_world(           /* the monster record of a world/number */
 /*
 The monster record of a monster slot.  The slot table holds for each slot
 the world and the number in that world (two bytes).
-Original address: 0x0040D9CB.
 */
 #else
 /*
 The monster record of a monster slot.  The slot table holds for each slot
 the world and the number in that world (two bytes).
-Original address: 2:BF0C.
 */
 #endif
 struct monster* monster_record_by_slot(/* the monster record of a slot */
@@ -10039,7 +9861,6 @@ struct monster* monster_record_by_slot(/* the monster record of a slot */
 /*
 Is there a monster on a square?  The row and column are wrapped round the
 map (48 by 158), then the cache of the world's group is asked.
-Original address: 0x0040D9F4.
 */
 SHORT EXPORT oltchekonm(           /* 1 when a monster stands on a square  */
                       SHORT row,   /*   the row                            */
@@ -10049,7 +9870,6 @@ SHORT EXPORT oltchekonm(           /* 1 when a monster stands on a square  */
 /*
 Is there a monster on a square?  The row and column are wrapped round the
 map (48 by 158), then the cache of the world's group is asked.
-Original address: 2:BF3C.
 */
 int EXPORT oltchekonm(           /* 1 when a monster stands on a square  */
                       int row,   /*   the row                            */
@@ -10085,7 +9905,6 @@ int EXPORT oltchekonm(           /* 1 when a monster stands on a square  */
 /*
 The number of the monster on a square, as -(record number + 1), as
 oltchekonm wraps the row and column round the map first.
-Original address: 0x0040DA77.
 */
 SHORT EXPORT oltmonnum(           /* the user number of a monster there   */
                      SHORT row,   /*   the row                            */
@@ -10095,7 +9914,6 @@ SHORT EXPORT oltmonnum(           /* the user number of a monster there   */
 /*
 The number of the monster on a square, as -(record number + 1), as
 oltchekonm wraps the row and column round the map first.
-Original address: 2:BFB6.
 */
 int EXPORT oltmonnum(           /* the user number of a monster there   */
                      int row,   /*   the row                            */
@@ -10135,7 +9953,6 @@ the four corners) for a closed door, which is a horizontal line (0xC4) or a
 vertical line (0xB3) in the map; it is turned into an open one ('\' or
 '/').  When there is none the open doors (those '/' and '\') are searched
 for in the same way and the first one found is closed again.
-Original address: 0x0040DAFA.
 */
 void oltopens(void)
 #else
@@ -10146,7 +9963,6 @@ the four corners) for a closed door, which is a horizontal line (0xC4) or a
 vertical line (0xB3) in the map; it is turned into an open one ('\' or
 '/').  When there is none the open doors (those '/' and '\') are searched
 for in the same way and the first one found is closed again.
-Original address: 2:C030.
 */
 void EXPORT oltopens(void) /* open or close a door next to you     */
 #endif
@@ -10326,7 +10142,6 @@ world's group (OLTMAP1, 2 or 3) is changed first, then every player in the
 game who is in the area of the square is sent the square: oltprnmpp and
 oltprnchh with the square's place on that player's screen (the player's
 view is centred on row +11 and column +38).
-Original address: 0x0040DD66.
 */
 #else
 /*
@@ -10335,7 +10150,6 @@ world's group (OLTMAP1, 2 or 3) is changed first, then every player in the
 game who is in the area of the square is sent the square: oltprnmpp and
 oltprnchh with the square's place on that player's screen (the player's
 view is centred on row +11 and column +38).
-Original address: 2:C29F.
 */
 #endif
 void EXPORT oltsetpic(           /* put a character on the map           */
@@ -10385,14 +10199,12 @@ void EXPORT oltsetpic(           /* put a character on the map           */
 The player attacks: a sleeping player (player.sleep_count) is told so,
 otherwise the attack menu message ATTACK is shown and remembered in
 vda.last_msg.
-Original address: 0x0040DEA9.
 */
 #else
 /*
 The player attacks: a sleeping player (player.sleep_count) is told so,
 otherwise the attack menu message ATTACK is shown and remembered in
 vda.last_msg.
-Original address: 2:C3E6.
 */
 #endif
 void EXPORT oltattack(void) /* the player starts an attack          */
@@ -10427,7 +10239,6 @@ for a player, 1 when the target died and 0 when not; for a monster the
 "result": 1 normal, 0 nothing in range, 10 a wall, 2 a miss or a refused
 attack.  The attack that cannot continue (no ammunition) jumps to the end by a
 goto.
-Original address: 0x0040DEF0.
 */
 SHORT oltkill(           
                    SHORT unum,  
@@ -10459,7 +10270,6 @@ for a player, 1 when the target died and 0 when not; for a monster the
 "result": 1 normal, 0 nothing in range, 10 a wall, 2 a miss or a refused
 attack.  The attack that cannot continue (no ammunition) jumps to the end by a
 goto.
-Original address: 2:C434.
 */
 int EXPORT oltkill(           /* an attack on whatever is in line     */
                    int unum,  /*   the attacker, or -(slot+1)         */
@@ -10857,7 +10667,6 @@ four.  A square holding a monster or a player (oltchekon, for the caller
 unum) is the answer: the number of the monster (oltchekonm) from oltmonnum,
 else the number of the player from oltwhoon.  A wall (iswall of the map
 character) before that gives -8888, and nothing at all gives -9999.
-Original address: 0x0040E79C.
 */
 SHORT oltwhofit(           
                      SHORT unum,  
@@ -10874,7 +10683,6 @@ four.  A square holding a monster or a player (oltchekon, for the caller
 unum) is the answer: the number of the monster (oltchekonm) from oltmonnum,
 else the number of the player from oltwhoon.  A wall (iswall of the map
 character) before that gives -8888, and nothing at all gives -9999.
-Original address: 2:CC0D.
 */
 int EXPORT oltwhofit(           /* what is in line in a direction       */
                      int unum,  /*   the looker                         */
@@ -11158,7 +10966,6 @@ The user number of the player standing on a place, or -1 for nobody.  The
 place is wrapped round the 48 by 158 map first; a player counts when he is in
 the game (oltingame) and his row (player.map_row), column (player.map_col) and
 world (player.map_world) are the place.
-Original address: 0x0040EC5F.
 */
 SHORT EXPORT oltwhoon(           /* the player standing on a place       */
                     SHORT row,   /*   the map row                        */
@@ -11170,7 +10977,6 @@ The user number of the player standing on a place, or -1 for nobody.  The
 place is wrapped round the 48 by 158 map first; a player counts when he is in
 the game (oltingame) and his row (player.map_row), column (player.map_col) and
 world (player.map_world) are the place.
-Original address: 2:CFC6.
 */
 int EXPORT oltwhoon(           /* the player standing on a place       */
                     int row,   /*   the map row                        */
@@ -11210,14 +11016,12 @@ int EXPORT oltwhoon(           /* the player standing on a place       */
 The distance between two users on the map, as a double.  A user number of 0 or
 more is a player (row player.map_row, column player.map_col), a negative one a
 monster (row monster.map_row, column monster.map_col of its record).
-Original address: 0x0040ECF5.
 */
 #else
 /*
 The distance between two users on the map, as a double.  A user number of 0 or
 more is a player (row player.map_row, column player.map_col), a negative one a
 monster (row monster.map_row, column monster.map_col of its record).
-Original address: 2:D070.
 */
 #endif
 STATIC double user_distance(       /* distance between two users           */
@@ -11278,14 +11082,12 @@ STATIC double user_distance(       /* distance between two users           */
 The distance between two map points, as a double: the square root of the
 sum of the squares of the differences.  The two point parameters are reused
 for the differences.
-Original address: 0x0040EDB3.
 */
 #else
 /*
 The distance between two map points, as a double: the square root of the
 sum of the squares of the differences.  The two point parameters are reused
 for the differences.
-Original address: 2:D146.
 */
 #endif
 STATIC double point_distance(        /* distance between two map points      */
@@ -11317,7 +11119,6 @@ compares with the distance to its target.  A user number of 0 or more is a
 player (the weapon in hand, player.weapon_num); a negative number is a monster,
 stored as -(slot+1), whose weapon is the monster.weapon_num field of its
 record.
-Original address: 0x0040EE02.
 */
 #else
 /*
@@ -11327,7 +11128,6 @@ compares with the distance to its target.  A user number of 0 or more is a
 player (the weapon in hand, player.weapon_num); a negative number is a monster,
 stored as -(slot+1), whose weapon is the monster.weapon_num field of its
 record.
-Original address: 2:D199.
 */
 #endif
 STATIC double weapon_reach(          /* weapon reach of a player or monster  */
@@ -11361,7 +11161,6 @@ is strong enough to use it, and the gold, the food and the experience are
 added.  A level is gained when the experience reaches the level's price.
 Everything the monster carried is put in the player's spoils area, and the
 player is shown it, or given it at once when there is room in the pack.
-Original address: 0x0040EE47.
 */
 void oltmonded(            
                       SHORT unum,   
@@ -11375,7 +11174,6 @@ is strong enough to use it, and the gold, the food and the experience are
 added.  A level is gained when the experience reaches the level's price.
 Everything the monster carried is put in the player's spoils area, and the
 player is shown it, or given it at once when there is room in the pack.
-Original address: 2:D1E5.
 */
 void EXPORT oltmonded(            /* a monster has been killed            */
                       int unum,   /*   the killer's user number, or -1    */
@@ -11592,7 +11390,6 @@ they fit in its twenty places, else shown to him as spoils to choose from
 (state GETSTUF).  The dead player is then stripped: hit points, gold, food,
 weapon, armour, shield and both lists of twenty are cleared, and his status
 screen is printed again.
-Original address: 0x0040F378.
 */
 #else
 /*
@@ -11610,7 +11407,6 @@ they fit in its twenty places, else shown to him as spoils to choose from
 (state GETSTUF).  The dead player is then stripped: hit points, gold, food,
 weapon, armour, shield and both lists of twenty are cleared, and his status
 screen is printed again.
-Original address: 2:D7D2.
 */
 #endif
 void EXPORT oltchaded(          /* a player has killed a player         */
@@ -11809,7 +11605,6 @@ the game who has the number in his monster detail list (oltindet) is shown
 the picture of that place cleared (oltprnmpp, with the place's offset from
 that user's own position, 11 rows and 38 columns being the middle of his
 screen) and the number is taken off his detail list (oltdeldet).
-Original address: 0x0040FB25.
 */
 #else
 /*
@@ -11818,7 +11613,6 @@ the game who has the number in his monster detail list (oltindet) is shown
 the picture of that place cleared (oltprnmpp, with the place's offset from
 that user's own position, 11 rows and 38 columns being the middle of his
 screen) and the number is taken off his detail list (oltdeldet).
-Original address: 2:E0B6.
 */
 #endif
 void EXPORT oltdedall(            /* remove a number from every view      */
@@ -11862,7 +11656,6 @@ The player fights a monster: the fight partner (vda.opponent) is stored as the
 negative of the monster's slot number plus one.  When it is a monster
 (negative), the monster is found and its turn is run (oltmonupd) in the
 direction dir, and 1 is returned; else 2 is returned.
-Original address: 0x0040FBC5.
 */
 SHORT EXPORT oltatkbak(          /* the monster hits back                */
                      SHORT unum, /*   the player's user number           */
@@ -11873,7 +11666,6 @@ The player fights a monster: the fight partner (vda.opponent) is stored as the
 negative of the monster's slot number plus one.  When it is a monster
 (negative), the monster is found and its turn is run (oltmonupd) in the
 direction dir, and 1 is returned; else 2 is returned.
-Original address: 2:E169.
 */
 int EXPORT oltatkbak(          /* the monster hits back                */
                      int unum, /*   the player's user number           */
@@ -11899,13 +11691,11 @@ int EXPORT oltatkbak(          /* the monster hits back                */
 /*
 Deletes a character from the player file (DIAOLTPL.DAT): the record whose
 character name (key 1) is name is read; if it is found it is deleted.
-Original address: 0x0040FC18.
 */
 #else
 /*
 Deletes a character from the player file (DIAOLTPL.DAT): the record whose
 character name (key 1) is name is read; if it is found it is deleted.
-Original address: 2:E1C4.
 */
 #endif
 void EXPORT oltdelchr(            /* delete a character                   */
@@ -11939,7 +11729,6 @@ vda.spoils_qty of the spoils, monster.ammo_qty of a monster) and its name with
 an s when there is more than one.  The spoils' pack is the twenty ints at
 vda.spoils_item of the user's record, a player's is player.inventory and a
 monster's is monster.carried.
-Original address: 0x0040FC56.
 */
 #else
 /*
@@ -11958,7 +11747,6 @@ vda.spoils_qty of the spoils, monster.ammo_qty of a monster) and its name with
 an s when there is more than one.  The spoils' pack is the twenty ints at
 vda.spoils_item of the user's record, a player's is player.inventory and a
 monster's is monster.carried.
-Original address: 2:E216.
 */
 #endif
 void EXPORT oltinvent(          /* show what somebody carries           */
@@ -12089,7 +11877,6 @@ laid out on the screen in four columns of five lines: the place number
 (0 to 19) gives the screen column (4, 23, 42 or 61, by the block of five)
 and the screen row (19 to 23, by the place in the block).  The message
 PRNINV is printed with the row, the column and the text, and sent.
-Original address: 0x004100AC.
 */
 #else
 /*
@@ -12098,7 +11885,6 @@ laid out on the screen in four columns of five lines: the place number
 (0 to 19) gives the screen column (4, 23, 42 or 61, by the block of five)
 and the screen row (19 to 23, by the place in the block).  The message
 PRNINV is printed with the row, the column and the text, and sent.
-Original address: 2:E669.
 */
 #endif
 void EXPORT oltprninv(            /* print one place of the list          */
@@ -12166,7 +11952,6 @@ thing is put in the pack; if it is a shot (4000 up) its count in the spoils
 (vda.spoils_qty) is added to the pack's counts (player.ammo_qty).  Own pack:
 the chosen place must hold something (else a beep); it is emptied and the
 place is overwritten with a line of dashes.
-Original address: 0x004101A3.
 */
 #else
 /*
@@ -12180,7 +11965,6 @@ thing is put in the pack; if it is a shot (4000 up) its count in the spoils
 (vda.spoils_qty) is added to the pack's counts (player.ammo_qty).  Own pack:
 the chosen place must hold something (else a beep); it is emptied and the
 place is overwritten with a line of dashes.
-Original address: 2:E741.
 */
 #endif
 void EXPORT oltdoswit(void) /* choose a place of a list (command)   */
@@ -12231,7 +12015,6 @@ Is there something in a place of a list?  The list is the spoils (the twenty
 ints at vda.spoils_item of the user's record) when the first argument is
 -9999, else the pack (player.inventory) of that user.  1 when the place is
 used, 0 when it is empty.
-Original address: 0x004102F6.
 */
 SHORT EXPORT oltinvslt(          /* is a place of the list used?         */
                      SHORT who,  /*   user number, or -9999 for spoils   */
@@ -12242,7 +12025,6 @@ Is there something in a place of a list?  The list is the spoils (the twenty
 ints at vda.spoils_item of the user's record) when the first argument is
 -9999, else the pack (player.inventory) of that user.  1 when the place is
 used, 0 when it is empty.
-Original address: 2:E8AB.
 */
 int EXPORT oltinvslt(          /* is a place of the list used?         */
                      int who,  /*   user number, or -9999 for spoils   */
@@ -12268,7 +12050,6 @@ int EXPORT oltinvslt(          /* is a place of the list used?         */
 /*
 Has the user's pack a free place?  1 when one of the twenty places
 (player.inventory) holds nothing, else 0.
-Original address: 0x00410349.
 */
 SHORT EXPORT oltinvrom(          /* room in the pack?                    */
                      SHORT unum) /*   user number                        */
@@ -12276,7 +12057,6 @@ SHORT EXPORT oltinvrom(          /* room in the pack?                    */
 /*
 Has the user's pack a free place?  1 when one of the twenty places
 (player.inventory) holds nothing, else 0.
-Original address: 2:E8FE.
 */
 int EXPORT oltinvrom(          /* room in the pack?                    */
                      int unum) /*   user number                        */
@@ -12301,7 +12081,6 @@ int EXPORT oltinvrom(          /* room in the pack?                    */
 What is in a place of a list: the spoils (vda.spoils_item of the user's
 record) when the first argument is -9999, else the pack (player.inventory) of
 that user.
-Original address: 0x0041037B.
 */
 SHORT EXPORT oltinvpic(          /* what is in the place?                */
                      SHORT who,  /*   user number, or -9999 for spoils   */
@@ -12311,7 +12090,6 @@ SHORT EXPORT oltinvpic(          /* what is in the place?                */
 What is in a place of a list: the spoils (vda.spoils_item of the user's
 record) when the first argument is -9999, else the pack (player.inventory) of
 that user.
-Original address: 2:E93F.
 */
 int EXPORT oltinvpic(          /* what is in the place?                */
                      int who,  /*   user number, or -9999 for spoils   */
@@ -12330,7 +12108,6 @@ A place of a list is emptied.  Spoils (-9999): the place of vda.spoils_item is
 set to 0.  A pack: when it held a shot (above 4000) the count of that shot
 (player.ammo_qty) is also cleared, then the place (player.inventory) is set to
 0.
-Original address: 0x004103B8.
 */
 #else
 /*
@@ -12338,7 +12115,6 @@ A place of a list is emptied.  Spoils (-9999): the place of vda.spoils_item is
 set to 0.  A pack: when it held a shot (above 4000) the count of that shot
 (player.ammo_qty) is also cleared, then the place (player.inventory) is set to
 0.
-Original address: 2:E985.
 */
 #endif
 void EXPORT oltinvdel(          /* empty a place of the list            */
@@ -12366,7 +12142,6 @@ A thing is put in a user's pack.  A shot (4000 up to 4999) that the user
 already has (olthavitm) only has its count raised elsewhere, so nothing is
 added; any other thing goes in the first empty place of the twenty
 (player.inventory).
-Original address: 0x00410437.
 */
 #else
 /*
@@ -12374,7 +12149,6 @@ A thing is put in a user's pack.  A shot (4000 up to 4999) that the user
 already has (olthavitm) only has its count raised elsewhere, so nothing is
 added; any other thing goes in the first empty place of the twenty
 (player.inventory).
-Original address: 2:EA1F.
 */
 #endif
 void EXPORT oltinvadd(           /* put a thing in the pack              */
@@ -12418,7 +12192,6 @@ who is in the game stands in the area of its place (oltinarea on its row
 monster.map_row, column monster.map_col and world monster.map_world) the
 monster stays dead (monster.map_world = -1) for now.  Then the next world is
 taken, wrapping at 20.
-Original address: 0x00410497.
 */
 #else
 /*
@@ -12433,7 +12206,6 @@ who is in the game stands in the area of its place (oltinarea on its row
 monster.map_row, column monster.map_col and world monster.map_world) the
 monster stays dead (monster.map_world = -1) for now.  Then the next world is
 taken, wrapping at 20.
-Original address: 2:EA95.
 */
 #endif
 void EXPORT oltrenter(void) /* bring the dead monsters back         */
@@ -12506,7 +12278,6 @@ horse he is told so.  Otherwise the horse flag (player.on_horse) is set, the
 horse's monster slot is kept in player.horse_slot, the horse is taken off the
 map (world monster.map_world is -1 and its place is updated), the map is
 redrawn and the player is told that he boarded.
-Original address: 0x004105BC.
 */
 #else
 /*
@@ -12520,7 +12291,6 @@ horse he is told so.  Otherwise the horse flag (player.on_horse) is set, the
 horse's monster slot is kept in player.horse_slot, the horse is taken off the
 map (world monster.map_world is -1 and its place is updated), the map is
 redrawn and the player is told that he boarded.
-Original address: 2:EBF0.
 */
 #endif
 void EXPORT oltboahrs(void) /* get on a horse (command)             */
@@ -12617,7 +12387,6 @@ is cleared first.  A player who is not on a horse (player.on_horse is 0) is
 told so.  Otherwise the gallop flag (player.galloping) is turned by abs(x-1)
 and the player is told that the horse gallops (the flag is now 1) or has
 stopped.
-Original address: 0x004107DC.
 */
 void oltgallup(void)
 #else
@@ -12627,7 +12396,6 @@ is cleared first.  A player who is not on a horse (player.on_horse is 0) is
 told so.  Otherwise the gallop flag (player.galloping) is turned by abs(x-1)
 and the player is told that the horse gallops (the flag is now 1) or has
 stopped.
-Original address: 2:EDE1.
 */
 void EXPORT oltgallup(void) /* make the horse gallop or stop        */
 #endif
@@ -12666,7 +12434,6 @@ player.horse_slot, player.galloping) are cleared; the horse becomes a monster
 on the map again at the player's place (row player.map_row, column
 player.map_col, world player.map_world), which is also its home, the map is
 redrawn and the player is told that he jumped off.
-Original address: 0x004108B0.
 */
 #else
 /*
@@ -12678,7 +12445,6 @@ player.horse_slot, player.galloping) are cleared; the horse becomes a monster
 on the map again at the player's place (row player.map_row, column
 player.map_col, world player.map_world), which is also its home, the map is
 redrawn and the player is told that he jumped off.
-Original address: 2:EE76.
 */
 #endif
 void EXPORT oltjumpof(void) /* get off the horse (command)          */
@@ -12719,14 +12485,12 @@ void EXPORT oltjumpof(void) /* get off the horse (command)          */
 Part of the jail routines: the user's echo is switched on (btuech), the
 screen-state word (vda.screen_up) is cleared, the user's mode is set to 14
 (btumil) and message 84 is printed with its number kept in vda.last_msg.
-Original address: 0x00410A03.
 */
 #else
 /*
 Part of the jail routines: the user is put in line input (text_input_on), the
 screen-state word (vda.screen_up) is cleared, the user's mode is set to 14
 (btumil) and message 84 is printed with its number kept in vda.last_msg.
-Original address: 2:EFEE.
 */
 #endif
 STATIC void reset_input_mode(void) /* back to the plain screen             */
@@ -12754,7 +12518,6 @@ through its routine and the answer is 1.  Any other spell is remembered in the
 user's record (vda.spell_num) and its spell.aim plus 1 is answered, for the
 caller to ask for a target.  A failure prints its reason and answers 0 (the
 power failure answers 1).
-Original address: 0x00410A47.
 */
 STATIC SHORT try_cast_typed_spell(SHORT unum) /* try to cast the spell typed */
 #else
@@ -12770,7 +12533,6 @@ through its routine and the answer is 1.  Any other spell is remembered in the
 user's record (vda.spell_num) and its spell.aim plus 1 is answered, for the
 caller to ask for a target.  A failure prints its reason and answers 0 (the
 power failure answers 1).
-Original address: 2:F03D.
 */
 STATIC int try_cast_typed_spell(int unum) /* try to cast the spell typed */
 #endif
@@ -12864,7 +12626,6 @@ nothing happens.  Otherwise a number 0 to 3 is rolled and, for three kinds of
 monster (11, 18 and 45), a spell number is answered: 29 or 15 when the roll is
 under 2, and for kind 45 28 on a roll of 1 and 33 on a roll of 2.  The answer
 0 means no spell.
-Original address: 0x00410C29.
 */
 SHORT EXPORT oltmonspl(SHORT kind) /* the spell a monster casts, or 0      */
 #else
@@ -12875,7 +12636,6 @@ nothing happens.  Otherwise a number 0 to 3 is rolled and, for three kinds of
 monster (11, 18 and 45), a spell number is answered: 29 or 15 when the roll is
 under 2, and for kind 45 28 on a roll of 1 and 33 on a roll of 2.  The answer
 0 means no spell.
-Original address: 2:F215.
 */
 int EXPORT oltmonspl(int kind) /* the spell a monster casts, or 0      */
 #endif
@@ -12934,7 +12694,6 @@ its answer: 256 registered, 0 expired, else the days left of the trial.
 */
 /*
 Run reggam.
-Original address: 0x00410CB2.
 */
 SHORT EXPORT reggam(void) /* registered, or days left of the trial */
 #else
@@ -12944,7 +12703,6 @@ ACTCOD option, the board's registration number (bturno) and DialSoft's number
 for this product to check_code, and answers REGISTERED, or the days left of
 the 15-day trial; 0 means the trial is over, and the input routine then
 refuses entry.
-Original address: 2:F295.
 */
 int EXPORT reggam(void) /* 1 if registered or activated, else 0 */
 #endif
@@ -12962,7 +12720,6 @@ The player has asked for the information screen (the help).  The menu
 number is set to 1, the first help message is shown, then the help text
 chosen by that number (HELP is the first of them), and the user goes on in
 state 31.
-Original address: 0x00410CC9.
 */
 #else
 /*
@@ -12970,7 +12727,6 @@ The player has asked for the information screen (the help).  The menu
 number is set to 1, the first help message is shown, then the help text
 chosen by that number (HELP is the first of them), and the user goes on in
 state 31.
-Original address: 2:F2B8.
 */
 #endif
 void EXPORT oltinform(void) /* show the information screen          */
@@ -12984,12 +12740,10 @@ void EXPORT oltinform(void) /* show the information screen          */
 #ifdef GCWINNT
 /*
 An empty routine that nothing calls.
-Original address: none (unused static; omitted by BCC32 in NT).
 */
 #else
 /*
 An empty routine that nothing calls.
-Original address: 2:F306.
 */
 #endif
 STATIC void empty_unused_routine(void) /* empty, never called */
@@ -13005,7 +12759,6 @@ When the user has no screen split (vda.panel_up is 0), the five lines kept for
 the screen (vda.msg_line, 100 bytes each) are also sent to the user's terminal
 at rows 19 to 23, cursor saved before and restored after.  The text
 for the caller is left in the print buffer.
-Original address: 0x00410D0E.
 */
 short olt_injoth(void)
 #else
@@ -13018,7 +12771,6 @@ When the user has no screen split (vda.panel_up is 0), the five lines kept for
 the screen (vda.msg_line, 100 bytes each) are also sent to the user's terminal
 at rows 19 to 23, cursor saved before and restored after.  The text
 for the caller is left in the print buffer.
-Original address: 2:F30B.
 */
 int olt_injoth(void) /* "injoth" routine of this module      */
 #endif
@@ -13173,14 +12925,12 @@ int olt_injoth(void) /* "injoth" routine of this module      */
 /*
 The length of the first word of a text: the characters up to a zero, a
 space, a carriage return or a line feed.
-Original address: 0x00411054.
 */
 SHORT EXPORT oltworlen(            /* length of the first word of a text   */
 #else
 /*
 The length of the first word of a text: the characters up to a zero, a
 space, a carriage return or a line feed.
-Original address: 2:F730.
 */
 int EXPORT oltworlen(            /* length of the first word of a text   */
 #endif
@@ -13207,7 +12957,6 @@ the message of that ability.  The chance is rand()*6/32768, so each ability
 has the same chance; the player's abilities are player.strength strength,
 player.wisdom wisdom, player.intelligence intelligence, player.dexterity
 dexterity, player.constitution constitution and player.charisma charisma.
-Original address: 0x00411085.
 */
 void oltuplev(          
                      SHORT unum)
@@ -13219,7 +12968,6 @@ the message of that ability.  The chance is rand()*6/32768, so each ability
 has the same chance; the player's abilities are player.strength strength,
 player.wisdom wisdom, player.intelligence intelligence, player.dexterity
 dexterity, player.constitution constitution and player.charisma charisma.
-Original address: 2:F76C.
 */
 void EXPORT oltuplev(          /* raise abilities at random            */
                      int unum) /*   the user number                    */
@@ -13346,7 +13094,6 @@ decides: 0 sends a new user to make a character, 1 starts the game with
 the character (vda.char_pick is set to 1), and anything else (a character that
 cannot be used) shows the creation message, clears the character part of
 the user's record, shows the character and goes back to choosing one.
-Original address: 0x0041129B.
 */
 #else
 /*
@@ -13355,7 +13102,6 @@ decides: 0 sends a new user to make a character, 1 starts the game with
 the character (vda.char_pick is set to 1), and anything else (a character that
 cannot be used) shows the creation message, clears the character part of
 the user's record, shows the character and goes back to choosing one.
-Original address: 2:F93A.
 */
 #endif
 void EXPORT oltplay(void) /* start of play                        */
@@ -13386,7 +13132,6 @@ void EXPORT oltplay(void) /* start of play                        */
 A percentage figured from the charisma (player.charisma): the last of the
 fifteen option words (index 14) is the base, and the charisma is taken as a
 percentage of the distance from the base up to 100.
-Original address: 0x00411319.
 */
 SHORT EXPORT oltfigpct(void) /* percentage from the charisma         */
 #else
@@ -13394,7 +13139,6 @@ SHORT EXPORT oltfigpct(void) /* percentage from the charisma         */
 A percentage figured from the charisma (player.charisma): the last of the
 fifteen option words (index 14) is the base, and the charisma is taken as a
 percentage of the distance from the base up to 100.
-Original address: 2:F9D4.
 */
 int EXPORT oltfigpct(void) /* percentage from the charisma         */
 #endif
@@ -13413,14 +13157,12 @@ Back to typed lines: echo on, RETURN ends a line, and the output pauses.
 */
 /*
 Run line input on.
-Original address: 0x0041134B.
 */
 void line_input_on(void) /* the next answer is a typed line      */
 #else
 /*
 Puts the user's channel in the state for typing a line of text: echo on,
 carriage return ends the line, the usual output pause and no trigger count.
-Original address: 2:FA35.
 */
 void text_input_on(void) /* line input with echo                 */
 #endif
@@ -13443,14 +13185,12 @@ character is handed over as it comes.
 */
 /*
 Run key input on.
-Original address: 0x0041138B.
 */
 void key_input_on(void) /* the next answers are single keys     */
 #else
 /*
 Puts the user's channel in the state for single keys: no XON/XOFF, every
 character is handed over at once, no output pause and no echo.
-Original address: 2:FA87.
 */
 void key_input_on(void) /* single keys without echo             */
 #endif

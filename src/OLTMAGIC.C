@@ -27,7 +27,6 @@ other player in the game who is in the same area gets the hit shown twice
 (PRNCHA3, then PRNCHA1), as a character on the screen at the place relative to
 his own position (the row offset 11 and the column offset 38, the character
 0x41 plus the direction oltdetpos gives).
-Original address: 0x004113EC.
 */
 #else
 /*
@@ -85,7 +84,6 @@ other player in the game who is in the same area gets the hit shown twice
 (PRNCHA3, then PRNCHA1), as a character on the screen at the place relative to
 his own position (the row offset 11 and the column offset 38, the character
 0x41 plus the direction oltdetpos gives).
-Original address: 3:0000.
 */
 #endif
 void EXPORT oltdishit(          /* show a hit to the people near        */
@@ -154,14 +152,12 @@ void EXPORT oltdishit(          /* show a hit to the people near        */
 Switches a player's music on or off: the flag vda.music_on flips between 1
 and 0 (the new value is the absolute value of the old one less one) and the
 player is told whether the music is now on or off.
-Original address: 0x00411608.
 */
 #else
 /*
 Switches a player's music on or off: the flag vda.music_on flips between 1
 and 0 (the new value is the absolute value of the old one less one) and the
 player is told whether the music is now on or off.
-Original address: 3:022D.
 */
 #endif
 void EXPORT oltmusic(void) /* switch the music on or off           */
@@ -179,7 +175,6 @@ void EXPORT oltmusic(void) /* switch the music on or off           */
 The spell FOOD (spell table entry 0).  The caster gets his level times 15
 more units of food (player.food), is shown the new food total (UPDFOD) and
 is told how many units he made.
-Original address: 0x0041166B.
 */
 SHORT cast_food(          /* the spell FOOD                       */
               SHORT unum) /*   the caster                         */
@@ -188,7 +183,6 @@ SHORT cast_food(          /* the spell FOOD                       */
 The spell FOOD (spell table entry 0).  The caster gets his level times 15
 more units of food (player.food), is shown the new food total (UPDFOD) and
 is told how many units he made.
-Original address: 3:028B.
 */
 int cast_food(          /* the spell FOOD                       */
               int unum) /*   the caster                         */
@@ -216,7 +210,6 @@ int cast_food(          /* the spell FOOD                       */
 The spell WATER (spell table entry 1).  It puts out a fire on the caster:  the
 flag player.burn_count is the burning state.  If he is not on fire the spell
 only wastes his time.
-Original address: 0x00411709.
 */
 SHORT cast_water(          
                SHORT unum)
@@ -225,7 +218,6 @@ SHORT cast_water(
 The spell WATER (spell table entry 1).  It puts out a fire on the caster:  the
 flag player.burn_count is the burning state.  If he is not on fire the spell
 only wastes his time.
-Original address: 3:0346.
 */
 int cast_water(          /* the spell WATER                      */
                int unum) /*   the caster                         */
@@ -248,13 +240,11 @@ int cast_water(          /* the spell WATER                      */
 /*
 Goes back to the plain screen and asks for a new spell to be created
 (message MAKSPL).
-Original address: 0x0041176E.
 */
 #else
 /*
 Goes back to the plain screen and asks for a new spell to be created
 (message MAKSPL).
-Original address: 3:03A8.
 */
 #endif
 void prompt_make_spell(void) /* ask for a spell to create            */
@@ -288,7 +278,6 @@ can be made only when
 Then one of each regent is used up, the count of that spell (the byte for the
 spell at player.spell_qty) goes up by one and the player is told how many he
 has.  Any failure is answered with its reason.
-Original address: 0x004117B2.
 */
 #else
 /*
@@ -309,7 +298,6 @@ can be made only when
 Then one of each regent is used up, the count of that spell (the byte for the
 spell at player.spell_qty) goes up by one and the player is told how many he
 has.  Any failure is answered with its reason.
-Original address: 3:03F7.
 */
 #endif
 void make_spell_from_word(void) /* create a spell from regents          */
@@ -403,7 +391,6 @@ off:
     - the player.xray_time (999 = for good) counts down with no message,
     - the paralysis (player.paralyze_time) counts down and the player is told
       when it has worn off.
-Original address: 0x004119F6.
 */
 void oltregmag(void)
 #else
@@ -424,7 +411,6 @@ off:
     - the player.xray_time (999 = for good) counts down with no message,
     - the paralysis (player.paralyze_time) counts down and the player is told
       when it has worn off.
-Original address: 3:05E9.
 */
 void EXPORT oltregmag(void) /* regain magic, wear off effects       */
 #endif
@@ -553,13 +539,11 @@ void EXPORT oltregmag(void) /* regain magic, wear off effects       */
 /*
 Goes back to the plain screen and asks for a spell word to be looked up
 (message QIKSPL).
-Original address: 0x00411D60.
 */
 #else
 /*
 Goes back to the plain screen and asks for a spell word to be looked up
 (message QIKSPL).
-Original address: 3:093A.
 */
 #endif
 void EXPORT oltqikspl(void) /* ask for a spell to look up           */
@@ -585,7 +569,6 @@ otherwise the line shows
 with the level the spell takes (spell.level plus the player's
 player.spell_level_adj).  An item's line shows the item's value item.level in
 the brackets.
-Original address: 0x00411DA4.
 */
 #else
 /*
@@ -598,7 +581,6 @@ otherwise the line shows
 with the level the spell takes (spell.level plus the player's
 player.spell_level_adj).  An item's line shows the item's value item.level in
 the brackets.
-Original address: 3:0989.
 */
 #endif
 void EXPORT oltdsplin(void) /* describe a spell or an item          */
@@ -669,7 +651,6 @@ cannons) and no spell rolls 25 to 49 instead.  The defence is another
 weighted sum (0.01, 0.005, 0.0025, 0.0005) times half the sum of the armour
 and material values.  The difference, never below 0, is the top of the
 damage: it returns half of it plus a random part of the other half.
-Original address: 0x00411F51.
 */
 SHORT olthitoff(         
                      SHORT att, 
@@ -699,7 +680,6 @@ cannons) and no spell rolls 25 to 49 instead.  The defence is another
 weighted sum (0.01, 0.005, 0.0025, 0.0005) times half the sum of the armour
 and material values.  The difference, never below 0, is the top of the
 damage: it returns half of it plus a random part of the other half.
-Original address: 3:0AE6.
 */
 int EXPORT olthitoff(         /* hit points for one blow              */
                      int att, /*   the attacker, or -(slot+1)         */
@@ -807,7 +787,6 @@ user number, negative when nobody), that user's hit points (player.hit_points,
 a long) are raised by half the way up to the full number
 (player.max_hit_points, a long), the new hit points are shown to him and he is
 told he feels better.  The caster is told the spell is cast.
-Original address: 0x00412321.
 */
 SHORT cast_cure(          /* the spell CURE                       */
               SHORT unum) /*   the caster                         */
@@ -818,7 +797,6 @@ user number, negative when nobody), that user's hit points (player.hit_points,
 a long) are raised by half the way up to the full number
 (player.max_hit_points, a long), the new hit points are shown to him and he is
 told he feels better.  The caster is told the spell is cast.
-Original address: 3:0F4F.
 */
 int cast_cure(          /* the spell CURE                       */
               int unum) /*   the caster                         */
@@ -843,7 +821,6 @@ int cast_cure(          /* the spell CURE                       */
 The spell BEAM.  Sets the caster's player word player.light_time to the option
 SPLLGT (the first of the fifteen option words), redraws the map of his world
 and tells him he can see everything around him for a bit.
-Original address: 0x00412406.
 */
 SHORT cast_beam(          /* the spell BEAM                       */
               SHORT unum) /*   the caster                         */
@@ -852,7 +829,6 @@ SHORT cast_beam(          /* the spell BEAM                       */
 The spell BEAM.  Sets the caster's player word player.light_time to the option
 SPLLGT (the first of the fifteen option words), redraws the map of his world
 and tells him he can see everything around him for a bit.
-Original address: 3:1068.
 */
 int cast_beam(          /* the spell BEAM                       */
               int unum) /*   the caster                         */
@@ -876,7 +852,6 @@ spells 0 to 49).  The routine first clears screen lines 17 to 24, prints the
 heading (message LEVEL), draws the page, prints ERASTA and leaves the user in
 the PUSRET state.  The page layout is one run of tests per level, written out
 in full as the original has it.
-Original address: 0x0041244E.
 */
 #else
 /*
@@ -890,7 +865,6 @@ spells 0 to 49).  The routine first clears screen lines 17 to 24, prints the
 heading (message LEVEL), draws the page, prints ERASTA and leaves the user in
 the PUSRET state.  The page layout is one run of tests per level, written out
 in full as the original has it.
-Original address: 3:10B8.
 */
 #endif
 void EXPORT oltwhtlev(           /* show the spells of one level         */
@@ -1113,7 +1087,6 @@ Tells whether a weapon fires something.  A weapon's last value
 (weapon.ammo_num, the sixth of its tail values) is the number of the
 ammunition it shoots, or -1 for a weapon that shoots nothing.  Returns 1 when
 it shoots.
-Original address: 0x00412E87.
 */
 SHORT oltisproj(         
                      SHORT wpn)
@@ -1123,7 +1096,6 @@ Tells whether a weapon fires something.  A weapon's last value
 (weapon.ammo_num, the sixth of its tail values) is the number of the
 ammunition it shoots, or -1 for a weapon that shoots nothing.  Returns 1 when
 it shoots.
-Original address: 3:1BB1.
 */
 int EXPORT oltisproj(         /* does the weapon shoot?               */
                      int wpn) /*   number in the weapon table         */
@@ -1154,7 +1126,6 @@ plain map put back (oltprnmpp) once the next step is taken.  It stops on the
 target's square or after ten steps.  The first time a player on the map is hit
 by a shot, the vda.first_sight flag of his volatile record is set and he is
 told (message PROFIR); the flags are all cleared when the routine starts.
-Original address: 0x00412EA6.
 */
 #else
 /*
@@ -1173,7 +1144,6 @@ plain map put back (oltprnmpp) once the next step is taken.  It stops on the
 target's square or after ten steps.  The first time a player on the map is hit
 by a shot, the vda.first_sight flag of his volatile record is set and he is
 told (message PROFIR); the flags are all cleared when the routine starts.
-Original address: 3:1BD5.
 */
 #endif
 void EXPORT oltprowep(             /* fly a shot from one fighter to another */
@@ -1336,7 +1306,6 @@ void EXPORT oltprowep(             /* fly a shot from one fighter to another */
 Counts what a fighter carries: the pack of a player (twenty slots from
 player.inventory) or the loot of a monster (twenty slots from monster.carried
 in its record, unum negative), the slots that are not empty.
-Original address: 0x0041327B.
 */
 SHORT oltnuminv(          
                      SHORT unum)
@@ -1345,7 +1314,6 @@ SHORT oltnuminv(
 Counts what a fighter carries: the pack of a player (twenty slots from
 player.inventory) or the loot of a monster (twenty slots from monster.carried
 in its record, unum negative), the slots that are not empty.
-Original address: 3:1F6F.
 */
 int EXPORT oltnuminv(          /* number of things carried             */
                      int unum) /*   a user, or -(monster+1)            */
@@ -1388,7 +1356,6 @@ Hands everything a fighter has to a player: each thing in the pack
 twenty counts at player.ammo_qty (ammunition and the like) are added to the
 receiver's, from the other player or from the monster's twenty ints at
 monster.ammo_qty.
-Original address: 0x004132E0.
 */
 #else
 /*
@@ -1398,7 +1365,6 @@ Hands everything a fighter has to a player: each thing in the pack
 twenty counts at player.ammo_qty (ammunition and the like) are added to the
 receiver's, from the other player or from the monster's twenty ints at
 monster.ammo_qty.
-Original address: 3:2000.
 */
 #endif
 void EXPORT oltgivinv(          /* give a fighter's goods to a player   */
@@ -1441,7 +1407,6 @@ void EXPORT oltgivinv(          /* give a fighter's goods to a player   */
 Tells whether there is a port (a gate to another place) on the square.  The
 maps of the 21 worlds are kept in three files of seven; the right one
 answers.  Returns 0 for a world number outside 0 to 20.
-Original address: 0x004133BA.
 */
 SHORT EXPORT oltisport(           /* is there a port here?                */
                      SHORT row,   /*   map row                            */
@@ -1452,7 +1417,6 @@ SHORT EXPORT oltisport(           /* is there a port here?                */
 Tells whether there is a port (a gate to another place) on the square.  The
 maps of the 21 worlds are kept in three files of seven; the right one
 answers.  Returns 0 for a world number outside 0 to 20.
-Original address: 3:2109.
 */
 int EXPORT oltisport(           /* is there a port here?                */
                      int row,   /*   map row                            */
@@ -1482,7 +1446,6 @@ bonds desk, ''' 6 the food store, 127 8 (the hit-point seller), '@' 9
 the general store, '*' 10 the king's court; any other square is no shop and
 he is told so.  The bail bonds desk and number 8 go straight to the
 purchase (oltpuritm); the others get their price list and the shop's name.
-Original address: 0x00413414.
 */
 #else
 /*
@@ -1494,7 +1457,6 @@ bonds desk, ''' 6 the food store, 127 8 (the hit-point seller), '@' 9
 the general store, '*' 10 the king's court; any other square is no shop and
 he is told so.  The bail bonds desk and number 8 go straight to the
 purchase (oltpuritm); the others get their price list and the shop's name.
-Original address: 3:2162.
 */
 #endif
 void EXPORT oltpurgod(void) /* buy: which shop is this?             */
@@ -1557,14 +1519,12 @@ void EXPORT oltpurgod(void) /* buy: which shop is this?             */
 The player leaves a shop and comes back to the game: the line under the
 map (row 24, from column 18) is cleared, the buffer is shown again and
 the state becomes 123 (GAME).
-Original address: 0x00413573.
 */
 #else
 /*
 The player leaves a shop and comes back to the game: the line under the
 map (row 24, from column 18) is cleared, the buffer is shown again and
 the state becomes 123 (GAME).
-Original address: 3:231A.
 */
 #endif
 void EXPORT oltreenter(void) /* back into the game from a shop       */
@@ -1581,7 +1541,6 @@ shop the player is in (volatile record vda.shop) is built, message
 PURGOD (131) is shown with it and kept as the last message (vda.last_msg), the
 input mode is set to one character with no echo (btuech off) and a line of
 at most five characters (btumil).
-Original address: 0x004135B0.
 */
 #else
 /*
@@ -1590,7 +1549,6 @@ shop the player is in (volatile record vda.shop) is built, message
 PURGOD (131) is shown with it and kept as the last message (vda.last_msg), the
 input mode is set to one character with no echo (key_input_on) and a line of
 at most five characters (btumil).
-Original address: 3:2364.
 */
 #endif
 void EXPORT oltpurmsg(void) /* show the shop's name                 */
@@ -1650,7 +1608,6 @@ material.price, drinks, ingredients, food and hit points drink.price, items
 item.price) plus a mark-up that depends on the buyer's charisma
 (player.charisma): 55 - (charisma - 10) * 56 / 100 per cent, kept in the
 volatile record (vda.choice) for the purchase.
-Original address: 0x0041370C.
 */
 void oltpurlst(          
                       SHORT list)
@@ -1672,7 +1629,6 @@ material.price, drinks, ingredients, food and hit points drink.price, items
 item.price) plus a mark-up that depends on the buyer's charisma
 (player.charisma): 55 - (charisma - 10) * 56 / 100 per cent, kept in the
 volatile record (vda.choice) for the purchase.
-Original address: 3:24E8.
 */
 void EXPORT oltpurlst(          /* show a shop's price list             */
                       int list) /*   which shop (see above)             */
@@ -1890,7 +1846,6 @@ hit points), the row in its table (vda.item_num) and the quantity 1
 shop open.  A choice that is not on the list gets the BEEP message and the
 shop's menu again.  Ammunition and ingredients ask how many (state HOWMNY);
 everything else goes straight to the purchase.
-Original address: 0x00413D21.
 */
 #else
 /*
@@ -1905,7 +1860,6 @@ hit points), the row in its table (vda.item_num) and the quantity 1
 shop open.  A choice that is not on the list gets the BEEP message and the
 shop's menu again.  Ammunition and ingredients ask how many (state HOWMNY);
 everything else goes straight to the purchase.
-Original address: 3:2B70.
 */
 #endif
 void EXPORT oltpuritm(          /* set up the chosen offer              */
@@ -2082,7 +2036,6 @@ back to 135.  Then, by sort:
 The price comes off the gold and the new gold is shown.  If the shop stays
 open (vda.stay_open not 0) the state becomes 145 (BOUGHT), otherwise the
 player is sent back to the game.
-Original address: 0x00413F93.
 */
 void oltadditm(void)
 #else
@@ -2113,7 +2066,6 @@ back to 135.  Then, by sort:
 The price comes off the gold and the new gold is shown.  If the shop stays
 open (vda.stay_open not 0) the state becomes 145 (BOUGHT), otherwise the
 player is sent back to the game.
-Original address: 3:2DAE.
 */
 void EXPORT oltadditm(void) /* complete a purchase                  */
 #endif
@@ -2372,7 +2324,6 @@ void EXPORT oltadditm(void) /* complete a purchase                  */
 /*
 The screen column of a spell-list entry: entries 0 to 7 stand in the first
 column (17 and up), the others in the second (10 and up).
-Original address: 0x0041460A.
 */
 SHORT EXPORT oltgetlsx(       /* column of list entry n               */
                      SHORT n) /*   the entry                          */
@@ -2380,7 +2331,6 @@ SHORT EXPORT oltgetlsx(       /* column of list entry n               */
 /*
 The screen column of a spell-list entry: entries 0 to 7 stand in the first
 column (17 and up), the others in the second (10 and up).
-Original address: 3:3486.
 */
 int EXPORT oltgetlsx(       /* column of list entry n               */
                      int n) /*   the entry                          */
@@ -2396,14 +2346,12 @@ int EXPORT oltgetlsx(       /* column of list entry n               */
 #ifdef GCWINNT
 /*
 The screen row of a list entry: 4 for entries 0 to 7, 49 for the others.
-Original address: 0x00414620.
 */
 SHORT EXPORT oltgetlsy(       /* row of list entry n                  */
                      SHORT n) /*   the entry                          */
 #else
 /*
 The screen row of a list entry: 4 for entries 0 to 7, 49 for the others.
-Original address: 3:34A3.
 */
 int EXPORT oltgetlsy(       /* row of list entry n                  */
                      int n) /*   the entry                          */
@@ -2432,7 +2380,6 @@ The shops are: 1 weapons (WEPN), 2 shields (SHLD), 3 armour (ARMR), 4
 ammunition (PROJ), 5 spell ingredients (RGNT), 6 drinks (DRNK), 7 food (FOOD),
 8 the jail key (BOND), 9 the boat gate key (BOAT), 10 special items (ITEM) and
 11 hit points (HITS).
-Original address: 0x00414636.
 */
 #else
 /*
@@ -2451,7 +2398,6 @@ The shops are: 1 weapons (WEPN), 2 shields (SHLD), 3 armour (ARMR), 4
 ammunition (PROJ), 5 spell ingredients (RGNT), 6 drinks (DRNK), 7 food (FOOD),
 8 the jail key (BOND), 9 the boat gate key (BOAT), 10 special items (ITEM) and
 11 hit points (HITS).
-Original address: 3:34BA.
 */
 #endif
 void EXPORT oltprnbwt(void) /* ask the player to confirm a purchase */
@@ -2634,7 +2580,6 @@ void EXPORT oltprnbwt(void) /* ask the player to confirm a purchase */
 Does the player carry the item?  The twenty item numbers of the inventory
 (player.inventory of the player record) are searched for the one asked for.
 Gives 1 if it is there, 0 if not.
-Original address: 0x00414FB4.
 */
 SHORT EXPORT olthavitm(          /* is the item in the pack?             */
                      SHORT unum, /*   the player                         */
@@ -2644,7 +2589,6 @@ SHORT EXPORT olthavitm(          /* is the item in the pack?             */
 Does the player carry the item?  The twenty item numbers of the inventory
 (player.inventory of the player record) are searched for the one asked for.
 Gives 1 if it is there, 0 if not.
-Original address: 3:3FFD.
 */
 int EXPORT olthavitm(          /* is the item in the pack?             */
                      int unum, /*   the player                         */
@@ -2670,14 +2614,12 @@ int EXPORT olthavitm(          /* is the item in the pack?             */
 Takes the item out of the player's pack.  The first of the twenty inventory
 slots (player.inventory of the player record) that holds the item is emptied
 (set to 0); only that one is removed.
-Original address: 0x00414FEA.
 */
 #else
 /*
 Takes the item out of the player's pack.  The first of the twenty inventory
 slots (player.inventory of the player record) that holds the item is emptied
 (set to 0); only that one is removed.
-Original address: 3:4040.
 */
 #endif
 void EXPORT oltremitm(          /* take one item out of the pack        */
@@ -2710,7 +2652,6 @@ of worlds (0 to 6, 7 to 13, 14 to 20) have their jail records in three
 separate copies of the file handling, so the call goes to the copy for the
 world.  Gives the index of the first occupied cell, or -1 if the world number
 is outside 0 to 20.
-Original address: 0x0041502E.
 */
 SHORT EXPORT oltgetjail(           /* first occupied jail cell of a world  */
                       SHORT world) /*   the world number                   */
@@ -2721,7 +2662,6 @@ of worlds (0 to 6, 7 to 13, 14 to 20) have their jail records in three
 separate copies of the file handling, so the call goes to the copy for the
 world.  Gives the index of the first occupied cell, or -1 if the world number
 is outside 0 to 20.
-Original address: 3:4098.
 */
 int EXPORT oltgetjail(           /* first occupied jail cell of a world  */
                       int world) /*   the world number                   */
@@ -2745,7 +2685,6 @@ Marks the jail cell whose door is at the given row and column of a world as
 occupied (value 1) or free (value 0).  The three groups of worlds (0 to 6,
 7 to 13, 14 to 20) each have their own copy of the jail routine, so the call
 goes to the one that matches the world; a world outside 0 to 20 does nothing.
-Original address: 0x00415077.
 */
 #else
 /*
@@ -2753,7 +2692,6 @@ Marks the jail cell whose door is at the given row and column of a world as
 occupied (value 1) or free (value 0).  The three groups of worlds (0 to 6,
 7 to 13, 14 to 20) each have their own copy of the jail routine, so the call
 goes to the one that matches the world; a world outside 0 to 20 does nothing.
-Original address: 3:40E4.
 */
 #endif
 void EXPORT oltsetjail(           /* mark a jail cell occupied or free    */
@@ -2789,7 +2727,6 @@ of the status screen that is in use (vda.detail_num, 1000 means free) is
 dropped, every copy of item 1 is taken out of his pack, the fighting state is
 cleared, his gold (player.gold) is taken away and he is told ("UPDGOL" shows
 the new gold).
-Original address: 0x004150DE.
 */
 #else
 /*
@@ -2800,7 +2737,6 @@ of the status screen that is in use (vda.detail_num, 1000 means free) is
 dropped, every copy of item 1 is taken out of his pack, the fighting state is
 cleared, his gold (player.gold) is taken away and he is told ("UPDGOL" shows
 the new gold).
-Original address: 3:4154.
 */
 #endif
 void EXPORT oltwhyast(          /* arrest a player                      */
@@ -2858,7 +2794,6 @@ class's first value (class table pclass.steal_base) plus 85 per cent of the
 level (player.level) less 85, and a roll of 0 to 99 below it lets him steal an
 item from the shop (oltstlitm), otherwise the shop owner shouts for the guards
 and he is arrested; anywhere else he is told so (STLWCH).
-Original address: 0x00415234.
 */
 void oltsteal(void)
 #else
@@ -2873,7 +2808,6 @@ class's first value (class table pclass.steal_base) plus 85 per cent of the
 level (player.level) less 85, and a roll of 0 to 99 below it lets him steal an
 item from the shop (oltstlitm), otherwise the shop owner shouts for the guards
 and he is arrested; anywhere else he is told so (STLWCH).
-Original address: 3:428F.
 */
 void EXPORT oltsteal(void) /* steal what is under the player       */
 #endif
@@ -2952,7 +2886,6 @@ fought is a monster (vda.opponent is below 0) the monster's record is fetched,
 the direction is turned two steps (wrapped into 0 to 3) and the caster is
 knocked back that way (oltatkbak).  The caster is left in the fighting state
 (player.crime is 2).
-Original address: 0x00415438.
 */
 SHORT cast_damage(          /* a damaging bolt                      */
                 SHORT unum) /*   the caster                         */
@@ -2966,7 +2899,6 @@ fought is a monster (vda.opponent is below 0) the monster's record is fetched,
 the direction is turned two steps (wrapped into 0 to 3) and the caster is
 knocked back that way (oltatkbak).  The caster is left in the fighting state
 (player.crime is 2).
-Original address: 3:44E9.
 */
 int cast_damage(          /* a damaging bolt                      */
                 int unum) /*   the caster                         */
@@ -3000,7 +2932,6 @@ row, column, world, direction and the spell's kind), but the caster is not put
 into the fighting state.  If the one fought is a monster the direction is
 turned two steps and the caster is knocked back that way.  The bolt's result
 is given back.
-Original address: 0x00415518.
 */
 SHORT cast_magic_arrow(          /* a magic arrow                        */
                      SHORT unum) /*   the caster                         */
@@ -3011,7 +2942,6 @@ row, column, world, direction and the spell's kind), but the caster is not put
 into the fighting state.  If the one fought is a monster the direction is
 turned two steps and the caster is knocked back that way.  The bolt's result
 is given back.
-Original address: 3:45F9.
 */
 int cast_magic_arrow(          /* a magic arrow                        */
                      int unum) /*   the caster                         */
@@ -3048,7 +2978,6 @@ box characters 0xCD, 0xBA, 0xCC, 0xB9, 0xCA, 0xCB, 0xBC, 0xC8, 0xBB, 0xC9,
 0xCE) the square is cleared to a space (oltsetpic) and the caster is told
 "Wall is broken!" and put in state 3 (player.crime); anything else gives
 "There are no walls there to break!".
-Original address: 0x00415600.
 */
 SHORT cast_break_wall(          
                     SHORT unum)
@@ -3062,7 +2991,6 @@ column) is looked at: if it holds a wall piece (one of the eleven double-line
 box characters of code page 437) the square is cleared to a space (oltsetpic) and the caster is told
 "Wall is broken!" and put in state 3 (player.crime); anything else gives
 "There are no walls there to break!".
-Original address: 3:46F8.
 */
 int cast_break_wall(          /* break the wall in front of the caster */
                     int unum) /*   the caster                         */
@@ -3157,7 +3085,6 @@ class it needs (item.class_num, -1 for any) against the player's class
 the original, the item is used anyway (the routine at item.routine is called
 after the check).  A level that is too low stops the use.  The item number is
 left in vda.choice of the volatile record for the item's routine to read.
-Original address: 0x00415708.
 */
 #else
 /*
@@ -3170,7 +3097,6 @@ class it needs (item.class_num, -1 for any) against the player's class
 the original, the item is used anyway (the routine at item.routine is called
 after the check).  A level that is too low stops the use.  The item number is
 left in vda.choice of the volatile record for the item's routine to read.
-Original address: 3:4821.
 */
 #endif
 void use_special_item(           /* use a special item                   */
@@ -3213,7 +3139,6 @@ world's ports (twenty worlds) are updated: the world's ports are read
 (oltsetpic) and goes to state 3, and each in state 3 is drawn again with the
 character timewarp_symbol and goes back to state 2; then the world's ports are
 written back (oltsavpor).  So the portholes blink on and off.
-Original address: 0x00415804.
 */
 void oltfixpor(void)
 #else
@@ -3225,7 +3150,6 @@ world's ports (twenty worlds) are updated: the world's ports are read
 (oltsetpic) and goes to state 3, and each in state 3 is drawn again with the
 character timewarp_symbol and goes back to state 2; then the world's ports are
 written back (oltsavpor).  So the portholes blink on and off.
-Original address: 3:4905.
 */
 void EXPORT oltfixpor(void) /* blink the portholes                  */
 #endif
@@ -3264,7 +3188,6 @@ Reads the ports of a world into the working table world_ports.  The three
 groups of worlds (0 to 6, 7 to 13, 14 to 20) have their own copy of the
 routine, so the call goes to the one for the world; a world outside 0 to 20
 does nothing.
-Original address: 0x004158DF.
 */
 #else
 /*
@@ -3272,7 +3195,6 @@ Reads the ports of a world into the working table world_ports.  The three
 groups of worlds (0 to 6, 7 to 13, 14 to 20) have their own copy of the
 routine, so the call goes to the one for the world; a world outside 0 to 20
 does nothing.
-Original address: 3:4A18.
 */
 #endif
 void EXPORT oltgetpor(           /* read the ports of a world            */
@@ -3299,7 +3221,6 @@ Writes the working table of ports world_ports back into a world.  The three
 groups of worlds (0 to 6, 7 to 13, 14 to 20) have their own copy of the
 routine, so the call goes to the one for the world; a world outside 0 to 20
 does nothing.
-Original address: 0x00415921.
 */
 #else
 /*
@@ -3307,7 +3228,6 @@ Writes the working table of ports world_ports back into a world.  The three
 groups of worlds (0 to 6, 7 to 13, 14 to 20) have their own copy of the
 routine, so the call goes to the one for the world; a world outside 0 to 20
 does nothing.
-Original address: 3:4A67.
 */
 #endif
 void EXPORT oltsavpor(           /* write the ports of a world           */
@@ -3333,7 +3253,6 @@ void EXPORT oltsavpor(           /* write the ports of a world           */
 Is the player standing in the dark?  His world (player.map_world of the
 record) is looked up in the list of eight dark worlds.  Gives 1 if it is
 there, 0 if not.
-Original address: 0x00415963.
 */
 SHORT EXPORT oltindark(          /* is the player in a dark place?       */
                      SHORT unum) /*   the player                         */
@@ -3342,7 +3261,6 @@ SHORT EXPORT oltindark(          /* is the player in a dark place?       */
 Is the player standing in the dark?  His world (player.map_world of the
 record) is looked up in the list of eight dark worlds.  Gives 1 if it is
 there, 0 if not.
-Original address: 3:4AB6.
 */
 int EXPORT oltindark(          /* is the player in a dark place?       */
                      int unum) /*   the player                         */
@@ -3367,7 +3285,6 @@ int EXPORT oltindark(          /* is the player in a dark place?       */
 Does the player have light?  Gives 1 if his own light counter
 (player.light_time of the record) is above zero, or if another player in the
 game, who can see him (oltindet), has one.  Otherwise 0.
-Original address: 0x0041599E.
 */
 SHORT EXPORT olthaslit(          /* is there light on the player?        */
                      SHORT unum) /*   the player                         */
@@ -3376,7 +3293,6 @@ SHORT EXPORT olthaslit(          /* is there light on the player?        */
 Does the player have light?  Gives 1 if his own light counter
 (player.light_time of the record) is above zero, or if another player in the
 game, who can see him (oltindet), has one.  Otherwise 0.
-Original address: 3:4AF8.
 */
 int EXPORT olthaslit(          /* is there light on the player?        */
                      int unum) /*   the player                         */
@@ -3408,7 +3324,6 @@ is marked dead (monster.dead is 1), oltdedall is told (monster number minus
 (its record number + 1), row monster.map_row, column monster.map_col and world
 monster.map_world) and its world is set to -1.  The caster is told the spell
 has been cast.
-Original address: 0x00415A12.
 */
 SHORT cast_repel_undead(          
                       SHORT unum)
@@ -3420,7 +3335,6 @@ is marked dead (monster.dead is 1), oltdedall is told (monster number minus
 (its record number + 1), row monster.map_row, column monster.map_col and world
 monster.map_world) and its world is set to -1.  The caster is told the spell
 has been cast.
-Original address: 3:4B79.
 */
 int cast_repel_undead(          /* kill the undead in the area          */
                       int unum) /*   the caster                         */
@@ -3457,7 +3371,6 @@ counter (player.poison_count) is above zero the spell is wasted and the caster
 is told so.  Otherwise each counter that is above zero is cleared and the
 caster is told ("You are now awake again!", "The poison has been flushed from
 your system").
-Original address: 0x00415AC8.
 */
 SHORT cast_unsleep(          
                  SHORT unum)
@@ -3469,7 +3382,6 @@ counter (player.poison_count) is above zero the spell is wasted and the caster
 is told so.  Otherwise each counter that is above zero is cleared and the
 caster is told ("You are now awake again!", "The poison has been flushed from
 your system").
-Original address: 3:4C8A.
 */
 int cast_unsleep(          /* cure sleep and poison                */
                  int unum) /*   the caster                         */
@@ -3498,7 +3410,6 @@ int cast_unsleep(          /* cure sleep and poison                */
 The OWLEYES spell: the caster sees everyone around him.  The invisibility word
 of his record (player.owl_eyes) is raised to 1 while the map of his world is
 drawn, so that nobody is hidden from him, and put back to 0 afterwards.
-Original address: 0x00415B79.
 */
 SHORT cast_owl_eyes(          /* see the invisible                    */
                   SHORT unum) /*   the caster                         */
@@ -3507,7 +3418,6 @@ SHORT cast_owl_eyes(          /* see the invisible                    */
 The OWLEYES spell: the caster sees everyone around him.  The invisibility word
 of his record (player.owl_eyes) is raised to 1 while the map of his world is
 drawn, so that nobody is hidden from him, and put back to 0 afterwards.
-Original address: 3:4D3C.
 */
 int cast_owl_eyes(          /* see the invisible                    */
                   int unum) /*   the caster                         */
@@ -3530,7 +3440,6 @@ his hit points (player.hit_points) fall by the spell's value (spell 10, value
 just poisoned <name>!".  Cast at a monster (the number is minus the monster
 slot, minus 1) only the message to the caster is given.  The caster is left in
 fighting state (player.crime is 2).
-Original address: 0x00415BCF.
 */
 SHORT cast_toxic(          
                SHORT unum)
@@ -3544,7 +3453,6 @@ his hit points (player.hit_points) fall by the spell's value (spell 10, value
 just poisoned <name>!".  Cast at a monster (the number is minus the monster
 slot, minus 1) only the message to the caster is given.  The caster is left in
 fighting state (player.crime is 2).
-Original address: 3:4D99.
 */
 int cast_toxic(          /* poison the opponent                  */
                int unum) /*   the caster                         */
@@ -3591,7 +3499,6 @@ spell word option_words[4]; cast at a monster the monster's
 monster.sleep_count takes that value.  The caster is told "<name> is fast
 asleep!" or "The <monster> is fast asleep!" and is left in fighting state
 (player.crime is 2).
-Original address: 0x00415D6D.
 */
 SHORT cast_sleep(          
                SHORT unum)
@@ -3603,7 +3510,6 @@ spell word option_words[4]; cast at a monster the monster's
 monster.sleep_count takes that value.  The caster is told "<name> is fast
 asleep!" or "The <monster> is fast asleep!" and is left in fighting state
 (player.crime is 2).
-Original address: 3:4F52.
 */
 int cast_sleep(          /* put the opponent to sleep            */
                int unum) /*   the caster                         */
@@ -3650,7 +3556,6 @@ player's hit points (player.hit_points) are set to 150 and his
 player.max_hit_points (a long, 200 at creation) to 200, his dead flag is
 cleared, he is shown his hit points and told he has been resurrected, and the
 caster is told the spell has been cast.
-Original address: 0x00415ECF.
 */
 SHORT cast_resurrect(          
                    SHORT unum)
@@ -3664,7 +3569,6 @@ player's hit points (player.hit_points) are set to 150 and his
 player.max_hit_points (a long, 200 at creation) to 200, his dead flag is
 cleared, he is shown his hit points and told he has been resurrected, and the
 caster is told the spell has been cast.
-Original address: 3:50E0.
 */
 int cast_resurrect(          /* raise a dead player                  */
                    int unum) /*   the caster                         */
@@ -3712,7 +3616,6 @@ int cast_resurrect(          /* raise a dead player                  */
 The HELP spell: raises the caster's armour effectiveness (player.armor_boost
 of the player record) by one, up to a limit of 10.  At 10 the spell has no
 effect.
-Original address: 0x00415FED.
 */
 SHORT cast_help(          
               SHORT unum)
@@ -3721,7 +3624,6 @@ SHORT cast_help(
 The HELP spell: raises the caster's armour effectiveness (player.armor_boost
 of the player record) by one, up to a limit of 10.  At 10 the spell has no
 effect.
-Original address: 3:5224.
 */
 int cast_help(          /* improve the caster's armour          */
               int unum) /*   the caster                         */
@@ -3754,7 +3656,6 @@ CURSE spell at him.  Cast at a monster its monster.armor_boost falls by one,
 and if it has fallen below -10 it is set to 10 (sic: the original wraps to the
 top, not to the limit).  The caster is told the foe's armour effectiveness is
 decreased and is left in fighting state (player.crime is 2).
-Original address: 0x00416048.
 */
 SHORT cast_voodoo(          
                 SHORT unum)
@@ -3769,7 +3670,6 @@ CURSE spell at him.  Cast at a monster its monster.armor_boost falls by one,
 and if it has fallen below -10 it is set to 10 (sic: the original wraps to the
 top, not to the limit).  The caster is told the foe's armour effectiveness is
 decreased and is left in fighting state (player.crime is 2).
-Original address: 3:5272.
 */
 int cast_voodoo(          /* curse the opponent's armour          */
                 int unum) /*   the caster                         */
@@ -3815,7 +3715,6 @@ one fought is a monster the direction turns two quarters and oltatkbak lets
 it strike back.  A monster's fireball is oltkill from the monster's own
 place in a direction chosen by oltmoncha, with spell 15; afterwards the
 monster record is fetched again for the monster slot.
-Original address: 0x0041617E.
 */
 SHORT cast_fireball(          /* fire spell by a player or monster    */
                   SHORT unum) /*   the caster                         */
@@ -3829,7 +3728,6 @@ one fought is a monster the direction turns two quarters and oltatkbak lets
 it strike back.  A monster's fireball is oltkill from the monster's own
 place in a direction chosen by oltmoncha, with spell 15; afterwards the
 monster record is fetched again for the monster slot.
-Original address: 3:53B4.
 */
 int cast_fireball(          /* fire spell by a player or monster    */
                   int unum) /*   the caster                         */
@@ -3866,7 +3764,6 @@ int cast_fireball(          /* fire spell by a player or monster    */
 The GREATLIGHT spell: lights up the whole map.  The caster's player.light_time
 (the light he carries) is set to the spell word option_words[5], the map of
 his world is drawn again and he is told everything is illuminated.
-Original address: 0x004162B4.
 */
 SHORT cast_great_light(          /* light up the map                     */
                      SHORT unum) /*   the caster                         */
@@ -3875,7 +3772,6 @@ SHORT cast_great_light(          /* light up the map                     */
 The GREATLIGHT spell: lights up the whole map.  The caster's player.light_time
 (the light he carries) is set to the spell word option_words[5], the map of
 his world is drawn again and he is told everything is illuminated.
-Original address: 3:551A.
 */
 int cast_great_light(          /* light up the map                     */
                      int unum) /*   the caster                         */
@@ -3896,7 +3792,6 @@ cleared; every monster of the world in the area that is asleep
 (monster.sleep_count not 0) has the counter cleared.  The caster is told the
 spell has been cast.  (The area is taken from the caster's world,
 player.map_world, for both the players and the monsters.)
-Original address: 0x004162F7.
 */
 SHORT cast_awake_all(          /* wake everything in the area          */
                    SHORT unum) /*   the caster                         */
@@ -3909,7 +3804,6 @@ cleared; every monster of the world in the area that is asleep
 (monster.sleep_count not 0) has the counter cleared.  The caster is told the
 spell has been cast.  (The area is taken from the caster's world,
 player.map_world, for both the players and the monsters.)
-Original address: 3:5569.
 */
 int cast_awake_all(          /* wake everything in the area          */
                    int unum) /*   the caster                         */
@@ -3955,7 +3849,6 @@ at him and has the sleeping counter (player.sleep_count) set to the spell word
 option_words[6]; every monster of the world in the area that is not asleep
 already (monster.sleep_count is 0) gets monster.sleep_count set to that value.
 The caster is told the spell has been cast.
-Original address: 0x0041644D.
 */
 SHORT cast_sleep_all(          /* put everything in the area to sleep  */
                    SHORT unum) /*   the caster                         */
@@ -3967,7 +3860,6 @@ at him and has the sleeping counter (player.sleep_count) set to the spell word
 option_words[6]; every monster of the world in the area that is not asleep
 already (monster.sleep_count is 0) gets monster.sleep_count set to that value.
 The caster is told the spell has been cast.
-Original address: 3:5708.
 */
 int cast_sleep_all(          /* put everything in the area to sleep  */
                    int unum) /*   the caster                         */
@@ -4025,7 +3917,6 @@ alternative looks (player.on_horse or player.on_boat not 0).  The window is
 then sent row by row with a colour code changed only when the colour changes,
 in the same colour scheme as the map of OLTPRNMAP, and the user is put in the
 peer state (substt PEER) and shown its prompt.
-Original address: 0x00416599.
 */
 SHORT cast_eagle_eyes(          
                     SHORT unum)
@@ -4049,7 +3940,6 @@ alternative looks (player.on_horse or player.on_boat not 0).  The window is
 then sent row by row with a colour code changed only when the colour changes,
 in the same colour scheme as the map of OLTPRNMAP, and the user is put in the
 peer state (substt PEER) and shown its prompt.
-Original address: 3:58A2.
 */
 int cast_eagle_eyes(          /* the spell EAGLEEYES                  */
                     int unum) /*   the caster                         */
@@ -4282,7 +4172,6 @@ monster.map_col not both 0) and fights nobody (monster.target is -9999).  If
 one is found oltconjure is called with the pick (a defect of the original: the
 slot found is not what is passed, the pick is).  If there is none the caster
 is told that nothing happened.
-Original address: 0x00416B66.
 */
 SHORT cast_summon(          
                 SHORT unum)
@@ -4296,7 +4185,6 @@ monster.map_col not both 0) and fights nobody (monster.target is -9999).  If
 one is found oltconjure is called with the pick (a defect of the original: the
 slot found is not what is passed, the pick is).  If there is none the caster
 is told that nothing happened.
-Original address: 3:5ECC.
 */
 int cast_summon(          /* the spell SUMMON                     */
                 int unum) /*   the caster                         */
@@ -4345,7 +4233,6 @@ fights.  If it is a player (vda.opponent is not negative) his hit points
 to him and he is told who cast the spell at him.  If it is a monster (minus
 the slot, minus 1) its hit points (monster.hit_points, a long) are cut to a
 third.  The caster is told how many hit points the spell took.
-Original address: 0x00416C49.
 */
 SHORT cast_disable(          /* the spell DISABLE                    */
                  SHORT unum) /*   the caster                         */
@@ -4357,7 +4244,6 @@ fights.  If it is a player (vda.opponent is not negative) his hit points
 to him and he is told who cast the spell at him.  If it is a monster (minus
 the slot, minus 1) its hit points (monster.hit_points, a long) are cut to a
 third.  The caster is told how many hit points the spell took.
-Original address: 3:6029.
 */
 int cast_disable(          /* the spell DISABLE                    */
                  int unum) /*   the caster                         */
@@ -4395,7 +4281,6 @@ fights are set to his top hit points (player.max_hit_points), shown to him,
 and he is told he feels a lot better.  The caster is told the spell is cast.
 (sic) Unlike CURE the original does not test that the one fought is a player:
 a negative vda.opponent (a monster) reaches the player records unchecked.
-Original address: 0x00416DD4.
 */
 SHORT cast_great_cure(          /* the spell GREATCURE                  */
                     SHORT unum) /*   the caster                         */
@@ -4406,7 +4291,6 @@ fights are set to his top hit points (player.max_hit_points), shown to him,
 and he is told he feels a lot better.  The caster is told the spell is cast.
 (sic) Unlike CURE the original does not test that the one fought is a player:
 a negative vda.opponent (a monster) reaches the player records unchecked.
-Original address: 3:6256.
 */
 int cast_great_cure(          /* the spell GREATCURE                  */
                     int unum) /*   the caster                         */
@@ -4428,7 +4312,6 @@ The UNSEEN spell: the caster becomes invisible.  His player word
 player.invis_time is set to the option word option_words[7], the other
 players' views are updated for the spot he stands on (oltupdoth with the same
 place as old and new), he is told he vanished and sent the message INVIS.
-Original address: 0x00416E84.
 */
 SHORT cast_unseen(          /* the spell UNSEEN                     */
                 SHORT unum) /*   the caster                         */
@@ -4438,7 +4321,6 @@ The UNSEEN spell: the caster becomes invisible.  His player word
 player.invis_time is set to the option word option_words[7], the other
 players' views are updated for the spot he stands on (oltupdoth with the same
 place as old and new), he is told he vanished and sent the message INVIS.
-Original address: 3:632A.
 */
 int cast_unseen(          /* the spell UNSEEN                     */
                 int unum) /*   the caster                         */
@@ -4462,7 +4344,6 @@ int cast_unseen(          /* the spell UNSEEN                     */
 The XRAY spell: for a caster (the number is not negative) the player word
 player.xray_time is set to the option word option_words[8] and the map of his
 world is redrawn.  The caster is told he can see through the walls.
-Original address: 0x00416F07.
 */
 SHORT cast_xray(          /* the spell XRAY                       */
               SHORT unum) /*   the caster                         */
@@ -4471,7 +4352,6 @@ SHORT cast_xray(          /* the spell XRAY                       */
 The XRAY spell: for a caster (the number is not negative) the player word
 player.xray_time is set to the option word option_words[8] and the map of his
 world is redrawn.  The caster is told he can see through the walls.
-Original address: 3:63CA.
 */
 int cast_xray(          /* the spell XRAY                       */
               int unum) /*   the caster                         */
@@ -4497,7 +4377,6 @@ caster is told "You just negated <name>'s magic!".  Cast at a monster
 (vda.opponent is minus its slot, minus 1) the monster's monster.nospell_time
 is set to 2 and the caster is told "You just negated the <monster>'s magic!".
 The caster is left in fighting state (player.crime is 2).
-Original address: 0x00416F50.
 */
 SHORT cast_negate_magic(          
                       SHORT unum)
@@ -4510,7 +4389,6 @@ caster is told "You just negated <name>'s magic!".  Cast at a monster
 (vda.opponent is minus its slot, minus 1) the monster's monster.nospell_time
 is set to 2 and the caster is told "You just negated the <monster>'s magic!".
 The caster is left in fighting state (player.crime is 2).
-Original address: 3:641F.
 */
 int cast_negate_magic(          /* take away the opponent's magic       */
                       int unum) /*   the caster                         */
@@ -4562,7 +4440,6 @@ the world that are in the area; one whose hit points (monster.hit_points, a
 long) fall to zero or below is removed from its place (monster.map_world
 becomes -1, monster.dead is 1) and the map is updated.  The caster is told the
 ground shakes and is left in fighting state (player.crime is 2).
-Original address: 0x004170A9.
 */
 SHORT cast_explode(          
                  SHORT unum)
@@ -4578,7 +4455,6 @@ the world that are in the area; one whose hit points (monster.hit_points, a
 long) fall to zero or below is removed from its place (monster.map_world
 becomes -1, monster.dead is 1) and the map is updated.  The caster is told the
 ground shakes and is left in fighting state (player.crime is 2).
-Original address: 3:65AB.
 */
 int cast_explode(          /* damage everything in the area        */
                  int unum) /*   the caster                         */
@@ -4675,7 +4551,6 @@ to the spell word option_words[9], the others around him are told he has moved
 off the screen (oltupdoth with the same place as old and new), he is told he
 has vanished, the message INVIS is sent and the redraw flag (vda.invis_shown)
 is set.
-Original address: 0x004172C7.
 */
 SHORT cast_invisible(          /* vanish from sight                    */
                    SHORT unum) /*   the caster                         */
@@ -4686,7 +4561,6 @@ to the spell word option_words[9], the others around him are told he has moved
 off the screen (oltupdoth with the same place as old and new), he is told he
 has vanished, the message INVIS is sent and the redraw flag (vda.invis_shown)
 is set.
-Original address: 3:68A9.
 */
 int cast_invisible(          /* vanish from sight                    */
                    int unum) /*   the caster                         */
@@ -4716,7 +4590,6 @@ lets it strike back, and the player is left in fighting state (player.crime is
 2).  A monster's bolt is oltkill from the monster's own place in a direction
 chosen by oltmoncha, with spell 28; afterwards the monster record is fetched
 again for the monster slot.
-Original address: 0x00417357.
 */
 SHORT cast_bolt(          /* bolt cast by a player or monster     */
               SHORT unum) /*   the caster                         */
@@ -4730,7 +4603,6 @@ lets it strike back, and the player is left in fighting state (player.crime is
 2).  A monster's bolt is oltkill from the monster's own place in a direction
 chosen by oltmoncha, with spell 28; afterwards the monster record is fetched
 again for the monster slot.
-Original address: 3:6959.
 */
 int cast_bolt(          /* bolt cast by a player or monster     */
               int unum) /*   the caster                         */
@@ -4775,7 +4647,6 @@ at a player (monster.target not negative) the player's player.paralyze_time is
 set and he is told "The <monster> just cast a PARALYZE spell at you!"; at
 another monster the target's monster.paralyze_time is set and the monster
 record is fetched again for the caster.
-Original address: 0x0041749A.
 */
 SHORT cast_paralyze(          
                   SHORT unum)
@@ -4791,7 +4662,6 @@ at a player (monster.target not negative) the player's player.paralyze_time is
 set and he is told "The <monster> just cast a PARALYZE spell at you!"; at
 another monster the target's monster.paralyze_time is set and the monster
 record is fetched again for the caster.
-Original address: 3:6ACD.
 */
 int cast_paralyze(          /* freeze the opponent                  */
                   int unum) /*   the caster                         */
@@ -4873,7 +4743,6 @@ The STEAL spell: only when it is cast with a negative user number (the number
 of a monster) the volatile record's player.crime of the current user is set to
 1; for a player nothing happens here, the real stealing is done by the
 stealing routines.
-Original address: 0x00417676.
 */
 SHORT cast_steal(          
                SHORT unum)
@@ -4883,7 +4752,6 @@ The STEAL spell: only when it is cast with a negative user number (the number
 of a monster) the volatile record's player.crime of the current user is set to
 1; for a player nothing happens here, the real stealing is done by the
 stealing routines.
-Original address: 3:6D3C.
 */
 int cast_steal(          /* ready the caster to steal            */
                int unum) /*   the caster                         */
@@ -4905,7 +4773,6 @@ int cast_steal(          /* ready the caster to steal            */
 The DISCLOSE spell: the flag vda.see_hidden of the volatile record is raised
 while the map of the caster's world is drawn (so that the hidden are shown)
 and put back to 0 afterwards; the caster is told the spell has been cast.
-Original address: 0x00417699.
 */
 SHORT cast_disclose(          /* show what is hidden                  */
                   SHORT unum) /*   the caster                         */
@@ -4914,7 +4781,6 @@ SHORT cast_disclose(          /* show what is hidden                  */
 The DISCLOSE spell: the flag vda.see_hidden of the volatile record is raised
 while the map of the caster's world is drawn (so that the hidden are shown)
 and put back to 0 afterwards; the caster is told the spell has been cast.
-Original address: 3:6D5E.
 */
 int cast_disclose(          /* show what is hidden                  */
                   int unum) /*   the caster                         */
@@ -4934,7 +4800,6 @@ caster is only told that the target is already a good character.  Against a
 monster its monster.hostile (alive/evil) is set to 0 and its target
 monster.target to -9999 (nobody), and the caster is told "You just changed the
 <monster>'s allignment to GOOD!".
-Original address: 0x004176E9.
 */
 SHORT cast_charm(          
                SHORT unum)
@@ -4945,7 +4810,6 @@ caster is only told that the target is already a good character.  Against a
 monster its monster.hostile (alive/evil) is set to 0 and its target
 monster.target to -9999 (nobody), and the caster is told "You just changed the
 <monster>'s allignment to GOOD!".
-Original address: 3:6DB5.
 */
 int cast_charm(          /* turn a monster good                  */
                int unum) /*   the caster                         */
@@ -4988,7 +4852,6 @@ word (monster.invis_time) of each of the forty monsters of the world is
 cleared.  A player caster has the map of his world redrawn and is told the
 spell has been cast; a monster caster has its record fetched again for its
 slot.
-Original address: 0x004177CB.
 */
 SHORT cast_seen(          /* make everybody visible               */
               SHORT unum) /*   the caster                         */
@@ -5002,7 +4865,6 @@ word (monster.invis_time) of each of the forty monsters of the world is
 cleared.  A player caster has the map of his world redrawn and is told the
 spell has been cast; a monster caster has its record fetched again for its
 slot.
-Original address: 3:6EA0.
 */
 int cast_seen(          /* make everybody visible               */
               int unum) /*   the caster                         */
@@ -5060,7 +4922,6 @@ user number of the one fought, is not negative) it does nothing and says so.
 Cast at a monster (the number is minus the monster slot, minus 1) the
 monster's monster.confuse_time takes the value of the spell word
 option_words[11] ("confused") and the caster is told.
-Original address: 0x00417934.
 */
 SHORT cast_crazy(          
                SHORT unum)
@@ -5071,7 +4932,6 @@ user number of the one fought, is not negative) it does nothing and says so.
 Cast at a monster (the number is minus the monster slot, minus 1) the
 monster's monster.confuse_time takes the value of the spell word
 option_words[11] ("confused") and the caster is told.
-Original address: 3:7046.
 */
 int cast_crazy(          /* confuse the monster being fought     */
                int unum) /*   the caster                         */
@@ -5110,7 +4970,6 @@ record) on the square in front of the caster (direction vda.choice), through
 oltkill.  If the one fought is a monster the direction turns two quarters (the
 monster hits back from the other side) and oltatkbak lets it strike back.  The
 player is left in fighting state (player.crime is 2).
-Original address: 0x00417A12.
 */
 SHORT cast_firestorm(          /* fire spell at what is ahead          */
                    SHORT unum) /*   the caster                         */
@@ -5121,7 +4980,6 @@ record) on the square in front of the caster (direction vda.choice), through
 oltkill.  If the one fought is a monster the direction turns two quarters (the
 monster hits back from the other side) and oltatkbak lets it strike back.  The
 player is left in fighting state (player.crime is 2).
-Original address: 3:712B.
 */
 int cast_firestorm(          /* fire spell at what is ahead          */
                    int unum) /*   the caster                         */
@@ -5145,7 +5003,6 @@ int cast_firestorm(          /* fire spell at what is ahead          */
 /*
 The BLIZZARD spell: the same as FIRESTORM, only the spell number
 (vda.spell_num) differs.
-Original address: 0x00417AF0.
 */
 SHORT cast_blizzard(          /* ice spell at what is ahead           */
                   SHORT unum) /*   the caster                         */
@@ -5153,7 +5010,6 @@ SHORT cast_blizzard(          /* ice spell at what is ahead           */
 /*
 The BLIZZARD spell: the same as FIRESTORM, only the spell number
 (vda.spell_num) differs.
-Original address: 3:7236.
 */
 int cast_blizzard(          /* ice spell at what is ahead           */
                   int unum) /*   the caster                         */
@@ -5181,7 +5037,6 @@ armour boost (player.armor_boost) is not yet 10 gets it raised by one and is
 told his armour is more protective.  Then the same is done for the forty
 monsters of the world: those in the area get their monster.armor_boost raised,
 up to 10.
-Original address: 0x00417BCE.
 */
 SHORT cast_save_all(          
                   SHORT unum)
@@ -5193,7 +5048,6 @@ armour boost (player.armor_boost) is not yet 10 gets it raised by one and is
 told his armour is more protective.  Then the same is done for the forty
 monsters of the world: those in the area get their monster.armor_boost raised,
 up to 10.
-Original address: 3:7341.
 */
 int cast_save_all(          /* raise the armour of all in the area  */
                   int unum) /*   the caster                         */
@@ -5245,14 +5099,12 @@ int cast_save_all(          /* raise the armour of all in the area  */
 #ifdef GCWINNT
 /*
 The HURRICANE spell: the same as FIRESTORM with its own spell number.
-Original address: 0x00417D34.
 */
 SHORT cast_hurricane(          /* wind spell at what is ahead          */
                    SHORT unum) /*   the caster                         */
 #else
 /*
 The HURRICANE spell: the same as FIRESTORM with its own spell number.
-Original address: 3:74E8.
 */
 int cast_hurricane(          /* wind spell at what is ahead          */
                    int unum) /*   the caster                         */
@@ -5278,7 +5130,6 @@ The SCARE spell.  It does nothing to a player.  A monster that is alive
 (monster.hostile is 1; "evil") is killed on the spot: monster.dead (dead)
 becomes 1, oltdedall removes it from the screens and its world number
 (monster.map_world) becomes -1.  Any other monster is "not evil".
-Original address: 0x00417E12.
 */
 SHORT cast_scare(          /* make an evil monster vanish          */
                SHORT unum) /*   the caster                         */
@@ -5288,7 +5139,6 @@ The SCARE spell.  It does nothing to a player.  A monster that is alive
 (monster.hostile is 1; "evil") is killed on the spot: monster.dead (dead)
 becomes 1, oltdedall removes it from the screens and its world number
 (monster.map_world) becomes -1.  Any other monster is "not evil".
-Original address: 3:75F3.
 */
 int cast_scare(          /* make an evil monster vanish          */
                int unum) /*   the caster                         */
@@ -5321,7 +5171,6 @@ The TELEPORT spell: the caster is moved to the nearest port of his world
 column differences; ports with no row or no column are skipped, and a port
 less than 9999 away is taken).  The other players are told of the
 move (oltupdoth), the detail list and the map are redrawn.
-Original address: 0x00417F18.
 */
 SHORT cast_teleport(          /* jump to the nearest port             */
                   SHORT unum) /*   the caster                         */
@@ -5332,7 +5181,6 @@ The TELEPORT spell: the caster is moved to the nearest port of his world
 column differences; ports with no row or no column are skipped, and a port
 less than 9999 away is taken).  The other players are told of the
 move (oltupdoth), the detail list and the map are redrawn.
-Original address: 3:770C.
 */
 int cast_teleport(          /* jump to the nearest port             */
                   int unum) /*   the caster                         */
@@ -5387,14 +5235,12 @@ int cast_teleport(          /* jump to the nearest port             */
 #ifdef GCWINNT
 /*
 The KILL spell: the same as FIRESTORM with its own spell number.
-Original address: 0x004180C1.
 */
 SHORT cast_kill(          /* death spell at what is ahead         */
               SHORT unum) /*   the caster                         */
 #else
 /*
 The KILL spell: the same as FIRESTORM with its own spell number.
-Original address: 3:78F4.
 */
 int cast_kill(          /* death spell at what is ahead         */
               int unum) /*   the caster                         */
@@ -5430,7 +5276,6 @@ set from the same word, and every player who has the monster in his detail
 list (the detail number is -(monster.number + 1)) loses it and has the map
 square redrawn.  Finally the caster's flag vda.invis_shown is set (the screen
 needs a redraw) and the INVIS message is shown.
-Original address: 0x0041819F.
 */
 SHORT cast_hide_all(          /* make everybody in the area invisible */
                   SHORT unum) /*   the caster                         */
@@ -5450,7 +5295,6 @@ set from the same word, and every player who has the monster in his detail
 list (the detail number is -(monster.number + 1)) loses it and has the map
 square redrawn.  Finally the caster's flag vda.invis_shown is set (the screen
 needs a redraw) and the INVIS message is shown.
-Original address: 3:79FF.
 */
 int cast_hide_all(          /* make everybody in the area invisible */
                   int unum) /*   the caster                         */
@@ -5536,7 +5380,6 @@ player record) goes down by one unless it is already at -10, where he is told
 it has no effect.  Then the monsters of the world in the area lose one point
 of their monster.armor_boost the same way, down to -10.  The caster is told
 the spell was cast.
-Original address: 0x004184C8.
 */
 SHORT cast_swear_all(          
                    SHORT unum)
@@ -5549,7 +5392,6 @@ player record) goes down by one unless it is already at -10, where he is told
 it has no effect.  Then the monsters of the world in the area lose one point
 of their monster.armor_boost the same way, down to -10.  The caster is told
 the spell was cast.
-Original address: 3:7DAF.
 */
 int cast_swear_all(          /* curse everybody in the area          */
                    int unum) /*   the caster                         */
@@ -5613,7 +5455,6 @@ int cast_swear_all(          /* curse everybody in the area          */
 The WIZARDEYE spell: the caster gets the x-ray word (player.xray_time of the
 player record) set to 999, so that he sees through walls, and his map is
 redrawn.
-Original address: 0x00418644.
 */
 SHORT cast_wizard_eye(          /* see through walls                    */
                     SHORT unum) /*   the caster                         */
@@ -5622,7 +5463,6 @@ SHORT cast_wizard_eye(          /* see through walls                    */
 The WIZARDEYE spell: the caster gets the x-ray word (player.xray_time of the
 player record) set to 999, so that he sees through walls, and his map is
 redrawn.
-Original address: 3:7F54.
 */
 int cast_wizard_eye(          /* see through walls                    */
                     int unum) /*   the caster                         */
@@ -5637,14 +5477,12 @@ int cast_wizard_eye(          /* see through walls                    */
 #ifdef GCWINNT
 /*
 The TORNADO spell: the same as BLIZZARD, with its own spell number.
-Original address: 0x00418683.
 */
 SHORT cast_tornado(          /* wind spell at what is ahead          */
                  SHORT unum) /*   the caster                         */
 #else
 /*
 The TORNADO spell: the same as BLIZZARD, with its own spell number.
-Original address: 3:7F9A.
 */
 int cast_tornado(          /* wind spell at what is ahead          */
                  int unum) /*   the caster                         */
@@ -5669,7 +5507,6 @@ int cast_tornado(          /* wind spell at what is ahead          */
 The CHARMALL spell: every live ("evil", monster.hostile is 1) monster of the
 world in the caster's area is made good: monster.hostile becomes 0 and who it
 fights (monster.target) becomes -9999 (nobody).
-Original address: 0x00418761.
 */
 SHORT cast_charm_all(          /* make evil monsters in area good      */
                    SHORT unum) /*   the caster                         */
@@ -5678,7 +5515,6 @@ SHORT cast_charm_all(          /* make evil monsters in area good      */
 The CHARMALL spell: every live ("evil", monster.hostile is 1) monster of the
 world in the caster's area is made good: monster.hostile becomes 0 and who it
 fights (monster.target) becomes -9999 (nobody).
-Original address: 3:80A5.
 */
 int cast_charm_all(          /* make evil monsters in area good      */
                    int unum) /*   the caster                         */
@@ -5708,7 +5544,6 @@ int cast_charm_all(          /* make evil monsters in area good      */
 The CRAZYALL spell: every monster of the world in the caster's area gets its
 monster.confuse_time set from the main object's word option_words[11] (the
 crazy state).  The caster goes into the fighting state (player.crime is 2).
-Original address: 0x004187E3.
 */
 SHORT cast_crazy_all(          /* drive monsters in the area crazy     */
                    SHORT unum) /*   the caster                         */
@@ -5717,7 +5552,6 @@ SHORT cast_crazy_all(          /* drive monsters in the area crazy     */
 The CRAZYALL spell: every monster of the world in the caster's area gets its
 monster.confuse_time set from the main object's word option_words[11] (the
 crazy state).  The caster goes into the fighting state (player.crime is 2).
-Original address: 3:8169.
 */
 int cast_crazy_all(          /* drive monsters in the area crazy     */
                    int unum) /*   the caster                         */
@@ -5746,7 +5580,6 @@ int cast_crazy_all(          /* drive monsters in the area crazy     */
 The BRIGHTLIGHT spell: the caster's light word (player.light_time of the
 player record) is set to 999, so that he sees everything around him, and his
 map is redrawn.
-Original address: 0x0041886D.
 */
 SHORT cast_bright_light(          /* see everything around forever        */
                       SHORT unum) /*   the caster                         */
@@ -5755,7 +5588,6 @@ SHORT cast_bright_light(          /* see everything around forever        */
 The BRIGHTLIGHT spell: the caster's light word (player.light_time of the
 player record) is set to 999, so that he sees everything around him, and his
 map is redrawn.
-Original address: 3:8227.
 */
 int cast_bright_light(          /* see everything around forever        */
                       int unum) /*   the caster                         */
@@ -5774,7 +5606,6 @@ world in the caster's area is turned into slime (kind 50, with the six ability
 scores 9, 7, 10, 7, 7 and 11).  Every player who has that monster in his
 detail list gets the list line rewritten with the new name ("%c %-14.14s",
 mark 254) and shown again.
-Original address: 0x004188B0.
 */
 SHORT cast_slime(          
                SHORT unum)
@@ -5785,7 +5616,6 @@ world in the caster's area is turned into slime (kind 50, with the six ability
 scores 9, 7, 10, 7, 7 and 11).  Every player who has that monster in his
 detail list gets the list line rewritten with the new name ("%c %-14.14s",
 mark 254) and shown again.
-Original address: 3:8270.
 */
 int cast_slime(          /* turn the evil monsters into slime    */
                int unum) /*   the caster                         */
@@ -5848,7 +5678,6 @@ round at its edges (48 rows, 158 columns), so a place that falls outside the
 window is moved by one map size in each direction in which the window runs
 over an edge and tested again.  Returns 1 when the place is in the window,
 0 when it is not or is on another world.
-Original address: 0x00418A4D.
 */
 SHORT oltinarea2(           
                       SHORT unum,  
@@ -5864,7 +5693,6 @@ round at its edges (48 rows, 158 columns), so a place that falls outside the
 window is moved by one map size in each direction in which the window runs
 over an edge and tested again.  Returns 1 when the place is in the window,
 0 when it is not or is on another world.
-Original address: 3:8477.
 */
 int EXPORT oltinarea2(           /* is a place in a player's window?     */
                       int unum,  /*   the player whose window it is      */
@@ -5940,7 +5768,6 @@ int EXPORT oltinarea2(           /* is a place in a player's window?     */
 /*
 Tells whether a monster kind is an undead one: kinds 8, 11, 20, 21, 39 and 48
 (index into the table of monster names).  Returns 1 or 0.
-Original address: 0x00418B4E.
 */
 SHORT EXPORT oltundead(          /* is this monster kind undead?         */
                      SHORT kind) /*   the monster kind                   */
@@ -5948,7 +5775,6 @@ SHORT EXPORT oltundead(          /* is this monster kind undead?         */
 /*
 Tells whether a monster kind is an undead one: kinds 8, 11, 20, 21, 39 and 48
 (index into the table of monster names).  Returns 1 or 0.
-Original address: 3:8568.
 */
 int EXPORT oltundead(          /* is this monster kind undead?         */
                      int kind) /*   the monster kind                   */
@@ -5965,7 +5791,6 @@ int EXPORT oltundead(          /* is this monster kind undead?         */
 /*
 Tells whether any player on line is on a world.  Returns 1 when one is,
 0 when none is.
-Original address: 0x00418B82.
 */
 SHORT EXPORT oltonworld(           /* is a player on this world?           */
                       SHORT world) /*   the world number                   */
@@ -5973,7 +5798,6 @@ SHORT EXPORT oltonworld(           /* is a player on this world?           */
 /*
 Tells whether any player on line is on a world.  Returns 1 when one is,
 0 when none is.
-Original address: 3:8599.
 */
 int EXPORT oltonworld(           /* is a player on this world?           */
                       int world) /*   the world number                   */
@@ -6002,7 +5826,6 @@ worlds from where it stopped: first it looks for a world that has a player on
 it (oltonworld) and whose counter is zero; failing that for one whose counter
 is zero; if there is none the cursor goes back to -1.  The walk ends when the
 cursor is back where it started.
-Original address: 0x00418BC7.
 */
 void oltworldf(void)
 #else
@@ -6014,7 +5837,6 @@ worlds from where it stopped: first it looks for a world that has a player on
 it (oltonworld) and whose counter is zero; failing that for one whose counter
 is zero; if there is none the cursor goes back to -1.  The walk ends when the
 cursor is back where it started.
-Original address: 3:85EC.
 */
 void EXPORT oltworldf(void) /* pick the next world to work on       */
 #endif
@@ -6118,7 +5940,6 @@ monster's old row and column, monster.map_row and monster.map_col, and the
 monster's number as -(number+1)), and the monster is set to fight the player
 (its monster.target takes vda.opponent of the volatile record, the one
 fought).  The player is told what was conjured.
-Original address: 0x00418C8F.
 */
 #else
 /*
@@ -6129,7 +5950,6 @@ monster's old row and column, monster.map_row and monster.map_col, and the
 monster's number as -(number+1)), and the monster is set to fight the player
 (its monster.target takes vda.opponent of the volatile record, the one
 fought).  The player is told what was conjured.
-Original address: 3:879E.
 */
 #endif
 void EXPORT oltconjure(          /* conjure a monster to the caster      */
@@ -6156,7 +5976,6 @@ Using a torch (item table entry 7): the torch (the thing being used is
 vda.choice of the volatile record) is taken out of the pack, the player's
 torch counter (player.light_time) rises by 900 (about 15 minutes) and the map
 is drawn again for the player's world.
-Original address: 0x00418D6E.
 */
 #else
 /*
@@ -6164,7 +5983,6 @@ Using a torch (item table entry 7): the torch (the thing being used is
 vda.choice of the volatile record) is taken out of the pack, the player's
 torch counter (player.light_time) rises by 900 (about 15 minutes) and the map
 is drawn again for the player's world.
-Original address: 3:88DE.
 */
 #endif
 void use_torch(          /* light a torch                        */
@@ -6184,13 +6002,11 @@ void use_torch(          /* light a torch                        */
 /*
 Takes one thing out of a pack: looks through the twenty slots of the player
 for the first one that holds the thing and deletes it.
-Original address: 0x00418DC4.
 */
 #else
 /*
 Takes one thing out of a pack: looks through the twenty slots of the player
 for the first one that holds the thing and deletes it.
-Original address: 3:893C.
 */
 #endif
 void EXPORT oltdelinv(           /* remove one thing from the pack       */
@@ -6226,7 +6042,6 @@ the armour shop ('|') and the magic shop ('@') buy back, and not the others.
 The weapon and magic shops show the pack (oltinvent); the choice is then
 SELWEP (110), SELWCH (113) or SELITM (114), kept as the last message
 (vda.last_msg).
-Original address: 0x00418DF9.
 */
 #else
 /*
@@ -6238,7 +6053,6 @@ the armour shop ('|') and the magic shop ('@') buy back, and not the others.
 The weapon and magic shops show the pack (oltinvent); the choice is then
 SELWEP (110), SELWCH (113) or SELITM (114), kept as the last message
 (vda.last_msg).
-Original address: 3:897E.
 */
 #endif
 void EXPORT oltselgod(void) /* sell something back to a shop        */
@@ -6284,7 +6098,6 @@ Using a healing potion (item table entry 11): the potion (vda.choice of the
 volatile record) leaves the pack and the player's hit points
 (player.hit_points) rise by half the way to the top (player.max_hit_points).
 The new hit points are shown.
-Original address: 0x00418F5C.
 */
 #else
 /*
@@ -6292,7 +6105,6 @@ Using a healing potion (item table entry 11): the potion (vda.choice of the
 volatile record) leaves the pack and the player's hit points
 (player.hit_points) rise by half the way to the top (player.max_hit_points).
 The new hit points are shown.
-Original address: 3:8AED.
 */
 #endif
 void use_healing_potion(          /* drink a healing potion               */
@@ -6315,14 +6127,12 @@ void use_healing_potion(          /* drink a healing potion               */
 Using a great potion: the potion leaves the pack and the player's hit points
 (player.hit_points) are set to the top (player.max_hit_points).  The new hit
 points are shown.
-Original address: 0x00418FE6.
 */
 #else
 /*
 Using a great potion: the potion leaves the pack and the player's hit points
 (player.hit_points) are set to the top (player.max_hit_points).  The new hit
 points are shown.
-Original address: 3:8BA4.
 */
 #endif
 void use_great_potion(          /* drink a great healing potion         */
@@ -6346,7 +6156,6 @@ The player is in a bank when the map character under him is 0xD0.  He is shown
 how much he has put in (the long at player.bank_gold) and asked what to do
 (WHTTRN, kept as the last message vda.last_msg).  Anywhere else he is told he
 is not in a bank.
-Original address: 0x0041905F.
 */
 #else
 /*
@@ -6354,7 +6163,6 @@ The player is in a bank when the map character under him is 0xD0.  He is shown
 how much he has put in (the long at player.bank_gold) and asked what to do
 (WHTTRN, kept as the last message vda.last_msg).  Anywhere else he is told he
 is not in a bank.
-Original address: 3:8C3E.
 */
 #endif
 void EXPORT oltbankin(void) /* enter the bank                       */
@@ -6373,14 +6181,12 @@ void EXPORT oltbankin(void) /* enter the bank                       */
 /*
 The player has solved the game: he is told, the sysop is told (shocst) and
 he is put back at the start, row 16, column 37 of world 0, and the map drawn.
-Original address: 0x004190DE.
 */
 void oltfinish(void)
 #else
 /*
 The player has solved the game: he is told, the sysop is told (shocst) and
 he is put back at the start, row 16, column 37 of world 0, and the map drawn.
-Original address: 3:8CD8.
 */
 void EXPORT oltfinish(void) /* the game has been solved             */
 #endif
@@ -6406,7 +6212,6 @@ at least as good as the one worn), 0xFE one of eight ingredients, '+' the
 jail key, '\'' some food and '@' a magic item (of those the magic shop
 sells).  Anything but '\'' and 0xFE needs a free pack slot.  The result is
 told to the player (oltprnmsg).
-Original address: 0x00419150.
 */
 void oltstlitm(         
                       SHORT sym)
@@ -6419,7 +6224,6 @@ at least as good as the one worn), 0xFE one of eight ingredients, '+' the
 jail key, '\'' some food and '@' a magic item (of those the magic shop
 sells).  Anything but '\'' and 0xFE needs a free pack slot.  The result is
 told to the player (oltprnmsg).
-Original address: 3:8D51.
 */
 void EXPORT oltstlitm(         /* what was stolen                      */
                       int sym) /*   the map character of the shop      */
@@ -6608,7 +6412,6 @@ monster's slot is cleared.  A failed roll turns the monster on the thief
 search through the players for the one whose row, column and world match) the
 same is done with that player's pack (player.inventory, 20 slots) and the
 victim is told.
-Original address: 0x004194F4.
 */
 void steal_from_square_ahead(void)
 #else
@@ -6638,7 +6441,6 @@ monster's slot is cleared.  A failed roll turns the monster on the thief
 search through the players for the one whose row, column and world match) the
 same is done with that player's pack (player.inventory, 20 slots) and the
 victim is told.
-Original address: 3:90AF.
 */
 void steal_from_square_ahead(void) /* try to steal from the square ahead   */
 #endif
@@ -6955,7 +6757,6 @@ the victim.  The thing is a number: below 1000 a special item (item table,
 91 bytes a row), 2000 to 2999 a weapon (2000 up in the weapon table), above
 4000 ammunition (4000 up in the ammunition table).  The text goes through
 the 100-byte message buffer text_buf.
-Original address: 0x00419B4F.
 */
 #else
 /*
@@ -6964,7 +6765,6 @@ the victim.  The thing is a number: below 1000 a special item (item table,
 91 bytes a row), 2000 to 2999 a weapon (2000 up in the weapon table), above
 4000 ammunition (4000 up in the ammunition table).  The text goes through
 the 100-byte message buffer text_buf.
-Original address: 3:97C3.
 */
 #endif
 void EXPORT oltprnstl(            /* report a theft                       */
@@ -7005,7 +6805,6 @@ Write a line to the log file OLTIMA.LOG, when logging is on (the word
 log_on, set from the options).  The text is also sent to the sysop's
 screen: it goes through prf and outprf (to the user number in log_user),
 then the output buffer is cleared and the text appended to the file.
-Original address: 0x00419C9B.
 */
 void log_line_to_file(            
                       char* text)
@@ -7015,7 +6814,6 @@ Write a line to the log file OLTIMA.LOG, when logging is on (the word
 log_on, set from the options).  The text is also sent to the sysop's
 screen: it goes through prf and outprf (to the user number in log_user),
 then the output buffer is cleared and the text appended to the file.
-Original address: 3:98D6.
 */
 void log_line_to_file(            /* log a line                           */
                       char* text) /*   the line                           */
@@ -7049,7 +6847,6 @@ none the buffer stays empty), then its five lines are printed: a line with a
 name shows the name, the user-id, the level and the experience (HIHSCO), an
 empty one a blank (HIHBLN).  The six tables are written out one after the
 other, as the original did.
-Original address: 0x00419D00.
 */
 #else
 /*
@@ -7061,7 +6858,6 @@ none the buffer stays empty), then its five lines are printed: a line with a
 name shows the name, the user-id, the level and the experience (HIHSCO), an
 empty one a blank (HIHBLN).  The six tables are written out one after the
 other, as the original did.
-Original address: 3:995B.
 */
 #endif
 void EXPORT oltprnhih(           /* print three high-score tables        */
@@ -7244,7 +7040,6 @@ player as the first line.  Otherwise, if his name and user-id are in the
 table, his level (player.level) and experience (player.experience) are
 updated; if not, he replaces the fifth line when his experience beats it.  The
 table is then put in order (oltarnhih) and the record written back.
-Original address: 0x0041A212.
 */
 #else
 /*
@@ -7254,7 +7049,6 @@ player as the first line.  Otherwise, if his name and user-id are in the
 table, his level (player.level) and experience (player.experience) are
 updated; if not, he replaces the fifth line when his experience beats it.  The
 table is then put in order (oltarnhih) and the record written back.
-Original address: 3:9F58.
 */
 #endif
 void EXPORT oltupdhih(void) {
@@ -7318,7 +7112,6 @@ void EXPORT oltupdhih(void) {
 Puts the table in order after a change: one pass from the bottom up swaps each
 line with the one above it when it has more experience (hientry.experience),
 so a new or raised line rises as far as it deserves.
-Original address: 0x0041A3E9.
 */
 void oltarnhih(void)
 {
@@ -7328,7 +7121,6 @@ void oltarnhih(void)
 Puts the table in order after a change: one pass from the bottom up swaps each
 line with the one above it when it has more experience (hientry.experience),
 so a new or raised line rises as far as it deserves.
-Original address: 3:A21F.
 */
 void EXPORT oltarnhih(void) {
   int i;
@@ -7358,7 +7150,6 @@ Tells a player that someone gave him a thing, with the message
 below 1000 an item (the table of special items), from 2000 to 2900 a weapon
 (number minus 2000), anything else is taken as ammunition (number minus
 4000).  The message is put in the general buffer and shown through oltprnmsg.
-Original address: 0x0041A472.
 */
 #else
 /*
@@ -7367,7 +7158,6 @@ Tells a player that someone gave him a thing, with the message
 below 1000 an item (the table of special items), from 2000 to 2900 a weapon
 (number minus 2000), anything else is taken as ammunition (number minus
 4000).  The message is put in the general buffer and shown through oltprnmsg.
-Original address: 3:A2D2.
 */
 #endif
 void EXPORT oltprngiv(           /* tell a player of a gift              */
@@ -7405,7 +7195,6 @@ monster in hand (cur_monster): its monster.level plus 10 divided by 11, times
 its monster.exp_pct, times r, divided by 100.  Called with a negative number,
 the monster's case; for a player (0 or more) the experience variable is never
 set and the function returns whatever the stack held (sic).
-Original address: 0x0041A54E.
 */
 SHORT oltgetexp(          
                      SHORT unum)
@@ -7416,7 +7205,6 @@ monster in hand (cur_monster): its monster.level plus 10 divided by 11, times
 its monster.exp_pct, times r, divided by 100.  Called with a negative number,
 the monster's case; for a player (0 or more) the experience variable is never
 set and the function returns whatever the stack held (sic).
-Original address: 3:A36F.
 */
 int EXPORT oltgetexp(          /* experience of a kill                 */
                      int unum) /*   negative: a monster              */
@@ -7459,7 +7247,6 @@ monster_record_by_world) for one that fights this user (monster.target).  The
 current monster cur_monster is set back to the slot given in either case.  It
 answers 0 when one is found (the slot is then the one the caller wants) and 1
 when none is.
-Original address: 0x0041A5D2.
 */
 SHORT EXPORT oltnotcha(          /* 1 if no monster is fighting him      */
                      SHORT unum, /*   the user number                    */
@@ -7471,7 +7258,6 @@ monster_record_by_world) for one that fights this user (monster.target).  The
 current monster cur_monster is set back to the slot given in either case.  It
 answers 0 when one is found (the slot is then the one the caller wants) and 1
 when none is.
-Original address: 3:A40A.
 */
 int EXPORT oltnotcha(          /* 1 if no monster is fighting him      */
                      int unum, /*   the user number                    */
@@ -7503,14 +7289,12 @@ int EXPORT oltnotcha(          /* 1 if no monster is fighting him      */
 Clears the help area of the user's screen: sets the colours with the ANSI
 code ESC[40m and then clears rows 1 to 23 from column 16 to the line end,
 sending each row at once.
-Original address: 0x0041A638.
 */
 #else
 /*
 Clears the help area of the user's screen: sets the colours with the ANSI
 code ESC[40m and then clears rows 1 to 23 from column 16 to the line end,
 sending each row at once.
-Original address: 3:A49B.
 */
 #endif
 void EXPORT oltclrhlp(void) /* clear the help text area             */

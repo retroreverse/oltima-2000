@@ -28,7 +28,6 @@ read.  Every monster read is made to fight nobody, and gets an entry in the
 monster slot table of the main object, which maps the monster's record
 number to its world and its place in that world's row.  Rows the file does
 not fill are marked dead (world -1).  Called once from the start-up routine.
-Original address: 0x0041C338.
 */
 #else
 /*
@@ -39,7 +38,6 @@ read.  Every monster read is made to fight nobody, and gets an entry in the
 monster slot table of the main object, which maps the monster's record
 number to its world and its place in that world's row.  Rows the file does
 not fill are marked dead (world -1).  Called once from the start-up routine.
-Original address: 4:04F1.
 */
 #endif
 void load_monsters_world_14_20(
@@ -101,11 +99,9 @@ void load_monsters_world_14_20(
 
 #ifdef GCWINNT
 /*
-Original address: 0x0041C526.
 */
 #else
 /*
-Original address: 4:0688.
 */
 #endif
 struct monster*
@@ -127,7 +123,6 @@ Tells whether a live monster of the cache stands on a map square.  Returns 1
 when one of the 40 monsters of the world has the row (monster.map_row), column
 (monster.map_col) and world (monster.map_world) given, and 0 when none has or
 the square is off the map (rows 0 to 47, columns 0 to 157).
-Original address: 0x0041C547.
 */
 SHORT monster_here_world_14_20(         
                              SHORT row, 
@@ -139,7 +134,6 @@ Tells whether a live monster of the cache stands on a map square.  Returns 1
 when one of the 40 monsters of the world has the row (monster.map_row), column
 (monster.map_col) and world (monster.map_world) given, and 0 when none has or
 the square is off the map (rows 0 to 47, columns 0 to 157).
-Original address: 4:06AD.
 */
 int monster_here_world_14_20(         /* is a monster on this square?         */
                              int row, /*   map row                            */
@@ -177,7 +171,6 @@ Finds the monster on a map square and returns its user number: the combat
 routines give a monster a negative number, minus its record number
 (monster.number) minus one.  Returns 0 when no monster of the world stands on
 the square.
-Original address: 0x0041C5E4.
 */
 SHORT monster_unum_world_14_20(         /* the user number of the monster here  */
                              SHORT row, /*   map row                            */
@@ -189,7 +182,6 @@ Finds the monster on a map square and returns its user number: the combat
 routines give a monster a negative number, minus its record number
 (monster.number) minus one.  Returns 0 when no monster of the world stands on
 the square.
-Original address: 4:0716.
 */
 int monster_unum_world_14_20(         /* the user number of the monster here  */
                              int row, /*   map row                            */
