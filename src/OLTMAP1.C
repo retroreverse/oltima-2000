@@ -44,6 +44,7 @@ record the cells are cleared and the flag is 0.  Called once from the start-up
 routine.
 */
 #endif
+/* Load maps, ports and jail cells into the cache for worlds 0-6. */
 void load_maps_world_0_6(void) /* fill the map cache of worlds 0-6 */
 {
 #ifdef GCWINNT
@@ -157,6 +158,7 @@ Reads one square of a map.  Returns the map character at the row (0 to 47)
 and column (0 to 157) of the world, or a blank when the square is off the map.
 */
 #endif
+/* Read a map tile from the cache for worlds 0-6. */
 char map_char_world_0_6(           /* the map character on a square        */
 #ifdef GCWINNT
                         SHORT row,   /*   map row                            */
@@ -180,6 +182,7 @@ Finds the port on a map square.  Returns the number (0 to 19) of the port of
 the world that stands at the row (holeent.row) and column (holeent.col) given
 and is in state 1 or 2 (holeent.state), or -1 when there is none.
 */
+/* Find the port on a map square. */
 SHORT port_at_world_0_6(           
                       SHORT row,   
                       SHORT col,   
@@ -190,6 +193,7 @@ Finds the port on a map square.  Returns the number (0 to 19) of the port of
 the world that stands at the row (holeent.row) and column (holeent.col) given
 and is in state 1 or 2 (holeent.state), or -1 when there is none.
 */
+/* Find the port on a map square. */
 int port_at_world_0_6(           /* which port is on this square?        */
                       int row,   /*   map row                            */
                       int col,   /*   map column                         */
@@ -231,6 +235,7 @@ Stores a character on a square of a map (the square is not range checked).
 Stores a character on a square of a map (the square is not range checked).
 */
 #endif
+/* Update a map tile in the cache for worlds 0-6. */
 void set_map_char_world_0_6(         /* put a character on the map           */
 #ifdef GCWINNT
                             SHORT row, /*   map row                            */
@@ -252,6 +257,7 @@ Finds an occupied jail cell.  Returns the number (0 to 19) of the first cell
 of the world that exists (jailent.door_row not zero) and holds a prisoner
 (jailent.occupied is 1), or -1 when no cell is occupied.
 */
+/* Find an occupied jail cell. */
 SHORT jail_cell_taken_0_6(           /* which jail cell holds a prisoner?    */
                         SHORT world) /*   world, 0 to 6                      */
 #else
@@ -260,6 +266,7 @@ Finds an occupied jail cell.  Returns the number (0 to 19) of the first cell
 of the world that exists (jailent.door_row not zero) and holds a prisoner
 (jailent.occupied is 1), or -1 when no cell is occupied.
 */
+/* Find an occupied jail cell. */
 int jail_cell_taken_0_6(           /* which jail cell holds a prisoner?    */
                         int world) /*   world, 0 to 6                      */
 #endif
@@ -290,6 +297,7 @@ Sets the occupied mark (jailent.occupied) of every jail cell of the world
 whose row (jailent.door_row) and column (jailent.door_col) are the ones given.
 */
 #endif
+/* Set the occupancy flag of a cached jail cell in worlds 0-6. */
 void set_jail_cell_0_6(           /* mark a jail cell occupied or free    */
 #ifdef GCWINNT
                        SHORT row,   /*   cell row                           */
@@ -328,6 +336,7 @@ Copies the twenty ports of a world out of the cache into the working table
 of the ports of the world in play.
 */
 #endif
+/* Copy cached port records into the working table for worlds 0-6. */
 void ports_from_world_0_6(           /* load the working ports from the cache */
 #ifdef GCWINNT
                           SHORT world) /*   world, 0 to 6                      */
@@ -348,6 +357,7 @@ Copies the working table of the ports back into the cache entry of a world.
 Copies the working table of the ports back into the cache entry of a world.
 */
 #endif
+/* Copy working port records back into the cache for worlds 0-6. */
 void ports_to_world_0_6(           /* store the working ports in the cache */
 #ifdef GCWINNT
                         SHORT world) /*   world, 0 to 6                      */

@@ -23,7 +23,7 @@ STATIC SHORT vector_to_angle(float fx, float fy, SHORT x, SHORT y, SHORT flag);
 /*
 The six races.
 */
-static struct race race[6] = {
+static struct race race[6] = { /* character race names and ability bonuses */
     {"Elf", {0, 0, 0, 0, 0, 15}},    {"Dwarf", {0, 0, 0, 15, 0, 0}},
     {"Human", {0, 0, 15, 0, 0, 0}},  {"Halfling", {0, 0, 0, 0, 15, 0}},
     {"Hobbit", {0, 15, 0, 0, 0, 0}}, {"Half-Orc", {15, 0, 0, 0, 0, 0}}};
@@ -171,6 +171,8 @@ through rtkick.  The activation-code file DIAOLTAC.DAT is never opened
 (sic): its pointer is only read later, by the registration check.  The
 record sizes are those of the files' records.
 */
+/* The start-up routine of the module, run once when the system loads it
+ * (exported as init__diaolt). */
 void EXPORT init__diaolt(void) /* start-up routine of the module       */
 #else
 /*
@@ -186,6 +188,8 @@ the result with shocst: registered, the days left of the trial, or expired.
 No activation file is opened, but its pointer is closed at shut-down (sic).
 The record sizes are those of the files' records.
 */
+/* The start-up routine of the module, run once when the system loads it
+ * (exported as init__oltini). */
 void EXPORT init__oltini(void) /* start-up routine of the module       */
 #endif
 {
@@ -266,6 +270,7 @@ the branch for product 13 is in the DLL but nothing here asks for it.  A
 wrong code gives the days left of the trial.  A product number other than
 these two leaves the text unset (sic).
 */
+/* DialSoft's registration check, shared by its products. */
 STATIC int check_code(        /* REGISTERED, or trial days left       */
                       char* code, /*   the code the sysop entered     */
                       char* regno, /*   the BBS registration number   */
@@ -357,19 +362,20 @@ The trial period.  The first start leaves a record for the product in the
 BBS's general-purpose file (BBSGEN.DAT) with today's date; later starts count
 the days since then.
 */
+/* The trial period. */
 STATIC int trial_days_left(            /* 15 on the first day, 0 when over */
                            int product) /*   DialSoft product number        */
 #endif
 {
 #ifdef GCWINNT
-  struct trial trial;
-  CHAR key[10];
-  SHORT days;
+  struct trial trial; /* the product's record in it */
+  CHAR key[10]; /* the product number as text */
+  SHORT days; /* trial days remaining */
 #else
   char key[10];         /* the product number as text           */
   BTVFILE* general_btv; /* the BBS's general-purpose file       */
   struct trial trial;   /* the product's record in it           */
-  int days;
+  int days; /* trial days remaining */
 #endif
 
 #ifdef GCWINNT
@@ -471,6 +477,7 @@ Any state that is not listed is answered with BEEP.  The routine ends by
 sending the output and clearing the output buffer and returns 1, which
 keeps the player in the module.
 */
+/* The module's input routine (the module block's "sttrou"). */
 SHORT olt_input(void) /* input state machine of the module    */
 #else
 /*
@@ -510,6 +517,7 @@ In the inner switch of GAME a branch that breaks out goes on to clear the
 status line and show the game prompt; a branch that leaves its own question
 on the screen sends the output and returns itself.
 */
+/* The module's input routine (the module block's "sttrou"). */
 int olt_input(void) /* input state machine of the module    */
 #endif
 {
@@ -1353,6 +1361,7 @@ in its own "prfmsg(BEEP); break;" or "prfmsg(GAME);" and the compiler merges
 the identical tails; the ending of YOUSUR and of the four commands that
 return 0 is likewise written out each time.
 */
+/* The key routine of the game. */
 SHORT EXPORT oltstatus(void) /* handle one key typed in the game     */
 #else
 /*
@@ -1387,6 +1396,7 @@ in its own "prfmsg(BEEP); break;" or "prfmsg(GAME);" and the compiler merges
 the identical tails; the ending of YOUSUR and of the four commands that
 return 0 is likewise written out each time.
 */
+/* The key routine of the game. */
 int EXPORT oltstatus(void) /* handle one key typed in the game     */
 #endif
 {
@@ -2242,6 +2252,7 @@ channel's input (btucli) and then also goes to the cycle routine; every
 other status gets the system's default handling.
 */
 #endif
+/* The status-input routine of the module block (stsrou). */
 void olt_status_input(void) /* status-input routine of the module   */
 {
   if (status == CYCLE) {
@@ -2269,6 +2280,7 @@ screen if it was this user, and, when the caller was in the game, saves his
 character and removes his marker from the other players' screens.
 */
 #endif
+/* The hang-up (lost carrier) routine of the module block. */
 void olt_hangup(void) /* a caller has dropped carrier         */
 {
   setmbk(msg_file);
@@ -2300,6 +2312,7 @@ removes every record of the player file that belongs to it: each record
 found by the user-id key is read and deleted until none is left.
 */
 #endif
+/* The delete-account routine of the module block. */
 void olt_delete_account(char* userid) /* delete a user's characters           */
 {
   setbtv(player_btv);
@@ -2325,6 +2338,7 @@ the message file and the Btrieve files.  The activation file is closed here
 although it was never opened (sic): its pointer is still empty.
 */
 #endif
+/* The shut-down routine of the module block (the finish routine). */
 void olt_shutdown(void) /* close the files at shut-down         */
 {
   clsmsg(msg_file);
@@ -2362,6 +2376,8 @@ Loads the maps of the three groups of worlds (0 to 6, 7 to 13 and 14 to
 20) into the map caches.
 */
 #endif
+/* Loads the maps of the three groups of worlds (0 to 6, 7 to 13 and 14 to
+ * 20) into the map caches. */
 void EXPORT oltloamap(void) /* load all the maps                    */
 {
   load_maps_world_0_6();
@@ -2378,6 +2394,7 @@ Asks the system for the volatile record kept for each user (struct vda).
 Asks the system for the volatile record kept for each user (struct vda).
 */
 #endif
+/* Ask the system for the volatile record kept for each user (struct vda). */
 void EXPORT oltmemory(void) /* claim the per-user record            */
 {
   dclvda(sizeof(struct vda));
@@ -2404,6 +2421,7 @@ the four special characters, the activation code (ACTCOD, copied into its
 57600).
 */
 #endif
+/* Read the configuration options into the module's variables. */
 void EXPORT oltinivar(void) /* read the options                     */
 {
 #ifdef GCWINNT
@@ -2464,6 +2482,7 @@ details around him are set up, the two introduction screens are sent and the
 game is entered in state PUSBEG.  Nothing happens when he has no character.
 */
 #endif
+/* Start a new game for a player who has a character. */
 void EXPORT oltbegin(void) /* start the game for this player       */
 {
   if (oltqeqpla(usaptr)) {
@@ -2512,6 +2531,7 @@ screen is up (vda.screen_up equal to 1) a cycle status is injected so that the
 routine runs again; a status result of 0 sends the pending output.
 */
 #endif
+/* The cycle routine: collects the user's typed text. */
 void EXPORT oltcycle(void) /* collect typed text for the game      */
 {
 #ifdef GCWINNT
@@ -2615,6 +2635,7 @@ The user has asked to leave the game: the state becomes EXIT.
 The user has asked to leave the game: the state becomes EXIT.
 */
 #endif
+/* The user has asked to leave the game: the state becomes EXIT. */
 void EXPORT oltextusr(void) /* leave the game                       */
 {
   prfmsg(usrptr->substt = EXIT);
@@ -2631,6 +2652,8 @@ first character, kept in key_char, and margc is 1; an escape sequence "[A" to
 d) and the position key_pos is 2 (the typed text is read from the third
 character on), else 1.  With no input margc is 0.
 */
+/* Looks at the text the user has typed and decides whether it is a key for
+ * the game. */
 SHORT oltchkkey(void)
 #else
 /*
@@ -2643,11 +2666,13 @@ first character, kept in key_char, and margc is 1; an escape sequence "[A" to
 d) and the position key_pos is 2 (the typed text is read from the third
 character on), else 1.  With no input margc is 0.
 */
+/* Looks at the text the user has typed and decides whether it is a key for
+ * the game. */
 int EXPORT oltchkkey(void) /* was a game key typed?                */
 #endif
 {
 #ifdef GCWINNT
-  SHORT found; 
+  SHORT found;  /* 1 when a key was found */
 #else
   int found; /* 1 when a key was found               */
 #endif
@@ -2805,6 +2830,7 @@ OLTMIN, each with the six lowest values, and OLTMAX with the six highest
 values (the second group, pclass.stat_max).
 */
 #endif
+/* Initialize character abilities to their minimum values. */
 void EXPORT oltminmax(void) /* set the abilities to their minimum   */
 {
   VDA->plr.strength = pclass[VDA->plr.class_num].stat_min[0];
@@ -2852,6 +2878,7 @@ player.constitution and 5 is player.charisma.  The state becomes ENTVAL and
 the message gets the menu word plus 17 and the ability's value.
 */
 #endif
+/* Show the ability the character-creation screen is working on. */
 void EXPORT oltprnval(void) /* show one ability for editing         */
 {
 #ifdef GCWINNT
@@ -2927,6 +2954,8 @@ the beep message is sent and nothing changes.  Otherwise the number of points
 still to spend (vda.points_left) goes down by one and the new count is shown.
 */
 #endif
+/* Raises the ability that the character-creation screen is working on by
+ * one point. */
 void EXPORT oltaddval(void) /* add one point to an ability          */
 {
   switch (VDA->choice) {
@@ -3003,6 +3032,8 @@ nothing changes.  Otherwise the number of points to spend (vda.points_left)
 goes up by one and the new count is shown.
 */
 #endif
+/* Lowers the ability that the character-creation screen is working on by
+ * one point: the twin of oltaddval. */
 void EXPORT oltsubval(void) /* take one point from an ability       */
 {
   switch (VDA->choice) {
@@ -3095,6 +3126,7 @@ player.intelligence, player.dexterity, player.constitution, player.charisma).
 The character is saved, its summary printed and the game menu entered.
 */
 #endif
+/* Finishes the creation of a character. */
 void EXPORT oltfinishc(void) /* finish creating a character          */
 {
 #ifdef GCWINNT
@@ -3176,6 +3208,7 @@ The welcome screen: the user's channel is put in single-key input
 menu.
 */
 #endif
+/* Display the welcome screen for the current player. */
 void EXPORT oltwelcom(void) /* welcome the player                   */
 {
   key_input_on();
@@ -3199,6 +3232,7 @@ cleared, and the character summary is printed and the character screen
 entered.
 */
 #endif
+/* Start a brand-new character. */
 void EXPORT oltmakcha(void) /* make a new character                 */
 {
   prfmsg(CREATE);
@@ -3219,6 +3253,7 @@ Shows the high-score screen: the user's state becomes 32, the two
 high-score messages are printed and the menu word (vda.choice) is set to 1.
 */
 #endif
+/* Show the high-score screen. */
 void EXPORT olthighsc(void) /* start the high-score display         */
 {
   prfmsg(usrptr->substt = 32);
@@ -3235,6 +3270,7 @@ empty slots up to six get message 64 (REMCHA) filled with dashes.
 The account's first character is read by key (oltqeqpla), the following ones
 with qnpbtv while they still belong to the user.
 */
+/* Lists the characters of the user's account. */
 void oltprncha(void)
 #else
 /*
@@ -3245,6 +3281,7 @@ empty slots up to six get message 64 (REMCHA) filled with dashes.
 The account's first character is read by key (oltqeqpla), the following ones
 with qnpbtv while they still belong to the user.
 */
+/* Lists the characters of the user's account. */
 void EXPORT oltprncha(void) /* list the account's characters        */
 #endif
 {
@@ -3362,6 +3399,7 @@ plus 16), echo is switched off and the input-injection code 240 is queued
 (btuinj).
 */
 #endif
+/* Return the player to the main menu. */
 void EXPORT oltgomenu(void) /* go to the main menu                  */
 {
   prfmsg(MAIN);
@@ -3378,6 +3416,7 @@ Counts the characters of an account: the player file is searched for the
 account's first record (key 0) and the following records are counted while
 they belong to the same account.  Returns the count, 0 if there is none.
 */
+/* Counts the characters of an account. */
 SHORT oltmancha(
                      struct usracc* usa)
 #else
@@ -3386,6 +3425,7 @@ Counts the characters of an account: the player file is searched for the
 account's first record (key 0) and the following records are counted while
 they belong to the same account.  Returns the count, 0 if there is none.
 */
+/* Counts the characters of an account. */
 int EXPORT oltmancha(/* number of characters of an account   */
                      struct usracc* usa) /*   the account */
 #endif
@@ -3451,6 +3491,8 @@ character exists it is updated, otherwise inserted.  Then the high-score
 table is brought up to date (oltupdhih).
 */
 #endif
+/* Saves the character of the user (the volatile record starts with the
+ * player record). */
 void EXPORT oltsavcha(void) /* save the character                   */
 {
   setbtv(player_btv);
@@ -3484,6 +3526,7 @@ menu word plus 17), the screen-state word (vda.screen_up) is set to 1 and the
 input-injection code 240 is queued.
 */
 #endif
+/* Enters the character screen of a new player. */
 void EXPORT oltgochar(void) /* go to the character menu             */
 {
   oltclrlin(usrnum, 10, 23);
@@ -3516,6 +3559,7 @@ line input is switched on (text_input_on), the screen-state word
 (btumil).
 */
 #endif
+/* The player has chosen to create a character. */
 void EXPORT oltcrecha(void) /* start creating a character           */
 {
   /* the account is full: five characters already */
@@ -3548,6 +3592,8 @@ The player has chosen to delete a character: the user's state becomes the
 delete prompt and its message is printed.
 */
 #endif
+/* The player has chosen to delete a character: the user's state becomes the
+ * delete prompt and its message is printed. */
 void EXPORT oltdelcha(void) /* ask which character to delete        */
 {
   prfmsg(usrptr->substt = DELETE);
@@ -3560,6 +3606,7 @@ sent as message 74 (CLRLIN) with the line number, except line 18 of a user
 who is in the game state, which is sent as message 75 (CLRLIN2).  The text
 is then sent to the user and the output buffer cleared.
 */
+/* Clears the lines from first to last of the character's screen. */
 void oltclrlin(           
                       SHORT unum,  
                       SHORT first, 
@@ -3571,6 +3618,7 @@ sent as message 74 (CLRLIN) with the line number, except line 18 of a user
 who is in the game state, which is sent as message 75 (CLRLIN2).  The text
 is then sent to the user and the output buffer cleared.
 */
+/* Clears the lines from first to last of the character's screen. */
 void EXPORT oltclrlin(           /* clear a range of screen lines        */
                       int unum,  /*   the user number                    */
                       int first, /*   the first line                     */
@@ -3578,7 +3626,7 @@ void EXPORT oltclrlin(           /* clear a range of screen lines        */
 #endif
 {
 #ifdef GCWINNT
-  SHORT line;
+  SHORT line; /* one line of text being read or formatted */
   for (line = first; line < last + 1; line++) {
     if (line == 18 && (*usroff(unum)).substt == GAME) {
 #else
@@ -3608,6 +3656,7 @@ then qnpbtv for the next); the record that is the which-th one (counting
 from 1) is deleted.  The search ends at the first record that no longer
 belongs to the account.
 */
+/* Deletes the character the user chose from the player file. */
 void oltremcha(           
                       SHORT which)
 #else
@@ -3618,6 +3667,7 @@ then qnpbtv for the next); the record that is the which-th one (counting
 from 1) is deleted.  The search ends at the first record that no longer
 belongs to the account.
 */
+/* Deletes the character the user chose from the player file. */
 void EXPORT oltremcha(           /* delete one of the user's characters  */
                       int which) /*   the number of the character, 1 up  */
 #endif
@@ -3720,6 +3770,7 @@ player.map_world) are saved in the volatile record (vda.saved_row,
 vda.saved_col, vda.saved_world).
 */
 #endif
+/* Show the character's information screen. */
 void EXPORT oltprninf(          /* show the character's information     */
 #ifdef GCWINNT
                       SHORT unum) /*   the user number                    */
@@ -3769,6 +3820,7 @@ for each following one) straight into the volatile record (vdaptr), until
 the which-th one (counting from 1) has been read.
 */
 #endif
+/* Loads the character of the user into the volatile record. */
 void EXPORT oltloacha(           /* load one of the user's characters    */
 #ifdef GCWINNT
                       SHORT which) /*   the number of the character, 1 up  */
@@ -3831,6 +3883,8 @@ player.map_world); page 6 prints it with the long at player.bank_gold.  The
 text is then sent to the user.
 */
 #endif
+/* Show one page of the game information (the help screens of the
+ * information menu). */
 void EXPORT oltinfgam(          /* show a page of the game information  */
 #ifdef GCWINNT
                       SHORT page) /*   the page number, 1 to 6            */
@@ -3890,16 +3944,17 @@ user number stands for the monster).  Then "Printing Map" is written to the
 log and the map is printed (oltprnmap).
 */
 #endif
+/* Prints the map to the user. */
 void EXPORT oltdismap(void) /* print the map to the user            */
 {
 #ifdef GCWINNT
   SHORT i;
-  SHORT world;
-  SHORT dir;
+  SHORT world; /* world number for the current operation */
+  SHORT dir; /* direction of movement or view */
 #else
   int i;
-  int world;
-  int dir;
+  int world; /* world number for the current operation */
+  int dir; /* direction of movement or view */
 #endif
 
 #ifdef GCWINNT
@@ -3941,6 +3996,7 @@ window is then sent line by line (message PRNMAP) with the ANSI colour chosen
 by the character shown, followed by the end of the line colour and the output
 to the user.
 */
+/* Draws the map the player sees. */
 void oltprnmap(           
                       SHORT world)
 #else
@@ -3958,6 +4014,7 @@ window is then sent line by line (message PRNMAP) with the ANSI colour chosen
 by the character shown, followed by the end of the line colour and the output
 to the user.
 */
+/* Draws the map the player sees. */
 void EXPORT oltprnmap(           /* show the map around the player       */
                       int world) /*   the world to show                  */
 #endif
@@ -3965,12 +4022,12 @@ void EXPORT oltprnmap(           /* show the map around the player       */
 #ifdef GCWINNT
   SHORT i;            
   SHORT j;            
-  SHORT row0;         
-  SHORT col0;         
-  SHORT r;            
+  SHORT row0;          /* the player's row */
+  SHORT col0;          /* the player's column */
+  SHORT r;             /* window row of a cell */
   SHORT c;            
-  unsigned char ch; 
-  SHORT color;        
+  unsigned char ch;  /* the character at a cell */
+  SHORT color;         /* the colour last sent */
 #else
   int i;            /* row, monster number          */
   int j;            /* column                       */
@@ -4219,6 +4276,7 @@ takes the hiking boots, the castle toll of 200000 gold is charged, a jail
 key or a boat gate key is used up, the frigate is boarded or left, and each
 step counts down the burning and poison and eats the food.
 */
+/* Can a player or a monster step one square in a direction? */
 SHORT oltchkdir(          
                      SHORT unum, 
                      SHORT dir)
@@ -4238,26 +4296,27 @@ takes the hiking boots, the castle toll of 200000 gold is charged, a jail
 key or a boat gate key is used up, the frigate is boarded or left, and each
 step counts down the burning and poison and eats the food.
 */
+/* Can a player or a monster step one square in a direction? */
 int EXPORT oltchkdir(          /* may the mover step in a direction?   */
                      int unum, /*   user number, or -(slot+1)          */
                      int dir)  /*   direction, 0 to 7                  */
 #endif
 {
 #ifdef GCWINNT
-  SHORT row;         
-  SHORT oldcol;      
-  SHORT world;       
-  SHORT col;         
-  SHORT rowlo;       
-  SHORT rowhi;       
-  SHORT collo;       
-  SHORT colhi;       
-  char ch;         
-  SHORT ismon;       
-  double dist_new; 
-  double dist_old; 
-  double dx;       
-  double dy;       
+  SHORT row;          /* row of the new square */
+  SHORT oldcol;       /* column the mover stands in */
+  SHORT world;        /* the world number */
+  SHORT col;          /* column of the new square */
+  SHORT rowlo;        /* the first row of the map */
+  SHORT rowhi;        /* the last row of the map */
+  SHORT collo;        /* the first column of the map */
+  SHORT colhi;        /* the last column of the map */
+  char ch;          /* the map character on the new square */
+  SHORT ismon;        /* 1 when the mover is a monster */
+  double dist_new;  /* distance of the new square from home */
+  double dist_old;  /* distance of the old square from home */
+  double dx;        /* row distance, wrapped */
+  double dy;        /* column distance, wrapped */
 #else
   int oldrow;      /* row the mover stands in              */
   int oldcol;      /* column the mover stands in           */
@@ -4732,6 +4791,7 @@ code of reason 11, which copies the "walls" text over it (sic: the
 "end of the world" text is never shown).
 */
 #endif
+/* Report the player why a step on the map was refused. */
 void EXPORT oltnomove(            /* tell the player why a move failed    */
 #ifdef GCWINNT
                       SHORT reason) /*   reason number, 10 to 26            */
@@ -4822,6 +4882,7 @@ numbers are set to 1000 (free), the five 100-byte message lines are
 cleared and four counters of the record are reset to zero.
 */
 #endif
+/* Clears the detail list of the current player. */
 void EXPORT oltsetdet(void) /* empty the detail list of the player  */
 {
 #ifdef GCWINNT
@@ -4861,6 +4922,7 @@ player.map_world) and whose flag player.invis_time is zero is added to the
 current player's list with his name and user number.
 */
 #endif
+/* Fill the current player's detail list for the first time. */
 void EXPORT oltfirstt(void) /* add the current player to the lists  */
 {
   for (othusn = 0; othusn < nterms; othusn++) {
@@ -4888,6 +4950,7 @@ when the viewer is a monster, or when the viewer's own screen buffer
 (vda.screen, 21 columns wide, the viewer at row 4 and column 9) holds an
 asterisk at that place.  Returns 1 when seen, 0 when not.
 */
+/* Report whether a place on the map can be seen by a player or monster. */
 SHORT oltinarea(           
                      SHORT unum,  
                      SHORT row,   
@@ -4908,6 +4971,7 @@ when the viewer is a monster, or when the viewer's own screen buffer
 (vda.screen, 21 columns wide, the viewer at row 4 and column 9) holds an
 asterisk at that place.  Returns 1 when seen, 0 when not.
 */
+/* Report whether a place on the map can be seen by a player or monster. */
 int EXPORT oltinarea(           /* is a place inside a viewer's window  */
                      int unum,  /*   the viewer; negative: a monster    */
                      int row,   /*   map row of the place               */
@@ -4916,16 +4980,16 @@ int EXPORT oltinarea(           /* is a place inside a viewer's window  */
 #endif
 {
 #ifdef GCWINNT
-  SHORT vrow;    
-  SHORT vcol;    
-  SHORT top;     
-  SHORT bottom;  
-  SHORT left;    
-  SHORT right;   
+  SHORT vrow;     /* the viewer's map row */
+  SHORT vcol;     /* the viewer's map column */
+  SHORT top;      /* first row of the window */
+  SHORT bottom;   /* last row of the window */
+  SHORT left;     /* first column of the window */
+  SHORT right;    /* last column of the window */
   SHORT saved;   
-  SHORT wrapped; 
-  SHORT dr;      
-  SHORT dc;
+  SHORT wrapped;  /* 1 when the window crosses an edge */
+  SHORT dr;       /* row distance */
+  SHORT dc; /* column distance */
   (void) unum;
   (void) unum;
       
@@ -5103,6 +5167,7 @@ number is set to detail, the line is shown with oltprndet() and the search
 ends.
 */
 #endif
+/* Puts a name into the first free line of a player's detail list. */
 void EXPORT oltadddet(            /* add a name to a player's detail list */
 #ifdef GCWINNT
                       SHORT unum,   /*   the player whose list it is        */
@@ -5161,6 +5226,8 @@ characters in turn for each group of three.  The text is the line itself (18
 bytes, detail_text[n]).  The output is then sent and the buffer cleared.
 */
 #endif
+/* Show one line of a player's detail list on his screen with message DETAIL
+ * (number 183). */
 void EXPORT oltprndet(            /* show one detail line to a player     */
 #ifdef GCWINNT
                       SHORT unum,   /*   the player                         */
@@ -5327,6 +5394,8 @@ position of a place is its distance from the other player plus 11 rows
 and plus 38 columns.
 */
 #endif
+/* The current player has moved from (orow, ocol) to (nrow, ncol) in the
+ * given world. */
 void EXPORT oltupdoth(           /* show a player's move to the others   */
 #ifdef GCWINNT
                       SHORT orow,  /*   old map row                        */
@@ -5452,6 +5521,7 @@ made free again (number 1000, the line cleared and filled with fourteen
 dashes) and redrawn with oltprndet().  Does nothing if it is not there.
 */
 #endif
+/* Takes a number out of a player's detail list. */
 void EXPORT oltdeldet(            /* remove a number from the detail list */
 #ifdef GCWINNT
                       SHORT unum,   /*   the player whose list it is        */
@@ -5495,6 +5565,7 @@ timewarp_symbol, and the result goes to oltprnchh() with the screen
 position given.
 */
 #endif
+/* Draws the map character at a place on one player's screen. */
 void EXPORT oltprnmpp(           /* draw the map character at a place    */
 #ifdef GCWINNT
                       SHORT unum,  /*   the player to draw it for          */
@@ -5551,6 +5622,7 @@ doors, water and so on, a special one, or any other) and printed with the
 screen column, the screen row and the character.
 */
 #endif
+/* One character of the map is drawn on the screen of one player. */
 void EXPORT oltprnchh(           /* draw one map character for a player  */
 #ifdef GCWINNT
                       SHORT unum,  /*   user number to draw it for         */
@@ -5616,6 +5688,7 @@ Is the given user in the game itself?  True (1) when the user is in this
 module (the module number saved at registration) and in state 123 (GAME),
 otherwise 0.
 */
+/* Is the given user in the game itself? */
 SHORT oltingame(          
                      SHORT unum)
 #else
@@ -5624,6 +5697,7 @@ Is the given user in the game itself?  True (1) when the user is in this
 module (the module number saved at registration) and in state 123 (GAME),
 otherwise 0.
 */
+/* Is the given user in the game itself? */
 int EXPORT oltingame(          /* is the user playing the game?        */
                      int unum) /*   user number                        */
 #endif
@@ -5647,6 +5721,7 @@ stands on that row (player.map_row), column (player.map_col) and world
 (player.map_world) makes the answer 1.  If no player does, the monsters are
 asked (oltchekonm).
 */
+/* Is any other player or any monster standing on the given map place? */
 SHORT EXPORT oltchekon(           /* is someone on this place?            */
                      SHORT unum,  /*   the asker's user number (skipped)  */
                      SHORT row,   /*   map row                            */
@@ -5663,6 +5738,7 @@ stands on that row (player.map_row), column (player.map_col) and world
 (player.map_world) makes the answer 1.  If no player does, the monsters are
 asked (oltchekonm).
 */
+/* Is any other player or any monster standing on the given map place? */
 int EXPORT oltchekon(           /* is someone on this place?            */
                      int unum,  /*   the asker's user number (skipped)  */
                      int row,   /*   map row                            */
@@ -5718,6 +5794,7 @@ the message buffer (the five lines kept at vda.msg_line) is shown again.  Then
 the flag is stepped down by one and made positive.
 */
 #endif
+/* The help menu is shown for the current user. */
 void EXPORT olthlpmen(void) /* show the help menu or the buffer     */
 {
   if (VDA->panel_up == 0) {
@@ -5744,6 +5821,7 @@ the volatile record) are printed in screen rows 19 to 23.  The cursor is saved
 before and restored after them.
 */
 #endif
+/* Redraw the five lines of buffered game messages. */
 void EXPORT oltprnbuf(          /* show the five message lines          */
 #ifdef GCWINNT
                       SHORT unum) /*   user number                        */
@@ -5773,6 +5851,7 @@ vda.msg_line are moved up by one (the first is lost), the last line
 (vda.msg_line[4]) is cleared and filled with the text.  When the user's flag
 vda.panel_up is 0 the lines are shown at once.
 */
+/* A line of text is added to the five message lines of a user. */
 void oltprnmsg(            
                       SHORT unum,   
                       char* text)
@@ -5783,6 +5862,7 @@ vda.msg_line are moved up by one (the first is lost), the last line
 (vda.msg_line[4]) is cleared and filled with the text.  When the user's flag
 vda.panel_up is 0 the lines are shown at once.
 */
+/* A line of text is added to the five message lines of a user. */
 void EXPORT oltprnmsg(            /* add a line to the message lines      */
                       int unum,   /*   user number                        */
                       char* text) /*   the line (up to 99 characters)     */
@@ -5827,6 +5907,7 @@ minutes (btumil) and the talk message is shown.  The message number is also
 kept at vda.last_msg.
 */
 #endif
+/* The player has asked to talk (send a message). */
 void EXPORT olttalkin(void) /* start talking (command)              */
 {
 #ifdef GCWINNT
@@ -5862,6 +5943,8 @@ sender is told that nobody is around, or that the message was sent, and goes
 on in state GAME.
 */
 #endif
+/* A message typed by the user is sent to everybody who stands in the same
+ * area. */
 void EXPORT oltsentlk(          /* send a message to the area           */
 #ifdef GCWINNT
                       SHORT unum) /*   the sender's user number           */
@@ -5924,6 +6007,7 @@ player.wisdom, player.dexterity, player.charisma).  At the end the game screen
 is shown again.  The flag vda.panel_up is set to 1.
 */
 #endif
+/* The player changes character (the "switch" command). */
 void EXPORT oltswitch(void) /* choose another character (command)   */
 {
 #ifdef GCWINNT
@@ -5984,6 +6068,8 @@ Most branches end by showing the game prompt (GAME) and clearing the
 message number.  The jumps the compiler made to share the endings are the
 original's, so the endings are written out each time.
 */
+/* The answer routine of the game screen: oltstatus calls it for each key
+ * the player types while a question is on the screen. */
 void oltsubstt(void)
 #else
 /*
@@ -6015,12 +6101,14 @@ Most branches end by showing the game prompt (GAME) and clearing the
 message number.  The jumps the compiler made to share the endings are the
 original's, so the endings are written out each time.
 */
+/* The answer routine of the game screen: oltstatus calls it for each key
+ * the player types while a question is on the screen. */
 void EXPORT oltsubstt(void) /* handle one answer on the game screen */
 #endif
 {
 #ifdef GCWINNT
-  SHORT dist;
-  long price;
+  SHORT dist; /* the map distance to another user */
+  long price; /* what a sale or purchase is worth */
   SHORT i;
 #else
   int i;      /* an inventory slot, a number, a       */
@@ -7395,6 +7483,7 @@ the routine asks the detail routine of 2:6BF7 to print the twelve lines of
 that half (lines 0 to 11 and 12 to 23).
 */
 #endif
+/* Show the letter shortcuts on the look screen. */
 void EXPORT oltswidet(void) /* show the look-screen letters         */
 {
 #ifdef GCWINNT
@@ -7465,6 +7554,7 @@ armour, shield and the list it carries.  A thing is an item (number below
 with its count).  The list is cut into lines of about 60 characters.  The
 caller's vda.panel_up is set to 1 for the length of the routine and put back.
 */
+/* Enter the look screen for the current player. */
 void oltlookin(          
                       SHORT line)
 #else
@@ -7482,17 +7572,18 @@ armour, shield and the list it carries.  A thing is an item (number below
 with its count).  The list is cut into lines of about 60 characters.  The
 caller's vda.panel_up is set to 1 for the length of the routine and put back.
 */
+/* Enter the look screen for the current player. */
 void EXPORT oltlookin(          /* look at a character or monster       */
                       int line) /*   the detail line chosen             */
 #endif
 {
 #ifdef GCWINNT
-  SHORT cnt;       
+  SHORT cnt;        /* how many things are carried */
   SHORT n;         
   SHORT i;         
-  SHORT who;       
-  SHORT flag;      
-  char name[30]; 
+  SHORT who;        /* the user, or a monster (negative) */
+  SHORT flag;       /* 1 when the buffer holds a line */
+  char name[30];  /* the name of one thing */
 #else
   int i;         /* the carried slot being shown         */
   int cnt;       /* how many things are carried          */
@@ -7798,6 +7889,7 @@ the viewer's row 9 gets another 180.  With flag zero the squares straight
 ahead (x = 4) or level (y = 9) are put at the exact angles 90, 270, 0 and
 180.
 */
+/* The angle (degrees, 0 to 359) of a map square seen from the viewer. */
 STATIC SHORT vector_to_angle(     /* angle of a unit vector               */
                              float fx,    /*   its column part                    */
                              float fy,    /*   its row part                       */
@@ -7815,6 +7907,7 @@ ahead (x = 4) or level (y = 9) are put at the exact angles 90, 270, 0 and
 180.  The floating-point arguments are declared old-style so that the
 callers pass them as doubles.
 */
+/* The angle (degrees, 0 to 359) of a map square seen from the viewer. */
 STATIC int vector_to_angle(fx, fy, x, y, flag) /* angle of a unit vector */
 float fx; /*   the unit vector's column part      */
 float fy; /*   the unit vector's row part         */
@@ -7879,6 +7972,7 @@ angle, and the result never exceeds the bearing.  The sibling at 2:99AF
 turns every corner the other way and keeps the angle at or above the
 bearing.
 */
+/* Find the upper angular boundary of a map square. */
 SHORT EXPORT oltupbond(             /* angle of the upper bond of a square  */
                      SHORT mode,    /*   0 to 7, how the bearing is read    */
                      SHORT x,       /*   column of the square               */
@@ -7899,6 +7993,7 @@ angle, and the result never exceeds the bearing.  The sibling at 2:A085
 turns every corner the other way and keeps the angle at or above the
 bearing.
 */
+/* Find the upper angular boundary of a map square. */
 int EXPORT oltupbond(             /* angle of the upper bond of a square  */
                      int mode,    /*   0 to 7, how the bearing is read    */
                      int x,       /*   column of the square               */
@@ -8028,6 +8123,7 @@ sibling leaves the bearing 314 in no sector, sic).  A
 bearing of 180 puts 180 degrees back on the angle, and the result is never
 below the bearing.
 */
+/* Find the lower angular boundary of a map square. */
 SHORT EXPORT oltdnbond(             /* angle of the lower bond of a square  */
                      SHORT mode,    /*   0 to 7, how the bearing is read    */
                      SHORT x,       /*   column of the square               */
@@ -8043,6 +8139,7 @@ sibling leaves the bearing 314 in no sector, sic).  A
 bearing of 180 puts 180 degrees back on the angle, and the result is never
 below the bearing.
 */
+/* Find the lower angular boundary of a map square. */
 int EXPORT oltdnbond(             /* angle of the lower bond of a square  */
                      int mode,    /*   0 to 7, how the bearing is read    */
                      int x,       /*   column of the square               */
@@ -8207,6 +8304,7 @@ on) until the corner at row 0, column 0 has been done.  For each square:
     marked with a star in the player's own screen (vda.screen).
 */
 #endif
+/* Adjust wall glyphs in the rendered map window to match their neighbours. */
 void EXPORT oltfixmap(void) /* tidy the map window's wall letters   */
 {
 #ifdef GCWINNT
@@ -8539,6 +8637,8 @@ quarter that matches it (4 lower right, 5 lower left, 6 upper right, 7
 upper left, by the bearing's quarter), 1 for the other corners and tees,
 and 0 for any other letter.
 */
+/* Classify the wall letter at (row,col) of the map buffer for the bearing
+ * it is seen along (0 to 360 degrees). */
 SHORT oltgetcor(             
                      SHORT row,     
                      SHORT col,     
@@ -8556,6 +8656,8 @@ quarter that matches it (4 lower right, 5 lower left, 6 upper right, 7
 upper left, by the bearing's quarter), 1 for the other corners and tees,
 and 0 for any other letter.
 */
+/* Classify the wall letter at (row,col) of the map buffer for the bearing
+ * it is seen along (0 to 360 degrees). */
 int EXPORT oltgetcor(             /* kind of wall at a square             */
                      int row,     /*   the square's row                   */
                      int col,     /*   the square's column                */
@@ -8564,7 +8666,7 @@ int EXPORT oltgetcor(             /* kind of wall at a square             */
 {
 #ifdef GCWINNT
   /* Keep the incoming angle live before copying it: BC5 entry-load order. */
-  SHORT bearing2;
+  SHORT bearing2; /* second bearing considered for the map square */
   (void)bearing;
   bearing2 = bearing;
   
@@ -8752,6 +8854,7 @@ and one more than it is kept as the next free number (5:2F5C); then the
 three monster caches (worlds 0 to 6, 7 to 13 and 14 to 20) are loaded.
 */
 #endif
+/* Load the monster caches for every world. */
 void EXPORT oltloamon(void) /* load the monsters of every world     */
 {
   next_monster_num = 0;
@@ -8788,6 +8891,7 @@ players' magic (oltregmag), repairs the ports (oltfixpor) and asks rtkick to
 run it again after one second.
 */
 #endif
+/* The routine that init hands to rtkick: the monsters' turn. */
 STATIC void monster_kick_routine(void) /* the once-a-second monster routine */
 {
   setmbk(msg_file);
@@ -8845,16 +8949,17 @@ then moved (oltmoncha chooses a direction for one without a target,
 monster.direction otherwise) and every screen is told of it.
 */
 #endif
+/* Move the monsters of the world in play (world_cursor), one turn. */
 void EXPORT oltmovmon(void) /* one turn of the monsters             */
 {
 #ifdef GCWINNT
   SHORT i;
-  SHORT unum;
-  SHORT who;
+  SHORT unum; /* negative user number assigned to the current monster */
+  SHORT who; /* movement direction, also used for target lookup on DOS */
 #else
   int i;
-  int unum;
-  int who;
+  int unum; /* negative user number assigned to the current monster */
+  int who; /* movement direction, also used for target lookup on DOS */
 #endif
 
   /* forget who has been told of a monster this turn */
@@ -8976,6 +9081,7 @@ window a monster that was in the detail list is taken out and its old square
 is redrawn.
 */
 #endif
+/* A monster has moved on the map: bring every player's screen up to date. */
 void EXPORT oltupdmon(            /* a monster moved: update the screens  */
 #ifdef GCWINNT
                       SHORT oldrow, /*   the map row it left                */
@@ -8996,14 +9102,14 @@ void EXPORT oltupdmon(            /* a monster moved: update the screens  */
 #ifdef GCWINNT
   SHORT i;
   SHORT x;
-  SHORT prow;
-  SHORT pcol;
-  SHORT pworld;
+  SHORT prow; /* map row of the observing player */
+  SHORT pcol; /* map column of the observing player */
+  SHORT pworld; /* world of the observing player */
   SHORT y;
 #else
-  int prow;
-  int pcol;
-  int pworld;
+  int prow; /* map row of the observing player */
+  int pcol; /* map column of the observing player */
+  int pworld; /* world of the observing player */
   int i;
   int x;
   int y;
@@ -9066,6 +9172,7 @@ world's group is asked: worlds 0 to 6, 7 to 13 and 14 to 20 each have
 their own map; any other world gives a dollar sign.
 */
 #endif
+/* The character of the map at a place. */
 char map_char_wrapped(           /* the map character at a place         */
 #ifdef GCWINNT
                       SHORT row,   /*   the map row                        */
@@ -9119,6 +9226,7 @@ the monster is not already next to the target (distance 1.5 or more) the
 direction is kept only if oltchkdir allows the step, else the neighbouring
 directions are tried in turn.
 */
+/* Which way a monster steps to reach the one it fights. */
 SHORT EXPORT oltmoncha(void) /* direction a monster steps to a target*/
 #else
 /*
@@ -9137,6 +9245,7 @@ the monster is not already next to the target (distance 1.5 or more) the
 direction is kept only if oltchkdir allows the step, else the neighbouring
 directions are tried in turn.
 */
+/* Which way a monster steps to reach the one it fights. */
 int EXPORT oltmoncha(void) /* direction a monster steps to a target*/
 #endif
 {
@@ -9297,6 +9406,8 @@ in the area of the place is the answer.  The result is the user number of the
 player, -(slot+1) of the monster, or -9999 for nobody.  The current monster
 record is put back before returning.
 */
+/* Who a monster fights at a place: the first player in the game whose map
+ * window holds the place (row, column, world). */
 SHORT oltwhocha(           
                      SHORT row,   
                      SHORT col,   
@@ -9315,6 +9426,8 @@ in the area of the place is the answer.  The result is the user number of the
 player, -(slot+1) of the monster, or -9999 for nobody.  The current monster
 record is put back before returning.
 */
+/* Who a monster fights at a place: the first player in the game whose map
+ * window holds the place (row, column, world). */
 int EXPORT oltwhocha(           /* who a monster fights at a place      */
                      int row,   /*   the map row                        */
                      int col,   /*   the map column                     */
@@ -9323,7 +9436,7 @@ int EXPORT oltwhocha(           /* who a monster fights at a place      */
 {
 #ifdef GCWINNT
   SHORT i;
-  SHORT slot;  
+  SHORT slot;   /* the monster's own slot number */
   SHORT saved; 
 #else
   int i;
@@ -9410,6 +9523,7 @@ neither of them, kind 5 anything but 0xEF and kind 6 anything but 0xF7; any
 other kind takes every character.  The result is 1 when the character fits,
 else 0.
 */
+/* Whether a map character fits a kind of domain (2 to 6). */
 SHORT EXPORT oltchkdom(         /* is the character allowed in a domain */
                      SHORT dom, /*   the kind of place, 2 to 6          */
 #else
@@ -9420,6 +9534,7 @@ neither of them, kind 5 anything but 0xEF and kind 6 anything but 0xF7; any
 other kind takes every character.  The result is 1 when the character fits,
 else 0.
 */
+/* Whether a map character fits a kind of domain (2 to 6). */
 int EXPORT oltchkdom(         /* is the character allowed in a domain */
                      int dom, /*   the kind of place, 2 to 6          */
 #endif
@@ -9461,6 +9576,7 @@ Whether a map character is part of a wall: the box-drawing characters of
 the PC character set (single and double lines, corners and tees).  The
 result is 1 for a wall, else 0.
 */
+/* Whether a map character is part of a wall. */
 SHORT iswall(         
                   char ch)
 #else
@@ -9469,6 +9585,7 @@ Whether a map character is part of a wall: the box-drawing characters of
 the PC character set (single and double lines, corners and tees).  The
 result is 1 for a wall, else 0.
 */
+/* Whether a map character is part of a wall. */
 int EXPORT iswall(         /* is the map character a wall          */
                   char ch) /*   the map character                  */
 #endif
@@ -9525,6 +9642,7 @@ in the direction dir, wrapping round the 48 by 158 map, if oltchkdir allows
 it, else it chooses another direction at random.
 */
 #endif
+/* One turn of a monster. */
 void EXPORT oltmonupd(          /* one turn of a monster                */
 #ifdef GCWINNT
                       SHORT slot, /*   the monster's slot number          */
@@ -9538,15 +9656,15 @@ void EXPORT oltmonupd(          /* one turn of a monster                */
 {
 #ifdef GCWINNT
   SHORT i;
-  SHORT cell;
-  SHORT row;
-  SHORT col;
+  SHORT cell; /* jail cell selected for a guard arrest */
+  SHORT row; /* map row being examined */
+  SHORT col; /* map column being examined */
   SHORT saved;
 #else
-  int row;
-  int col;
+  int row; /* map row being examined */
+  int col; /* map column being examined */
   int i;
-  int cell;
+  int cell; /* jail cell selected for a guard arrest */
   int saved;
 #endif
 
@@ -9719,19 +9837,21 @@ the other players are told, the player's detail lines are deleted and the new
 map is shown.  Debug lines are sent through log_line_to_file.
 */
 #endif
+/* The player has pressed Enter on a port. oltisport finds the port at the
+ * player's square (-1 when there is none). */
 void EXPORT oltenter(void) /* the player enters a port             */
 {
 #ifdef GCWINNT
-  SHORT row;
-  SHORT col;
-  SHORT world;
-  SHORT port;
+  SHORT row; /* map row being examined */
+  SHORT col; /* map column being examined */
+  SHORT world; /* world number for the current operation */
+  SHORT port; /* port selected at the player's location */
   SHORT i;
 #else
-  int row;
-  int col;
-  int world;
-  int port;
+  int row; /* map row being examined */
+  int col; /* map column being examined */
+  int world; /* world number for the current operation */
+  int port; /* port selected at the player's location */
   int i;
 #endif
 
@@ -9808,6 +9928,7 @@ three monster caches (OLTMON1, 2 and 3, worlds 0-6, 7-13 and 14-20) holds
 it; a world outside them gives the spare record monster_rec.
 */
 #endif
+/* The monster record of a world and number. */
 struct monster*
 monster_record_by_world(           /* the monster record of a world/number */
 #ifdef GCWINNT
@@ -9841,6 +9962,7 @@ The monster record of a monster slot.  The slot table holds for each slot
 the world and the number in that world (two bytes).
 */
 #endif
+/* The monster record of a monster slot. */
 struct monster* monster_record_by_slot(/* the monster record of a slot */
 #ifdef GCWINNT
                                        SHORT slot) /*   the slot number */
@@ -9954,6 +10076,7 @@ vertical line (0xB3) in the map; it is turned into an open one ('\' or
 '/').  When there is none the open doors (those '/' and '\') are searched
 for in the same way and the first one found is closed again.
 */
+/* The player opens or closes a door. */
 void oltopens(void)
 #else
 /*
@@ -9964,17 +10087,18 @@ vertical line (0xB3) in the map; it is turned into an open one ('\' or
 '/').  When there is none the open doors (those '/' and '\') are searched
 for in the same way and the first one found is closed again.
 */
+/* The player opens or closes a door. */
 void EXPORT oltopens(void) /* open or close a door next to you     */
 #endif
 {
 #ifdef GCWINNT
   SHORT d;
-  SHORT row;
-  SHORT col;
+  SHORT row; /* map row being examined */
+  SHORT col; /* map column being examined */
 #else
   int d;
-  int row;
-  int col;
+  int row; /* map row being examined */
+  int col; /* map column being examined */
 #endif
   unsigned char c;
 
@@ -10152,6 +10276,7 @@ oltprnchh with the square's place on that player's screen (the player's
 view is centred on row +11 and column +38).
 */
 #endif
+/* Put a character on the map and show the change. */
 void EXPORT oltsetpic(           /* put a character on the map           */
 #ifdef GCWINNT
                       SHORT row,   /*   the row                            */
@@ -10166,12 +10291,12 @@ void EXPORT oltsetpic(           /* put a character on the map           */
 {
 #ifdef GCWINNT
   SHORT i;
-  SHORT dy;
-  SHORT dx;
+  SHORT dy; /* row offset within the map window */
+  SHORT dx; /* column offset within the map window */
 #else
   int i;
-  int dy;
-  int dx;
+  int dy; /* row offset within the map window */
+  int dx; /* column offset within the map window */
 #endif
 
   if (world >= 0 && world <= 6) {
@@ -10207,6 +10332,7 @@ otherwise the attack menu message ATTACK is shown and remembered in
 vda.last_msg.
 */
 #endif
+/* Start an attack by the current player. */
 void EXPORT oltattack(void) /* the player starts an attack          */
 {
   if (VDA->plr.sleep_count != 0) {
@@ -10240,6 +10366,7 @@ for a player, 1 when the target died and 0 when not; for a monster the
 attack.  The attack that cannot continue (no ammunition) jumps to the end by a
 goto.
 */
+/* Resolve an attack against the target in the attacker's line of sight. */
 SHORT oltkill(           
                    SHORT unum,  
                    SHORT row,   
@@ -10271,6 +10398,7 @@ for a player, 1 when the target died and 0 when not; for a monster the
 attack.  The attack that cannot continue (no ammunition) jumps to the end by a
 goto.
 */
+/* Resolve an attack against the target in the attacker's line of sight. */
 int EXPORT oltkill(           /* an attack on whatever is in line     */
                    int unum,  /*   the attacker, or -(slot+1)         */
                    int row,   /*   the attacker's map row             */
@@ -10281,17 +10409,17 @@ int EXPORT oltkill(           /* an attack on whatever is in line     */
 #endif
 {
 #ifdef GCWINNT
-  SHORT result;  
-  double dist; 
-  float range; 
-  SHORT dmg;     
-  SHORT killed;  
-  SHORT item;    
-  SHORT ok;      
+  SHORT result;   /* what the caller is told */
+  double dist;  /* distance to the target */
+  float range;  /* the weapon's reach */
+  SHORT dmg;      /* hit points of damage */
+  SHORT killed;   /* 1 when the target died */
+  SHORT item;     /* weapon (or -(spell+1)) */
+  SHORT ok;       /* 1 when ammunition was found */
   SHORT n;       
-  SHORT slot;    
-  SHORT chance;  
-  SHORT target;  
+  SHORT slot;     /* the place holding the ammunition */
+  SHORT chance;   /* chance to hit, percent */
+  SHORT target;   /* the target's user number */
 #else
   int result;  /* what the caller is told              */
   int target;  /* the target's user number             */
@@ -10668,6 +10796,7 @@ unum) is the answer: the number of the monster (oltchekonm) from oltmonnum,
 else the number of the player from oltwhoon.  A wall (iswall of the map
 character) before that gives -8888, and nothing at all gives -9999.
 */
+/* Identify who is fighting the given character. */
 SHORT oltwhofit(           
                      SHORT unum,  
                      SHORT row,   
@@ -10684,6 +10813,7 @@ unum) is the answer: the number of the monster (oltchekonm) from oltmonnum,
 else the number of the player from oltwhoon.  A wall (iswall of the map
 character) before that gives -8888, and nothing at all gives -9999.
 */
+/* Identify who is fighting the given character. */
 int EXPORT oltwhofit(           /* what is in line in a direction       */
                      int unum,  /*   the looker                         */
                      int row,   /*   the map row                        */
@@ -10967,6 +11097,7 @@ place is wrapped round the 48 by 158 map first; a player counts when he is in
 the game (oltingame) and his row (player.map_row), column (player.map_col) and
 world (player.map_world) are the place.
 */
+/* The user number of the player standing on a place, or -1 for nobody. */
 SHORT EXPORT oltwhoon(           /* the player standing on a place       */
                     SHORT row,   /*   the map row                        */
                     SHORT col,   /*   the map column                     */
@@ -10978,6 +11109,7 @@ place is wrapped round the 48 by 158 map first; a player counts when he is in
 the game (oltingame) and his row (player.map_row), column (player.map_col) and
 world (player.map_world) are the place.
 */
+/* The user number of the player standing on a place, or -1 for nobody. */
 int EXPORT oltwhoon(           /* the player standing on a place       */
                     int row,   /*   the map row                        */
                     int col,   /*   the map column                     */
@@ -11024,6 +11156,7 @@ more is a player (row player.map_row, column player.map_col), a negative one a
 monster (row monster.map_row, column monster.map_col of its record).
 */
 #endif
+/* The distance between two users on the map, as a double. */
 STATIC double user_distance(       /* distance between two users           */
 #ifdef GCWINNT
                             SHORT a, /*   the first user                     */
@@ -11034,12 +11167,12 @@ STATIC double user_distance(       /* distance between two users           */
 #endif
 {
 #ifdef GCWINNT
-  SHORT r1;
+  SHORT r1; /* first combatant's map row */
   SHORT c1;
   SHORT c2;
 #else
-  int r1;
-  int r2;
+  int r1; /* first combatant's map row */
+  int r2; /* second combatant's map row */
   int c1;
   int c2;
 #endif
@@ -11090,6 +11223,8 @@ sum of the squares of the differences.  The two point parameters are reused
 for the differences.
 */
 #endif
+/* The distance between two map points, as a double: the square root of the
+ * sum of the squares of the differences. */
 STATIC double point_distance(        /* distance between two map points      */
 #ifdef GCWINNT
                              SHORT x1, /*   first point, column                */
@@ -11130,6 +11265,7 @@ stored as -(slot+1), whose weapon is the monster.weapon_num field of its
 record.
 */
 #endif
+/* The reach of the weapon a combatant holds. */
 STATIC double weapon_reach(          /* weapon reach of a player or monster  */
 #ifdef GCWINNT
                            SHORT unum) /*   user number, or -(slot+1)          */
@@ -11138,9 +11274,9 @@ STATIC double weapon_reach(          /* weapon reach of a player or monster  */
 #endif
 {
 #ifdef GCWINNT
-  SHORT w;
+  SHORT w; /* equipped weapon used to look up its reach */
 #else
-  int w;
+  int w; /* equipped weapon used to look up its reach */
 #endif
 
   if (unum >= 0) {
@@ -11162,6 +11298,7 @@ added.  A level is gained when the experience reaches the level's price.
 Everything the monster carried is put in the player's spoils area, and the
 player is shown it, or given it at once when there is room in the pack.
 */
+/* A monster has been killed. */
 void oltmonded(            
                       SHORT unum,   
                       SHORT monnum)
@@ -11175,6 +11312,7 @@ added.  A level is gained when the experience reaches the level's price.
 Everything the monster carried is put in the player's spoils area, and the
 player is shown it, or given it at once when there is room in the pack.
 */
+/* A monster has been killed. */
 void EXPORT oltmonded(            /* a monster has been killed            */
                       int unum,   /*   the killer's user number, or -1    */
                       int monnum) /*   the monster's number               */
@@ -11184,7 +11322,7 @@ void EXPORT oltmonded(            /* a monster has been killed            */
   SHORT i;
   SHORT n;
   /* (sic) Force the original reload and register lifetime. */
-  volatile SHORT exp;
+  volatile SHORT exp; /* the experience the kill is worth */
   SHORT k;
 #else
   int i;
@@ -11194,9 +11332,9 @@ void EXPORT oltmonded(            /* a monster has been killed            */
   int arm;    /* the monster's armour                 */
   int exp;    /* the experience the kill is worth     */
 #endif
-  long gold;
-  long need;
-  long lev;
+  long gold; /* gold involved in the transaction or award */
+  long need; /* required amount to advance or qualify */
+  long lev; /* level used in the award calculation */
 
 #ifdef GCWINNT
   
@@ -11409,6 +11547,7 @@ weapon, armour, shield and both lists of twenty are cleared, and his status
 screen is printed again.
 */
 #endif
+/* One player (unum) has killed another (dead). */
 void EXPORT oltchaded(          /* a player has killed a player         */
 #ifdef GCWINNT
                       SHORT unum, /*   the killer's user number, or -1    */
@@ -11425,7 +11564,7 @@ void EXPORT oltchaded(          /* a player has killed a player         */
   SHORT k;
   SHORT a;
   SHORT s;
-  SHORT exp;
+  SHORT exp; /* experience awarded for the encounter */
 #else
   int i;
   int flag;
@@ -11433,11 +11572,11 @@ void EXPORT oltchaded(          /* a player has killed a player         */
   int k;
   int a;
   int s;
-  int exp;
+  int exp; /* experience awarded for the encounter */
 #endif
-  long gold;
-  long lev;
-  long need;
+  long gold; /* gold involved in the transaction or award */
+  long lev; /* level used in the award calculation */
+  long need; /* required amount to advance or qualify */
 
   flag = 0;
   setmem(text_buf, 100, 0);
@@ -11615,6 +11754,7 @@ that user's own position, 11 rows and 38 columns being the middle of his
 screen) and the number is taken off his detail list (oltdeldet).
 */
 #endif
+/* A player (or monster) number is gone from the map at a place. */
 void EXPORT oltdedall(            /* remove a number from every view      */
 #ifdef GCWINNT
                       SHORT monnum, /*   the number to take off             */
@@ -11630,12 +11770,12 @@ void EXPORT oltdedall(            /* remove a number from every view      */
 {
 #ifdef GCWINNT
   SHORT u;
-  SHORT drow;
-  SHORT dcol;
+  SHORT drow; /* row offset relative to the viewer */
+  SHORT dcol; /* column offset relative to the viewer */
 #else
   int u;
-  int drow;
-  int dcol;
+  int drow; /* row offset relative to the viewer */
+  int dcol; /* column offset relative to the viewer */
 #endif
 
   for (u = 0; u < nterms; u++) {
@@ -11657,6 +11797,7 @@ negative of the monster's slot number plus one.  When it is a monster
 (negative), the monster is found and its turn is run (oltmonupd) in the
 direction dir, and 1 is returned; else 2 is returned.
 */
+/* The player fights a monster. */
 SHORT EXPORT oltatkbak(          /* the monster hits back                */
                      SHORT unum, /*   the player's user number           */
                      SHORT dir)  /*   the direction                      */
@@ -11667,15 +11808,16 @@ negative of the monster's slot number plus one.  When it is a monster
 (negative), the monster is found and its turn is run (oltmonupd) in the
 direction dir, and 1 is returned; else 2 is returned.
 */
+/* The player fights a monster. */
 int EXPORT oltatkbak(          /* the monster hits back                */
                      int unum, /*   the player's user number           */
                      int dir)  /*   the direction                      */
 #endif
 {
 #ifdef GCWINNT
-  SHORT who;
+  SHORT who; /* attacker involved in the counterattack */
 #else
-  int who;
+  int who; /* attacker involved in the counterattack */
 #endif
 
   who = VDAOF(unum)->opponent;
@@ -11698,6 +11840,7 @@ Deletes a character from the player file (DIAOLTPL.DAT): the record whose
 character name (key 1) is name is read; if it is found it is deleted.
 */
 #endif
+/* Deletes a character from the player file (DIAOLTPL.DAT). */
 void EXPORT oltdelchr(            /* delete a character                   */
                       char* name) /*   the character name                 */
 {
@@ -11749,6 +11892,7 @@ vda.spoils_item of the user's record, a player's is player.inventory and a
 monster's is monster.carried.
 */
 #endif
+/* The list of what a character carries is shown. */
 void EXPORT oltinvent(          /* show what somebody carries           */
 #ifdef GCWINNT
                       SHORT unum, /*   the user who is shown the list     */
@@ -11887,6 +12031,7 @@ and the screen row (19 to 23, by the place in the block).  The message
 PRNINV is printed with the row, the column and the text, and sent.
 */
 #endif
+/* One line of the list of things carried is printed. */
 void EXPORT oltprninv(            /* print one place of the list          */
 #ifdef GCWINNT
                       SHORT unum,   /*   user number                        */
@@ -11967,6 +12112,7 @@ the chosen place must hold something (else a beep); it is emptied and the
 place is overwritten with a line of dashes.
 */
 #endif
+/* Handle a command to select a list slot. */
 void EXPORT oltdoswit(void) /* choose a place of a list (command)   */
 {
 #ifdef GCWINNT
@@ -12016,6 +12162,7 @@ ints at vda.spoils_item of the user's record) when the first argument is
 -9999, else the pack (player.inventory) of that user.  1 when the place is
 used, 0 when it is empty.
 */
+/* Is there something in a place of a list? */
 SHORT EXPORT oltinvslt(          /* is a place of the list used?         */
                      SHORT who,  /*   user number, or -9999 for spoils   */
                      SHORT slot) /*   the place, 0 to 19                 */
@@ -12026,6 +12173,7 @@ ints at vda.spoils_item of the user's record) when the first argument is
 -9999, else the pack (player.inventory) of that user.  1 when the place is
 used, 0 when it is empty.
 */
+/* Is there something in a place of a list? */
 int EXPORT oltinvslt(          /* is a place of the list used?         */
                      int who,  /*   user number, or -9999 for spoils   */
                      int slot) /*   the place, 0 to 19                 */
@@ -12082,6 +12230,7 @@ What is in a place of a list: the spoils (vda.spoils_item of the user's
 record) when the first argument is -9999, else the pack (player.inventory) of
 that user.
 */
+/* What is in a place of a list. */
 SHORT EXPORT oltinvpic(          /* what is in the place?                */
                      SHORT who,  /*   user number, or -9999 for spoils   */
                      SHORT slot) /*   the place, 0 to 19                 */
@@ -12091,6 +12240,7 @@ What is in a place of a list: the spoils (vda.spoils_item of the user's
 record) when the first argument is -9999, else the pack (player.inventory) of
 that user.
 */
+/* What is in a place of a list. */
 int EXPORT oltinvpic(          /* what is in the place?                */
                      int who,  /*   user number, or -9999 for spoils   */
                      int slot) /*   the place, 0 to 19                 */
@@ -12117,6 +12267,7 @@ set to 0.  A pack: when it held a shot (above 4000) the count of that shot
 0.
 */
 #endif
+/* A place of a list is emptied. */
 void EXPORT oltinvdel(          /* empty a place of the list            */
 #ifdef GCWINNT
                       SHORT who,  /*   user number, or -9999 for spoils   */
@@ -12151,6 +12302,7 @@ added; any other thing goes in the first empty place of the twenty
 (player.inventory).
 */
 #endif
+/* A thing is put in a user's pack. */
 void EXPORT oltinvadd(           /* put a thing in the pack              */
 #ifdef GCWINNT
                       SHORT unum,  /*   user number                        */
@@ -12208,6 +12360,8 @@ monster stays dead (monster.map_world = -1) for now.  Then the next world is
 taken, wrapping at 20.
 */
 #endif
+/* Dead monsters are brought back, one world at a time (world reenter_world,
+ * 0 to 19, one per call). */
 void EXPORT oltrenter(void) /* bring the dead monsters back         */
 {
 #ifdef GCWINNT
@@ -12293,17 +12447,18 @@ map (world monster.map_world is -1 and its place is updated), the map is
 redrawn and the player is told that he boarded.
 */
 #endif
+/* The player boards a horse (command). */
 void EXPORT oltboahrs(void) /* get on a horse (command)             */
 {
 #ifdef GCWINNT
   SHORT dir; /* which square round him, 0 to 7       */
-  SHORT row;
-  SHORT col;
+  SHORT row; /* map row being examined */
+  SHORT col; /* map column being examined */
   SHORT slot; /* the monster slot of the horse        */
 #else
   int dir; /* which square round him, 0 to 7       */
-  int row;
-  int col;
+  int row; /* map row being examined */
+  int col; /* map column being examined */
   int slot; /* the monster slot of the horse        */
 #endif
 
@@ -12388,6 +12543,7 @@ told so.  Otherwise the gallop flag (player.galloping) is turned by abs(x-1)
 and the player is told that the horse gallops (the flag is now 1) or has
 stopped.
 */
+/* The player makes his horse gallop or stop (command). */
 void oltgallup(void)
 #else
 /*
@@ -12397,6 +12553,7 @@ told so.  Otherwise the gallop flag (player.galloping) is turned by abs(x-1)
 and the player is told that the horse gallops (the flag is now 1) or has
 stopped.
 */
+/* The player makes his horse gallop or stop (command). */
 void EXPORT oltgallup(void) /* make the horse gallop or stop        */
 #endif
 {
@@ -12447,6 +12604,7 @@ player.map_col, world player.map_world), which is also its home, the map is
 redrawn and the player is told that he jumped off.
 */
 #endif
+/* The player jumps off the horse he is riding. */
 void EXPORT oltjumpof(void) /* get off the horse (command)          */
 {
 #ifdef GCWINNT
@@ -12493,6 +12651,7 @@ screen-state word (vda.screen_up) is cleared, the user's mode is set to 14
 (btumil) and message 84 is printed with its number kept in vda.last_msg.
 */
 #endif
+/* Part of the jail routines. */
 STATIC void reset_input_mode(void) /* back to the plain screen             */
 {
 #ifdef GCWINNT
@@ -12519,6 +12678,7 @@ user's record (vda.spell_num) and its spell.aim plus 1 is answered, for the
 caller to ask for a target.  A failure prints its reason and answers 0 (the
 power failure answers 1).
 */
+/* The player has typed a spell word. */
 STATIC SHORT try_cast_typed_spell(SHORT unum) /* try to cast the spell typed */
 #else
 /*
@@ -12534,6 +12694,7 @@ user's record (vda.spell_num) and its spell.aim plus 1 is answered, for the
 caller to ask for a target.  A failure prints its reason and answers 0 (the
 power failure answers 1).
 */
+/* The player has typed a spell word. */
 STATIC int try_cast_typed_spell(int unum) /* try to cast the spell typed */
 #endif
 {
@@ -12627,6 +12788,7 @@ monster (11, 18 and 45), a spell number is answered: 29 or 15 when the roll is
 under 2, and for kind 45 28 on a roll of 1 and 33 on a roll of 2.  The answer
 0 means no spell.
 */
+/* A monster casts a spell. */
 SHORT EXPORT oltmonspl(SHORT kind) /* the spell a monster casts, or 0      */
 #else
 /*
@@ -12637,6 +12799,7 @@ monster (11, 18 and 45), a spell number is answered: 29 or 15 when the roll is
 under 2, and for kind 45 28 on a roll of 1 and 33 on a roll of 2.  The answer
 0 means no spell.
 */
+/* A monster casts a spell. */
 int EXPORT oltmonspl(int kind) /* the spell a monster casts, or 0      */
 #endif
 {
@@ -12704,6 +12867,7 @@ for this product to check_code, and answers REGISTERED, or the days left of
 the 15-day trial; 0 means the trial is over, and the input routine then
 refuses entry.
 */
+/* The registration check of the module (exported as reggam). */
 int EXPORT reggam(void) /* 1 if registered or activated, else 0 */
 #endif
 {
@@ -12729,6 +12893,7 @@ chosen by that number (HELP is the first of them), and the user goes on in
 state 31.
 */
 #endif
+/* The player has asked for the information screen (the help). */
 void EXPORT oltinform(void) /* show the information screen          */
 {
   VDA->choice = 1;
@@ -12760,6 +12925,8 @@ the screen (vda.msg_line, 100 bytes each) are also sent to the user's terminal
 at rows 19 to 23, cursor saved before and restored after.  The text
 for the caller is left in the print buffer.
 */
+/* A message was injected for a user who is in state 123 (the chat or
+ * message state of this game). */
 short olt_injoth(void)
 #else
 /*
@@ -12772,6 +12939,8 @@ the screen (vda.msg_line, 100 bytes each) are also sent to the user's terminal
 at rows 19 to 23, cursor saved before and restored after.  The text
 for the caller is left in the print buffer.
 */
+/* A message was injected for a user who is in state 123 (the chat or
+ * message state of this game). */
 int olt_injoth(void) /* "injoth" routine of this module      */
 #endif
 {
@@ -12958,6 +13127,7 @@ has the same chance; the player's abilities are player.strength strength,
 player.wisdom wisdom, player.intelligence intelligence, player.dexterity
 dexterity, player.constitution constitution and player.charisma charisma.
 */
+/* The player has gained a level. */
 void oltuplev(          
                      SHORT unum)
 #else
@@ -12969,6 +13139,7 @@ has the same chance; the player's abilities are player.strength strength,
 player.wisdom wisdom, player.intelligence intelligence, player.dexterity
 dexterity, player.constitution constitution and player.charisma charisma.
 */
+/* The player has gained a level. */
 void EXPORT oltuplev(          /* raise abilities at random            */
                      int unum) /*   the user number                    */
 #endif
@@ -13104,6 +13275,7 @@ cannot be used) shows the creation message, clears the character part of
 the user's record, shows the character and goes back to choosing one.
 */
 #endif
+/* The user chooses "play" from the menu. */
 void EXPORT oltplay(void) /* start of play                        */
 {
 #ifdef GCWINNT
@@ -13133,6 +13305,7 @@ A percentage figured from the charisma (player.charisma): the last of the
 fifteen option words (index 14) is the base, and the charisma is taken as a
 percentage of the distance from the base up to 100.
 */
+/* A percentage figured from the charisma (player.charisma). */
 SHORT EXPORT oltfigpct(void) /* percentage from the charisma         */
 #else
 /*
@@ -13140,10 +13313,11 @@ A percentage figured from the charisma (player.charisma): the last of the
 fifteen option words (index 14) is the base, and the charisma is taken as a
 percentage of the distance from the base up to 100.
 */
+/* A percentage figured from the charisma (player.charisma). */
 int EXPORT oltfigpct(void) /* percentage from the charisma         */
 #endif
 {
-  long pct;
+  long pct; /* percentage used in the calculation */
 
   pct = 100 - option_words[14];
   pct = pct * VDA->plr.charisma / 100;

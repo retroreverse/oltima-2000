@@ -40,13 +40,14 @@ number to its world and its place in that world's row.  Rows the file does
 not fill are marked dead (world -1).  Called once from the start-up routine.
 */
 #endif
+/* Load the persistent monster records into the cache for worlds 14-20. */
 void load_monsters_world_14_20(
     void) /* fill the monster cache of worlds 14-20 */
 {
 #ifdef GCWINNT
-  SHORT world, count, i;
+  SHORT world, count, i; /* world number for the current operation */
 #else
-  int world, count, i;
+  int world, count, i; /* world number for the current operation */
 #endif
 
   setbtv(monster_btv);
@@ -104,6 +105,7 @@ void load_monsters_world_14_20(
 /*
 */
 #endif
+/* Return a pointer to a cached monster record in worlds 14-20. */
 struct monster*
 monster_record_world_14_20(           /* the cached record of one monster     */
 #ifdef GCWINNT
@@ -124,6 +126,7 @@ when one of the 40 monsters of the world has the row (monster.map_row), column
 (monster.map_col) and world (monster.map_world) given, and 0 when none has or
 the square is off the map (rows 0 to 47, columns 0 to 157).
 */
+/* Report whether a live monster of the cache stands on a map square. */
 SHORT monster_here_world_14_20(         
                              SHORT row, 
                              SHORT column, 
@@ -135,6 +138,7 @@ when one of the 40 monsters of the world has the row (monster.map_row), column
 (monster.map_col) and world (monster.map_world) given, and 0 when none has or
 the square is off the map (rows 0 to 47, columns 0 to 157).
 */
+/* Report whether a live monster of the cache stands on a map square. */
 int monster_here_world_14_20(         /* is a monster on this square?         */
                              int row, /*   map row                            */
                              int column, /*   map column */
@@ -142,9 +146,9 @@ int monster_here_world_14_20(         /* is a monster on this square?         */
 #endif
 {
 #ifdef GCWINNT
-  SHORT count;
+  SHORT count; /* number of matching entries */
 #else
-  int count;
+  int count; /* number of matching entries */
 #endif
 
 #ifdef GCWINNT
@@ -172,6 +176,7 @@ routines give a monster a negative number, minus its record number
 (monster.number) minus one.  Returns 0 when no monster of the world stands on
 the square.
 */
+/* Find the monster on a map square and returns its user number. */
 SHORT monster_unum_world_14_20(         /* the user number of the monster here  */
                              SHORT row, /*   map row                            */
                              SHORT column, /*   map column */
@@ -183,6 +188,7 @@ routines give a monster a negative number, minus its record number
 (monster.number) minus one.  Returns 0 when no monster of the world stands on
 the square.
 */
+/* Find the monster on a map square and returns its user number. */
 int monster_unum_world_14_20(         /* the user number of the monster here  */
                              int row, /*   map row                            */
                              int column, /*   map column */
@@ -190,9 +196,9 @@ int monster_unum_world_14_20(         /* the user number of the monster here  */
 #endif
 {
 #ifdef GCWINNT
-  SHORT count;
+  SHORT count; /* number of matching entries */
 #else
-  int count;
+  int count; /* number of matching entries */
 #endif
 
   for (count = 0; count < 40; count++) {

@@ -1112,7 +1112,7 @@ OLTMON1-3 (4:00F3-010F) and read by 2:B672, 2000 pairs is the span up to
 the next shared variable (an upper bound), 6 uses in
 OLTMON1,OLTMON2,OLTMON3
 */
-extern struct monslot monster_slot[2000];
+extern struct monslot monster_slot[2000]; /* monster slots (world, index) */
 #else
 /*
 5:30B7: the monster slot table: a pair of bytes (world, index in that world:
@@ -1120,7 +1120,7 @@ SLOT_WORLD, SLOT_INDEX) for each slot, filled by the monster caches OLTMON1-3
 and read by 2:BF0C, 2000 pairs is the span up to the next shared variable (an
 upper bound), used by OLTMON1,OLTMON2,OLTMON3
 */
-extern char monster_slot[2000][2];
+extern char monster_slot[2000][2]; /* monster slots (world, index) */
 #endif
 
 #ifdef GCWINNT
@@ -1134,7 +1134,7 @@ boat; 1 uses in OLTMAGIC
 used by OLTMAGIC
 */
 #endif
-extern char horse_symbol;
+extern char horse_symbol; /* option YORHOR (chropt 6) */
 
 #ifdef GCWINNT
 /*
@@ -1147,7 +1147,7 @@ OLTMAGIC
 OLTMAGIC
 */
 #endif
-extern char timewarp_symbol;
+extern char timewarp_symbol; /* option TIMEWARP (chropt 8) */
 
 #ifdef GCWINNT
 /*
@@ -1158,7 +1158,7 @@ extern char timewarp_symbol;
 5:30B4: the CASTLE option character; used by OLTMAGIC
 */
 #endif
-extern char castle_symbol;
+extern char castle_symbol; /* option CASTLE (chropt 7) */
 
 #ifdef GCWINNT
 /*
@@ -1171,7 +1171,7 @@ OLTMAGIC
 OLTMAGIC
 */
 #endif
-extern char foot_symbol;
+extern char foot_symbol; /* option YORCHA (chropt 5) */
 
 #ifdef GCWINNT
 /*
@@ -1184,7 +1184,7 @@ them), 7 uses in OLTMAGIC
 them), used by OLTMAGIC
 */
 #endif
-extern char world_wait[20];
+extern char world_wait[20]; /* cooldown of each world */
 
 #ifdef GCWINNT
 /*
@@ -1196,31 +1196,31 @@ is OLTMAIN's own), 102 uses in OLTMAGIC
 5:303A: a 100-byte text buffer, used by OLTMAGIC
 */
 #endif
-extern char text_buf[100];
+extern char text_buf[100]; /* general text buffer */
 
 #ifdef GCWINNT
 /*
 5:38F4: the world the monster loop works on (-1 = none yet); 25 uses in
 OLTMAGIC
 */
-extern SHORT world_cursor;
+extern SHORT world_cursor; /* world the monster loop is on */
 #else
 /*
 5:2F64: the world the monster loop works on (-1 = none yet); used by OLTMAGIC
 */
-extern int world_cursor;
+extern int world_cursor; /* world the monster loop is on */
 #endif
 
 #ifdef GCWINNT
 /*
 5:38F8: the porthole clock, counted up to 15; 3 uses in OLTMAGIC
 */
-extern SHORT porthole_clock;
+extern SHORT porthole_clock; /* calls counted, 15 blinks them */
 #else
 /*
 5:2F60: the porthole clock, counted up to 15; used by OLTMAGIC
 */
-extern int porthole_clock;
+extern int porthole_clock; /* calls counted, 15 blinks them */
 #endif
 
 #ifdef GCWINNT
@@ -1228,13 +1228,13 @@ extern int porthole_clock;
 5:38FE: 1 while the log file OLTIMA.LOG is written (the sysop's key toggles
 it); 1 uses in OLTMAGIC
 */
-extern SHORT log_on;
+extern SHORT log_on; /* 1 while OLTIMA.LOG is written */
 #else
 /*
 5:2F5A: 1 while the log file OLTIMA.LOG is written (the sysop's key toggles
 it); used by OLTMAGIC
 */
-extern int log_on;
+extern int log_on; /* 1 while OLTIMA.LOG is written */
 #endif
 
 #ifdef GCWINNT
@@ -1242,13 +1242,13 @@ extern int log_on;
 5:3900: the user number of the sysop who toggled the log; the log lines go
 to that screen; 1 uses in OLTMAGIC
 */
-extern SHORT log_user;
+extern SHORT log_user; /* sysop the log lines go to */
 #else
 /*
 5:2F58: the user number of the sysop who toggled the log; the log lines go to
 that screen; used by OLTMAGIC
 */
-extern int log_user;
+extern int log_user; /* sysop the log lines go to */
 #endif
 
 #ifdef GCWINNT
@@ -1263,7 +1263,7 @@ is not shared.  18 uses in OLTMAP1,OLTMAP2,OLTMAP3
 OLTMAP1,OLTMAP2,OLTMAP3
 */
 #endif
-extern struct jail jail_rec;
+extern struct jail jail_rec; /* jail record buffer, 370 bytes */
 
 #ifdef GCWINNT
 /*
@@ -1276,7 +1276,7 @@ extern struct jail jail_rec;
 OLTMAP1,OLTMAP2,OLTMAP3
 */
 #endif
-extern struct hole hole_rec;
+extern struct hole hole_rec; /* port record buffer, 500 bytes */
 
 #ifdef GCWINNT
 /*
@@ -1290,7 +1290,7 @@ OLTMAGIC,OLTMAP1,OLTMAP2,OLTMAP3
 bytes), used by OLTMAGIC,OLTMAP1,OLTMAP2,OLTMAP3
 */
 #endif
-extern struct holeent world_ports[20];
+extern struct holeent world_ports[20]; /* the ports of the world in play */
 
 #ifdef GCWINNT
 /*
@@ -1298,13 +1298,13 @@ extern struct holeent world_ports[20];
 bytes; the 452-byte player record buffer (5:3FA6, gabbtv at 2:4327) follows
 it in OLTMAIN's data and is not shared.  19 uses in OLTMAGIC
 */
-extern SHORT option_words[15];
+extern SHORT option_words[15]; /* fifteen words from the options */
 #else
 /*
 5:28B4: fifteen words filled from options by oltinivar, 30 bytes; used by
 OLTMAGIC
 */
-extern int option_words[15];
+extern int option_words[15]; /* fifteen words from the options */
 #endif
 
 #ifdef GCWINNT
@@ -1319,7 +1319,7 @@ in OLTMAGIC
 map_col, map_world are read through it), used by OLTMAGIC
 */
 #endif
-extern struct monster* cur_monster;
+extern struct monster* cur_monster; /* the monster being worked on */
 
 #ifdef GCWINNT
 /*
@@ -1333,7 +1333,7 @@ OLTMON1,OLTMON2,OLTMON3
 word map_world is the world, see OLTMON1), used by OLTMON1,OLTMON2,OLTMON3
 */
 #endif
-extern struct monster monster_rec;
+extern struct monster monster_rec; /* monster record buffer, 200 bytes */
 
 #ifdef GCWINNT
 /*
@@ -1346,7 +1346,7 @@ init 2:0044), used by OLTMON1-3, 3 uses in OLTMON1,OLTMON2,OLTMON3
 used by OLTMON1,OLTMON2,OLTMON3
 */
 #endif
-extern BTVFILE* monster_btv;
+extern BTVFILE* monster_btv; /* monster file DIAOLTMN.DAT */
 
 #ifdef GCWINNT
 /*
@@ -1359,7 +1359,7 @@ extern BTVFILE* monster_btv;
 by OLTMAP1,OLTMAP2,OLTMAP3
 */
 #endif
-extern BTVFILE* map_btv;
+extern BTVFILE* map_btv; /* map file DIAOLTMP.DAT */
 
 #ifdef GCWINNT
 /*
@@ -1372,7 +1372,7 @@ extern BTVFILE* map_btv;
 by OLTMAP1,OLTMAP2,OLTMAP3
 */
 #endif
-extern BTVFILE* jail_btv;
+extern BTVFILE* jail_btv; /* jail file DIAOLTJL.DAT */
 
 #ifdef GCWINNT
 /*
@@ -1385,20 +1385,20 @@ extern BTVFILE* jail_btv;
 used by OLTMAP1,OLTMAP2,OLTMAP3
 */
 #endif
-extern BTVFILE* hole_btv;
+extern BTVFILE* hole_btv; /* holes file DIAOLTHL.DAT */
 
 #ifdef GCWINNT
 /* the player and high-score files and the high-score buffer, for the score
    list in OLTMAGIC */
-extern BTVFILE* player_btv;
+extern BTVFILE* player_btv; /* player file DIAOLTPL.DAT */
 #else
 /*
 The high score file (DIAOLTHI.DAT) and its 400-byte record buffer, used by
 the high score routines, which are in OLTMAGIC in this release.
 */
 #endif
-extern BTVFILE* hiscore_btv;
-extern struct hiscore hiscore_rec;
+extern BTVFILE* hiscore_btv; /* high score file DIAOLTHI.DAT */
+extern struct hiscore hiscore_rec; /* high score buffer, 408 bytes */
 
 #endif
 
@@ -2030,7 +2030,7 @@ The monster names, 68 of them (the first strings of each object).  They are
 program strings, kept letter for letter as the original has them, whatever a
 name may look like.
 */
-static char* monster_name[68] = {
+static char* monster_name[68] = { /* display names indexed by monster kind */
     "Acid Slug",    "Alligator",     "Balron",       "Bat",
     "Bird",         "Bradle",        "Cat",          "Cleric",
     "Corpser",      "Bull",          "Cyclops",      "Daemon",
@@ -2104,7 +2104,7 @@ static struct pclass pclass[6] = {{"Fighter",
 /*
 The six armour kinds.
 */
-static struct armor armor[6] = {
+static struct armor armor[6] = { /* armour definitions and requirements */
     {"Skin", 0, 0, 0, 0, 0, 0, 0, -1},
     {"Cloth", 75, 1, 20, 0, 10, 10, 10, -1},
     {"Leather", 250, 1, 50, 0, 10, 15, 10, -1},
@@ -2115,7 +2115,7 @@ static struct armor armor[6] = {
 /*
 The eight materials.
 */
-static struct material material[8] = {
+static struct material material[8] = { /* shield material definitions and requirements */
     {"Nothing", 0, 0, 0, 0, 0, 0, 0, -1},
     {"Iron", 50, 1, 30, 0, 10, 10, 10, -1},
     {"Copper", 125, 1, 75, 0, 10, 15, 20, -1},
@@ -2128,7 +2128,7 @@ static struct material material[8] = {
 /*
 The 31 weapons (the first eight are the natural weapons of monsters).
 */
-static struct weapon weapon[31] = {
+static struct weapon weapon[31] = { /* weapon definitions and requirements */
     {"Fist", 0, 0, 45, 1.5, 0, -1, 0, 0, 0, -1},
     {"Cannons", 0, 0, 150, 99.0, 0, -1, 0, 0, 0, 0},
     {"Bite", 0, 0, 45, 1.5, 0, -1, 99, 99, 99, -1},
@@ -2164,7 +2164,7 @@ static struct weapon weapon[31] = {
 /*
 Ammunition and the four spell shots.
 */
-static struct ammo ammo[9] = {
+static struct ammo ammo[9] = { /* ammunition definitions and shop prices */
     {"Stone", 249, 1, 5},         {"Arrow", 179, 1, 5},
     {"Silver Arrow", 179, 1, 10}, {"Golden Arrow", 179, 0, 10},
     {"Oil Flask", 42, 1, 5},      {"Ice", 15, 0, 0},
@@ -2177,7 +2177,7 @@ The module interface block, handed to register_module by the start-up
 routine.  The description is filled in at run time from the module's .MDF
 file; the routines are those of the module block of the original.
 */
-struct module oltima_module = {
+struct module oltima_module = { /* callbacks and description registered with the host */
 #ifdef GCWINNT
     /* 5:0A56  module interface block       */
 #else
@@ -2199,7 +2199,7 @@ struct module oltima_module = {
 /*
 The spell table: 50 spells, the last of them "SLIME".
 */
-static struct spell spell[50] = {
+static struct spell spell[50] = { /* spell definitions and dispatch routines */
     {"FOOD",
      "Creates food propertional to your level.",
      0,
@@ -2804,7 +2804,7 @@ static struct spell spell[50] = {
 /*
 The special items, 18 of them.
 */
-static struct item item[18] = {
+static struct item item[18] = { /* item definitions and use routines */
     {"Nothing", "Nothing", 0, 0, 0, -1, 0, 0, NULL},
     {"Jail Key", "Opens one jail door.", 0, 0, 0, -1, 0, 0, NULL},
     {"Boat gate key", "Allows you to pass through one boat gate.", 0, 0, 0, -1,
@@ -2837,7 +2837,7 @@ static struct item item[18] = {
 /*
 The six races.
 */
-static struct race race[6] = {
+static struct race race[6] = { /* character race names and ability bonuses */
     {"Elf", {0, 0, 0, 0, 0, 15}},    {"Dwarf", {0, 0, 0, 15, 0, 0}},
     {"Human", {0, 0, 15, 0, 0, 0}},  {"Halfling", {0, 0, 0, 0, 15, 0}},
     {"Hobbit", {0, 15, 0, 0, 0, 0}}, {"Half-Orc", {15, 0, 0, 0, 0, 0}}};
@@ -2847,12 +2847,12 @@ static struct race race[6] = {
 /*
 The three worlds whose bartender gives a hint with a drink (BARHINT).
 */
-static SHORT bar_world[3] = {1, 6, 15};
+static SHORT bar_world[3] = {1, 6, 15}; /* marks worlds with a tavern */
 
 /*
 The tavern drinks, the unit offers and the hit-point offers: 18 entries.
 */
-static struct drink drink[18] = {
+static struct drink drink[18] = { /* tavern drink definitions and prices */
     {"Beer", 0, 10, 1},          {"Wine", 0, 12, 1},
     {"Whiskey", 0, 14, 1},       {"Brandy", 0, 16, 1},
     {"Whatever", 0, 18, 2},      {"10 Units", 0, 3, 10},
@@ -2866,7 +2866,7 @@ static struct drink drink[18] = {
 /*
 The ingredients of the spell-casting shops, 8 of them.
 */
-static struct ingredient ingredient[8] = {
+static struct ingredient ingredient[8] = { /* spell ingredient definitions and prices */
     {"Snake Venom", 5}, {"Goats Eyes", 2},    {"Nutmeg", 2},
     {"Seasalt", 1},     {"Blue Mushroom", 1}, {"Widows Silk", 2},
     {"Lizard Tail", 2}, {"Volcanic Ash", 4}};
@@ -2875,13 +2875,13 @@ static struct ingredient ingredient[8] = {
 Terrain values at which the player is in the dark (OLTINDARK compares the
 word player.map_world of the per-user record with each of the 8).
 */
-static SHORT dark_place[8] = {3, 7, 9, 12, 14, 16, 17, 20};
+static SHORT dark_place[8] = {3, 7, 9, 12, 14, 16, 17, 20}; /* marks worlds affected by darkness */
 
 /*
 The seven outdoor worlds; EAGLEEYES works only in one of them (OLTMAGIC
 3:552F).
 */
-static SHORT outdoor_world[7] = {0, 4, 5, 8, 10, 11, 18};
+static SHORT outdoor_world[7] = {0, 4, 5, 8, 10, 11, 18}; /* marks worlds considered outdoors */
 #endif
 #endif
 
