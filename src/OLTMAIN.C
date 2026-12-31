@@ -4463,7 +4463,7 @@ int EXPORT oltchkdir(          /* may the mover step in a direction?   */
   /* corner and junction pieces of the border: the end of the world */
 #endif
   if (ch == 0xC0 || ch == 0xDA || ch == 0xBF || ch == 0xD9 || ch == 0xC3 ||
-      ch == 0xC1) {
+      ch == 193) {
     return (10);
   }
 #ifdef GCWINNT
@@ -4537,7 +4537,7 @@ int EXPORT oltchkdir(          /* may the mover step in a direction?   */
 #else
     /* the castle toll, taken from the gold (player.gold) */
 #endif
-    if (ch == 0xD7) {
+    if (ch == 215) {
       if (VDAOF(unum)->plr.gold < 200000L) {
         return (25);
       }
@@ -4554,7 +4554,7 @@ int EXPORT oltchkdir(          /* may the mover step in a direction?   */
 #else
     /* the jail door needs the jail key (item 1) */
 #endif
-    if (ch == 0xC5) {
+    if (ch == 197) {
       if (olthavitm(unum, 1)) {
         oltsetjail(row, col, world, 1);
         oltsetpic(row, col, world, ' ');
@@ -4569,7 +4569,7 @@ int EXPORT oltchkdir(          /* may the mover step in a direction?   */
 #else
     /* the gate needs all six keys, items 11 to 17 */
 #endif
-    if (ch == 0xAD) {
+    if (ch == 173) {
       if (!olthavitm(unum, 11) || !olthavitm(unum, 12) ||
           !olthavitm(unum, 13) || !olthavitm(unum, 14) ||
           !olthavitm(unum, 15) || !olthavitm(unum, 16) ||
@@ -4582,7 +4582,7 @@ int EXPORT oltchkdir(          /* may the mover step in a direction?   */
 #else
     /* the boat gate needs the boat gate key (item 2) */
 #endif
-    if (ch == 0x1E) {
+    if (ch == 30) {
       if (olthavitm(unum, 2)) {
         oltremitm(unum, 2);
         oltprnmsg(unum, "You just used your Boat gate key!");
@@ -4626,7 +4626,7 @@ int EXPORT oltchkdir(          /* may the mover step in a direction?   */
     /* a player on the frigate who steps onto land leaves it */
 #endif
     if (ch != 0xF7 && ch != 0xE8 && VDAOF(unum)->plr.on_boat == 1) {
-      oltsetpic(VDA->plr.map_row, VDA->plr.map_col, VDA->plr.map_world, 0xE9);
+      oltsetpic(VDA->plr.map_row, VDA->plr.map_col, VDA->plr.map_world, 233);
       VDAOF(unum)->plr.on_boat = 0;
       strcpy(text_buf, "\x1B[36mYou have just gotten off of your frigate.");
       oltprnmsg(unum, text_buf);
@@ -4636,8 +4636,8 @@ int EXPORT oltchkdir(          /* may the mover step in a direction?   */
 #else
     /* stepping from land onto the water boards the frigate */
 #endif
-    if (ch == 0xE9) {
-      oltsetpic(row, col, VDA->plr.map_world, 0xF7);
+    if (ch == 233) {
+      oltsetpic(row, col, VDA->plr.map_world, 247);
       VDAOF(unum)->plr.on_boat = 1;
       strcpy(text_buf, "\x1B[36mYou have just boarded a frigate.");
       oltprnmsg(unum, text_buf);
@@ -8449,171 +8449,171 @@ void EXPORT oltfixmap(void) /* tidy the map window's wall letters   */
          viewer */
       if (row == 4) {
         if (col > 9) {
-          if (c == 0xCE) {
-            c = 0xBA;
+          if (c == 206) {
+            c = 186;
           }
-          if (c == 0xC8) {
-            c = 0xBA;
+          if (c == 200) {
+            c = 186;
           }
-          if (c == 0xC9) {
-            c = 0xBA;
+          if (c == 201) {
+            c = 186;
           }
-          if (c == 0xCB) {
-            c = 0xBB;
+          if (c == 203) {
+            c = 187;
           }
-          if (c == 0xCA) {
-            c = 0xBC;
+          if (c == 202) {
+            c = 188;
           }
-          if (c == 0xCC) {
-            c = 0xBA;
+          if (c == 204) {
+            c = 186;
           }
         } else if (col < 9) {
-          if (c == 0xCE) {
-            c = 0xBA;
+          if (c == 206) {
+            c = 186;
           }
-          if (c == 0xBB) {
-            c = 0xBA;
+          if (c == 187) {
+            c = 186;
           }
-          if (c == 0xBC) {
-            c = 0xBA;
+          if (c == 188) {
+            c = 186;
           }
-          if (c == 0xCB) {
-            c = 0xC9;
+          if (c == 203) {
+            c = 201;
           }
-          if (c == 0xB9) {
-            c = 0xBA;
+          if (c == 185) {
+            c = 186;
           }
-          if (c == 0xCA) {
-            c = 0xC8;
+          if (c == 202) {
+            c = 200;
           }
         }
       } else if (col == 9) {
         if (row < 4) {
-          if (c == 0xCE) {
-            c = 0xCD;
+          if (c == 206) {
+            c = 205;
           }
-          if (c == 0xC8) {
-            c = 0xCD;
+          if (c == 200) {
+            c = 205;
           }
-          if (c == 0xBC) {
-            c = 0xCD;
+          if (c == 188) {
+            c = 205;
           }
-          if (c == 0xCC) {
-            c = 0xC9;
+          if (c == 204) {
+            c = 201;
           }
-          if (c == 0xB9) {
-            c = 0xBB;
+          if (c == 185) {
+            c = 187;
           }
-          if (c == 0xCA) {
-            c = 0xCD;
+          if (c == 202) {
+            c = 205;
           }
         } else if (row > 4) {
-          if (c == 0xCE) {
-            c = 0xCD;
+          if (c == 206) {
+            c = 205;
           }
-          if (c == 0xC9) {
-            c = 0xCD;
+          if (c == 201) {
+            c = 205;
           }
-          if (c == 0xBB) {
-            c = 0xCD;
+          if (c == 187) {
+            c = 205;
           }
-          if (c == 0xCB) {
-            c = 0xCD;
+          if (c == 203) {
+            c = 205;
           }
-          if (c == 0xB9) {
-            c = 0xBC;
+          if (c == 185) {
+            c = 188;
           }
-          if (c == 0xCC) {
-            c = 0xC8;
+          if (c == 204) {
+            c = 200;
           }
         }
       } else if (row < 4 && col < 9) {
-        if (c == 0xCE) {
-          c = 0xC9;
+        if (c == 206) {
+          c = 201;
         }
-        if (c == 0xC8) {
-          c = 0xCD;
+        if (c == 200) {
+          c = 205;
         }
-        if (c == 0xBB) {
-          c = 0xBA;
+        if (c == 187) {
+          c = 186;
         }
-        if (c == 0xCC) {
-          c = 0xC9;
+        if (c == 204) {
+          c = 201;
         }
-        if (c == 0xB9) {
-          c = 0xBA;
+        if (c == 185) {
+          c = 186;
         }
-        if (c == 0xCA) {
-          c = 0xCD;
+        if (c == 202) {
+          c = 205;
         }
-        if (c == 0xCB) {
-          c = 0xC9;
+        if (c == 203) {
+          c = 201;
         }
       } else if (row < 4 && col > 9) {
-        if (c == 0xCE) {
-          c = 0xBB;
+        if (c == 206) {
+          c = 187;
         }
-        if (c == 0xC9) {
-          c = 0xBA;
+        if (c == 201) {
+          c = 186;
         }
-        if (c == 0xBC) {
-          c = 0xCD;
+        if (c == 188) {
+          c = 205;
         }
-        if (c == 0xCC) {
-          c = 0xBA;
+        if (c == 204) {
+          c = 186;
         }
-        if (c == 0xB9) {
-          c = 0xBB;
+        if (c == 185) {
+          c = 187;
         }
-        if (c == 0xCA) {
-          c = 0xCD;
+        if (c == 202) {
+          c = 205;
         }
-        if (c == 0xCB) {
-          c = 0xBB;
+        if (c == 203) {
+          c = 187;
         }
       } else if (row > 4 && col < 9) {
-        if (c == 0xC9) {
-          c = 0xCD;
+        if (c == 201) {
+          c = 205;
         }
-        if (c == 0xBC) {
-          c = 0xBA;
+        if (c == 188) {
+          c = 186;
         }
-        if (c == 0xCC) {
-          c = 0xC8;
+        if (c == 204) {
+          c = 200;
         }
-        if (c == 0xB9) {
-          c = 0xBA;
+        if (c == 185) {
+          c = 186;
         }
-        if (c == 0xCA) {
-          c = 0xC8;
+        if (c == 202) {
+          c = 200;
         }
-        if (c == 0xCB) {
-          c = 0xCD;
+        if (c == 203) {
+          c = 205;
         }
-        if (c == 0xCE) {
-          c = 0xC8;
+        if (c == 206) {
+          c = 200;
         }
       } else {
-        if (c == 0xCE) {
-          c = 0xBC;
+        if (c == 206) {
+          c = 188;
         }
-        if (c == 0xC8) {
-          c = 0xBA;
+        if (c == 200) {
+          c = 186;
         }
-        if (c == 0xBB) {
-          c = 0xCD;
+        if (c == 187) {
+          c = 205;
         }
-        if (c == 0xCC) {
-          c = 0xBA;
+        if (c == 204) {
+          c = 186;
         }
-        if (c == 0xB9) {
-          c = 0xBC;
+        if (c == 185) {
+          c = 188;
         }
-        if (c == 0xCA) {
-          c = 0xBC;
+        if (c == 202) {
+          c = 188;
         }
-        if (c == 0xCB) {
-          c = 0xCD;
+        if (c == 203) {
+          c = 205;
         }
       }
     }
@@ -8663,8 +8663,8 @@ void EXPORT oltfixmap(void) /* tidy the map window's wall letters   */
       }
       c = screen_buf[row][col];
       if (c == 0xC0 || c == 0xDA || c == 0xBF || c == 0xD9 || c == 0xC3 ||
-          c == 0xC1) {
-        c = 0xDB;
+          c == 193) {
+        c = 219;
       }
       screen_buf[row][col] = c;
     }
@@ -8752,10 +8752,10 @@ int EXPORT oltgetcor(             /* kind of wall at a square             */
   }
   /* a tee (C3) seen from the side is a wall, one (C1) from below is not */
 #endif
-  if (screen_buf[row][col] == 0xC3) {
+  if (screen_buf[row][col] == 195) {
     return (3);
   }
-  if (screen_buf[row][col] == 0xC1) {
+  if (screen_buf[row][col] == 193) {
     return (2);
   }
 #ifdef GCWINNT
@@ -8798,16 +8798,16 @@ int EXPORT oltgetcor(             /* kind of wall at a square             */
 #else
   /* the other corners block the way */
 #endif
-  if (screen_buf[row][col] == 0xC0) {
+  if (screen_buf[row][col] == 192) {
     return (1);
   }
-  if (screen_buf[row][col] == 0xDA) {
+  if (screen_buf[row][col] == 218) {
     return (1);
   }
-  if (screen_buf[row][col] == 0xBF) {
+  if (screen_buf[row][col] == 191) {
     return (1);
   }
-  if (screen_buf[row][col] == 0xD9) {
+  if (screen_buf[row][col] == 217) {
     return (1);
   }
 #ifdef GCWINNT
@@ -8817,10 +8817,10 @@ int EXPORT oltgetcor(             /* kind of wall at a square             */
      crosses by where they lie from the middle of the window (row 4,
      column 9) */
 #endif
-  if (screen_buf[row][col] == 0xC4) {
+  if (screen_buf[row][col] == 196) {
     return (2);
   }
-  if (screen_buf[row][col] == 0xB3) {
+  if (screen_buf[row][col] == 179) {
     return (3);
   }
 #ifdef GCWINNT
@@ -8846,44 +8846,44 @@ int EXPORT oltgetcor(             /* kind of wall at a square             */
 #else
   /* the double-line corners, tees and the cross block the way */
 #endif
-  if (screen_buf[row][col] == 0xBB) {
+  if (screen_buf[row][col] == 187) {
     return (1);
   }
-  if (screen_buf[row][col] == 0xBC) {
+  if (screen_buf[row][col] == 188) {
     return (1);
   }
-  if (screen_buf[row][col] == 0xC8) {
+  if (screen_buf[row][col] == 200) {
     return (1);
   }
-  if (screen_buf[row][col] == 0xC9) {
+  if (screen_buf[row][col] == 201) {
     return (1);
   }
 #ifdef GCWINNT
   if (screen_buf[row][col] == 0xB9 || screen_buf[row][col] == 0xCB ||
       screen_buf[row][col] == 0xCA || screen_buf[row][col] == 0xCC) {
 #else
-  if (screen_buf[row][col] == 0xB9) {
+  if (screen_buf[row][col] == 185) {
 #endif
     return (1);
   }
 #ifdef GCWINNT
   
 #else
-  if (screen_buf[row][col] == 0xCB) {
+  if (screen_buf[row][col] == 203) {
     return (1);
   }
-  if (screen_buf[row][col] == 0xCA) {
+  if (screen_buf[row][col] == 202) {
     return (1);
   }
-  if (screen_buf[row][col] == 0xCC) {
+  if (screen_buf[row][col] == 204) {
     return (1);
   }
   /* the double-line straight pieces */
 #endif
-  if (screen_buf[row][col] == 0xCD) {
+  if (screen_buf[row][col] == 205) {
     return (2);
   }
-  if (screen_buf[row][col] == 0xBA) {
+  if (screen_buf[row][col] == 186) {
     return (3);
   }
   return (0);
@@ -9595,12 +9595,12 @@ int EXPORT oltchkdom(         /* is the character allowed in a domain */
 {
   switch (dom) {
     case 2:
-      if (ch == 0xF7) {
+      if (ch == 247) {
         return (1);
       }
       return (0);
     case 3:
-      if (ch == 0xEF) {
+      if (ch == 239) {
         return (1);
       }
       return (0);
@@ -9610,12 +9610,12 @@ int EXPORT oltchkdom(         /* is the character allowed in a domain */
       }
       return (0);
     case 5:
-      if (ch != 0xEF) {
+      if (ch != 239) {
         return (1);
       }
       return (0);
     case 6:
-      if (ch != 0xF7) {
+      if (ch != 247) {
         return (1);
       }
       return (0);
@@ -9651,7 +9651,7 @@ int EXPORT iswall(         /* is the map character a wall          */
   }
 #ifdef GCWINNT
   if (ch == 0xC4 || ch == 0xB3) return 1;
-  if (ch == 0xDB) return 1;
+  if (ch == 219) return 1;
   if (ch == 0xC0 || ch == 0xDA ||
 #else
   if (ch == 0xC4 || ch == 0xB3 || ch == 0xDB || ch == 0xC0 || ch == 0xDA ||
@@ -9747,7 +9747,7 @@ void EXPORT oltmonupd(          /* one turn of a monster                */
       if (i == 1) {
         /* the fight is over: look at the monster again */
         cur_monster = monster_record_by_slot(slot);
-        if (cur_monster->kind != 0x31) {
+        if (cur_monster->kind != 49) {
           return;
         }
         /* the guards: find a free jail cell in the world */
@@ -9764,7 +9764,7 @@ void EXPORT oltmonupd(          /* one turn of a monster                */
 #endif
         /* draw the cell's door (0xC5) */
         oltsetpic(jail_rec.cells[cell].door_row, jail_rec.cells[cell].door_col,
-                  cur_monster->map_world, 0xC5);
+                  cur_monster->map_world, 197);
         if (cur_monster->target >= 0) {
           /* a player is taken to the cell */
           oltdedall(cur_monster->target,
@@ -10227,7 +10227,7 @@ void EXPORT oltopens(void) /* open or close a door next to you     */
     /* a closed door was found: open it (a horizontal one becomes
        '\\', a vertical one '/') */
 #endif
-    if (c == 0xC4) {
+    if (c == 196) {
       oltsetpic(row, col, VDA->plr.map_world, '\\');
     } else {
       oltsetpic(row, col, VDA->plr.map_world, '/');
@@ -10304,9 +10304,9 @@ void EXPORT oltopens(void) /* open or close a door next to you     */
     /* draw the closed door (a '/' door is vertical) */
 #endif
     if (c == '/') {
-      oltsetpic(row, col, VDA->plr.map_world, 0xB3);
+      oltsetpic(row, col, VDA->plr.map_world, 179);
     } else {
-      oltsetpic(row, col, VDA->plr.map_world, 0xC4);
+      oltsetpic(row, col, VDA->plr.map_world, 196);
     }
     oltprnmsg(usrnum, "\x1b[35mYou just closed a door.");
   }

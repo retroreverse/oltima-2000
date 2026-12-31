@@ -6362,7 +6362,7 @@ void EXPORT oltbankin(void) /* enter the bank                       */
   char c; /* the map character under the player   */
 
   c = map_char_wrapped(VDA->plr.map_row, VDA->plr.map_col, VDA->plr.map_world);
-  if (c != 0xD0) {
+  if (c != 208) {
     oltprnmsg(usrnum, "You are not in a bank!");
   } else {
     prfmsg(VDA->last_msg = WHTTRN, l2as(VDA->plr.bank_gold));
@@ -6519,7 +6519,7 @@ void EXPORT oltstlitm(         /* what was stolen                      */
       outprf(usrnum);
       clrprf();
       break;
-    case 0xFE:
+    case 254:
 #ifdef GCWINNT
       
       n = (random(8));
