@@ -28,11 +28,11 @@ python3 build.py --target utils  # support utilities only
 
 Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `utils/`, or `docs/`.
 
-## Known Original Bugs & DOS/NT Divergences (For Future Light-Patch Pass)
+## Historical Bugs & DOS/NT Notes
 
-> Kept verbatim in this repository to preserve byte-exactness (`cmp -s` exit 0). Planned for cleanup in a future light-patch branch.
+> Original quirks are preserved on the `byte-exact` tag; all applied fixes are listed under **Release Notes** below.
 
-- **Obsidian DOS vs. NT Audit Findings (P0/P1/P2):**
+- **DOS vs. NT Audit Notes:**
   - **P1 (NT `OLT-PORT-01`):** NT `jailent` is 16 B/cell (370 B record) vs shipped `ELWOLTJL.BCR` 15 B/cell (350 B) — jail cells 1–19 misread.
   - **NT R34 (`OLT-OB6`):** Pager covers Strength row during character creation and swallows a keystroke.
 - **Preserved original bugs / `(sic)` quirks:**
